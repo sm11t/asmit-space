@@ -273,8 +273,6 @@ html.embedded .nav { padding-left: 5px; }
 
 /* ---------- Slide 3: app carousel ---------- */
 .s-app .slide-inner { display: flex; flex-direction: column; align-items: center; padding-top: clamp(66px, 9vh, 92px); }
-.app-head { text-align: center; flex: none; position: relative; z-index: 3; }
-.app-lede { margin-top: .15em; font-weight: 400; }
 .car { position: relative; width: 100%; flex: 1; min-height: 0; margin-top: clamp(6px, 1.4vh, 16px); touch-action: pan-y; cursor: grab; }
 .car-track { position: absolute; inset: 0; }
 .car-item { position: absolute; left: 50%; top: 50%; will-change: transform, opacity; }

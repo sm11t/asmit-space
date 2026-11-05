@@ -756,14 +756,15 @@ try await store.enableBackgroundDelivery(for: metric.type,
     /* --- 2. PRD --- */
     const head = $('.prd-head'), doc = $('#doc'), papers = $$('.paper'), lede = $('.prd-lede');
     gsap.set(head, { yPercent: -50 });
-    gsap.set(doc, { y: narrow ? vh * .92 : vh * .85 - doc.offsetTop });
+    // Uses the same sizes as .doc in the CSS, because WebKit misreports its layout while the page loads.
+    const docTop = vh - clamp(vh * .03, 14, 30) - Math.min(vh * .74, 720);
+    gsap.set(doc, { y: narrow ? vh * .92 : vh * .85 - docTop });
     const headTop = narrow ? 0 : -(vh * .5) + Math.max(50, Math.min(vh * .072, 66));
     sheet(t, hero, prd, .6, .95);
     t.fromTo(head, { y: vh * .1, opacity: 0 }, { y: 0, opacity: 1, duration: .55, ease: 'power2.out' }, 1.0);
     beat('prd', 1.6);
     t.to(head, { y: headTop, yPercent: 0, scale: narrow ? .8 : .56, duration: .85, ease: 'power2.inOut' }, 1.85);
     t.to(lede, { opacity: 0, duration: .24 }, 1.85);
-    t.to('.prd-head .eyebrow', { opacity: 0, duration: .2 }, 1.85);
     if (narrow) t.to(head, { opacity: 0, duration: .3 }, 2.25);
     t.to(doc, { y: 0, duration: .9, ease: 'power3.inOut' }, 1.82);
     t.to('.s-prd .b1', { yPercent: -22, duration: 4.4 }, 1.8);
@@ -797,7 +798,6 @@ try await store.enableBackgroundDelivery(for: metric.type,
     /* --- 3. App --- */
     sheet(t, prd, app, 6.85, .95);
     t.to(state, { app: 0, duration: 1.05, ease: 'power2.out' }, 6.95);
-    t.fromTo('.app-head', { y: 40 }, { y: 0, duration: .8, ease: 'power2.out' }, 7.0);
     const appN = APP_ITEMS.length;
     let at = 7.95;
     beat('app', at);
@@ -810,7 +810,6 @@ try await store.enableBackgroundDelivery(for: metric.type,
     /* The last phone tips over and separates into the layers underneath it. */
     const a0 = at + .12;
     t.to(state, { arch: 1, duration: 1.2, ease: 'none' }, a0);
-    t.to('.app-head', { autoAlpha: 0, y: -26, duration: .34, ease: 'power1.in' }, a0);
     t.to('.car-foot', { autoAlpha: 0, y: 18, duration: .3, ease: 'power1.in' }, a0);
     t.fromTo('.arch-head', { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: .5, ease: 'power2.out' }, a0 + .62);
     t.fromTo('#archPill, .arch .arch-note', { autoAlpha: 0 }, { autoAlpha: 1, duration: .36 }, a0 + .84);
