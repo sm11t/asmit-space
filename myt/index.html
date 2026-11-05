@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MyYogaTeacher · Asmit Datta</title>
+<meta name="description" content="How I took a smartwatch health feature for MyYogaTeacher from the first PRD to native Swift and UIKit: the architecture and the haptics.">
+<meta name="theme-color" content="#0B0410">
+<meta property="og:title" content="MyYogaTeacher · Asmit Datta">
+<meta property="og:description" content="From the first PRD to native Swift and UIKit.">
+<meta property="og:type" content="article">
+<script>
+  // Decide the mode before first paint, so the page never flashes the wrong layout.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('static');
+  })();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23EE731B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/myt/css/myt.css">
+</head>
+<body>
+
+<a class="skip" href="#overview">Skip to the content</a>
+
+<header class="nav glass" id="nav" data-refract>
+  <a class="nav-home" href="/" aria-label="Back to asmit.space">
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Asmit</span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <span class="nav-ind" id="navInd" aria-hidden="true"></span>
+    <a href="#prd" data-go="prd">PRD</a>
+    <a href="#app" data-go="app">App</a>
+    <a href="#architecture" data-go="architecture">Architecture</a>
+    <a href="#haptics" data-go="haptics">Haptics</a>
+  </nav>
+</header>
+
+<main id="track">
+<div id="stage">
+
+  <!-- 1. Overview -->
+  <section class="slide s-hero" id="overview" aria-labelledby="h-hero">
+    <div class="slide-bg"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+    <div class="slide-inner">
+      <div class="hero-copy">
+        <img class="hero-logo" src="/myt/assets/myt-logo.svg" alt="MyYogaTeacher" width="214" height="23">
+        <h1 id="h-hero" class="display">Your practice,<br>measured.</h1>
+        <p class="lede">A smartwatch health feature for an app with thousands of students. From the first document to native Swift and UIKit.</p>
+        <p class="hero-role-line">Software Engineer Intern, May 2025 to January 2026</p>
+      </div>
+      <div class="hero-device">
+        <div class="phone-box" data-fit="0.74" data-fit-narrow="0.56" data-screen="activity" role="img" aria-label="iPhone showing the My Activity screen, with a weekly calendar and a goal of four sessions exceeded."></div>
+        <div class="chip glass chip-a" data-depth="0.5"><span class="chip-label">Heart rate</span><span class="chip-value">73 <small>bpm</small></span></div>
+        <div class="chip glass chip-b" data-depth="-0.7"><span class="chip-label">HRV</span><span class="chip-value">45 <small>ms</small></span></div>
+        <div class="chip glass chip-c" data-depth="0.8"><span class="chip-label">Sleep</span><span class="chip-value">7.5 <small>hrs</small></span></div>
+        <div class="chip glass chip-d" data-depth="-0.4"><span class="chip-label">Weekly goal</span><span class="chip-value">5 <small>of 4</small></span></div>
+      </div>
+      <div class="hero-role glass">
+        <strong>Software Engineer Intern</strong>
+        <span>May 2025 to January 2026</span>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"><span>Scroll</span><i></i></div>
+    </div>
+    <div class="dim"></div>
+  </section>
+
+  <!-- 2. PRD -->
+  <section class="slide s-prd" id="prd" aria-labelledby="h-prd">
+    <div class="slide-bg"><i class="blob b1"></i><i class="blob b2"></i></div>
+    <div class="slide-inner">
+      <header class="slide-head prd-head">
+        <p class="eyebrow">The PRD</p>
+        <h2 id="h-prd" class="headline">It began as a document.</h2>
+        <p class="lede prd-lede">Before any code, I worked on the PRD. Then I drew it, so everyone could see what we were building.</p>
+      </header>
+      <div class="doc glass" id="doc">
+        <aside class="doc-rail">
+          <p class="doc-kicker">Sections</p>
+          <ol>
+            <li data-doc="0"><b>Fetching the data</b><span>A wireframe of the flow</span></li>
+            <li data-doc="1"><b>Showing the graphs</b><span>How each one reads</span></li>
+            <li data-doc="2"><b>Rough UI</b><span>Mockup to real screen</span></li>
+          </ol>
+          <p class="doc-team">It went to the whole team: our CTO, our designer, and the engineer I built it with.</p>
+        </aside>
+        <div class="doc-pages" id="docPages" role="group" aria-label="Pages of the PRD, recreated"></div>
+      </div>
+    </div>
+    <div class="dim"></div>
+  </section>
+
+  <!-- 3. App -->
+  <section class="slide s-app" id="app" aria-labelledby="h-app">
+    <div class="slide-bg"><i class="blob b1"></i><i class="blob b2"></i></div>
+    <div class="slide-inner">
+      <header class="slide-head app-head">
+        <h2 id="h-app" class="lede app-lede">Moved everything to Swift and UIKit, and shipped it.</h2>
+      </header>
+      <div class="car" id="appCar" role="group" aria-roledescription="carousel" aria-label="Screens from the app">
+        <div class="car-track"></div>
+      </div>
+      <div class="car-foot">
+        <div class="captions" id="appCaptions" aria-live="polite"></div>
+        <div class="pill glass" id="appPill" data-refract></div>
+      </div>
+      <div class="arch" id="architecture" aria-labelledby="h-arch">
+        <header class="arch-head">
+          <p class="eyebrow">Architecture</p>
+          <h2 id="h-arch" class="headline">Under the glass.</h2>
+          <p class="lede">Five layers, one job each. Data climbs from the sensor to the screen.</p>
+        </header>
+        <div class="arch-deck" id="archDeck" role="group" aria-roledescription="carousel" aria-label="The layers of the app"></div>
+        <div class="arch-foot">
+          <div class="pill glass" id="archPill" data-refract></div>
+          <p class="arch-note">Code samples are simplified and rewritten for this page.</p>
+        </div>
+      </div>
+    </div>
+    <div class="dim"></div>
+  </section>
+
+  <!-- 4. Haptics -->
+  <section class="slide s-haptic" id="haptics" aria-labelledby="h-haptic">
+    <div class="slide-bg"><i class="blob b1"></i><i class="blob b2"></i></div>
+    <div class="slide-inner">
+      <div class="haptic-copy">
+        <p class="eyebrow">Haptic touch</p>
+        <h2 id="h-haptic" class="headline">Implemented haptic touch to graphs.</h2>
+        <div class="code glass" id="hapticCode" aria-label="Swift code for the press and hold gesture"></div>
+      </div>
+      <div class="haptic-device">
+        <div class="phone-box" id="hapticPhone" data-fit="0.84" data-fit-narrow="0.5" data-screen="scrub"></div>
+      </div>
+      <footer class="foot">
+        <a class="foot-link" href="/">Back to asmit.space</a>
+        <p>The screens, documents and code samples here are recreated from my original designs and code, using sample data. The native code stays with MyYogaTeacher. MyYogaTeacher and its logo belong to Myyogateacher, Inc.</p>
+      </footer>
+    </div>
+    <div class="dim"></div>
+  </section>
+
+</div>
+</main>
+
+<noscript><p class="noscript">This page needs JavaScript to draw its device screens and charts.</p></noscript>
+
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs id="glassDefs"></defs></svg>
+
+<script src="/myt/vendor/gsap.min.js" defer></script>
+<script src="/myt/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/myt/vendor/lenis.min.js" defer></script>
+<script src="/myt/js/screens.js" defer></script>
+<script src="/myt/js/myt.js" defer></script>
+</body>
+</html>
