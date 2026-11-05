@@ -145,12 +145,17 @@
 /* Window States */
 .folder-window.maximized {
     width: 100% !important;
-    height: 100% !important;
+    height: calc(100% - 50px) !important;   /* stops above the taskbar */
     left: 0 !important;
     top: 0 !important;
     position: fixed;
     /* No custom resizing when maximized */
     resize: none;
+}
+
+/* On a phone the sidebar would leave the file too little room. */
+@media (max-width: 860px) {
+    .folder-window.maximized .folder-sidebar { display: none; }
 }
 
 /* Grid View */

@@ -110,6 +110,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .nav-links a:hover { color: #fff; }
 .nav-ind { position: absolute; left: 0; top: 0; height: 100%; width: 60px; border-radius: 17px; background: linear-gradient(180deg, rgba(238,115,27,.92), rgba(204,75,17,.92)); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 4px 16px rgba(238,115,27,.4); }
 
+html.embedded .nav-home, html.embedded .foot-link { display: none; }
+html.embedded .nav { padding-left: 5px; }
+
 /* ---------- Devices ---------- */
 .phone-box { position: relative; width: calc(414px * var(--k, .6)); height: calc(868px * var(--k, .6)); flex: none; }
 .phone { position: absolute; left: 0; top: 0; width: 414px; height: 868px; transform-origin: 0 0; transform: scale(var(--k, .6)); border-radius: 66px; padding: 12px;
@@ -425,6 +428,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .chip-c, .chip-d { display: none; }
   .code { font-size: 10.5px; line-height: 1.4; padding: 8px 4px; }
   .arch-head .lede, .arch-note, .arch-head .eyebrow { display: none; }
+  .arch-code { line-height: 1.36; }
 }
 
 /* ---------- Reduced motion: an ordinary, fully readable page ---------- */

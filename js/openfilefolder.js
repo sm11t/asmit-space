@@ -35,14 +35,15 @@ document.addEventListener("DOMContentLoaded", function () {
                             id: 'myt-health-metrics',
                             content: [
                                 {
-                                    name: 'Engineering Report',
+                                    name: 'Showcase',
                                     type: 'file',
-                                    id: 'myt-health-metrics-report',
-                                    filePath: '../content/myt/myt-health-metrics/index.html',
+                                    id: 'myt-health-metrics-showcase',
+                                    filePath: '../myt/index.html',
+                                    maximize: true,   // this page is built for a full screen
                                     meta: {
-                                        role: 'AI Intern',
-                                        dates: 'May 2025 – Nov 2025',
-                                        tech: ['React Native', 'HealthKit', 'ClickHouse', 'FastAPI']
+                                        role: 'Software Engineer Intern',
+                                        dates: 'May 2025 – Jan 2026',
+                                        tech: ['Swift', 'UIKit', 'HealthKit', 'Core Data']
                                     }
                                 }
                             ]
@@ -271,10 +272,14 @@ document.addEventListener("DOMContentLoaded", function () {
     // 3) Window controls (close, minimize, maximize)
     let isMaximized = false;
     let originalState = {};
+    let autoMaximized = false;
 
     const controls = {
         close: () => {
             windowElement.style.display = "none";
+            // A window that only grew for one file goes back to its usual size.
+            if (autoMaximized && isMaximized) toggleMaximize();
+            autoMaximized = false;
         },
         minimize: () => {
             windowElement.style.height = "33px";
@@ -369,6 +374,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 } else if (type === 'file') {
                     openFile(clickedSubItem.filePath);
                     windowElement.querySelector(".folder-title span").textContent = clickedSubItem.name;
+                    if (clickedSubItem.maximize && !isMaximized) {
+                        toggleMaximize();
+                        autoMaximized = true;
+                    }
                 }
             });
         });
