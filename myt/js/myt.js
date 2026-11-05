@@ -181,6 +181,12 @@ try await store.enableBackgroundDelivery(for: metric.type,
   /* ---------- Fit devices to the viewport ---------- */
   function fit() {
     const vh = stageHeight(), vw = innerWidth;
+    // The phone keeps its usual place, and moves lower only if the copy above it needs the room.
+    const heroCopy = $('.hero-copy'), heroDevice = $('.hero-device');
+    if (heroCopy && heroDevice && !isStatic) {
+      heroDevice.style.top = '';
+      heroDevice.style.top = Math.max(heroDevice.offsetTop, heroCopy.offsetTop + heroCopy.offsetHeight + clamp(vh * .03, 14, 30)) + 'px';
+    }
     $$('.phone-box[data-fit]').forEach((box) => {
       const f = parseFloat(narrow ? box.dataset.fitNarrow : box.dataset.fit);
       let k = vh * f / 868;
