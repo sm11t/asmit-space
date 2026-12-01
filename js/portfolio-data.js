@@ -109,7 +109,7 @@ window.PORTFOLIO = {
           points: [
             'Optimized Gaussian Process classifiers for high-dimensional data, under Prof. R. P. Singh.'
           ],
-          tech: ['Gaussian Processes', 'Machine learning', 'Python']
+          tech: ['Gaussian Processes', 'Machine learning']
         }
       ]
     },

@@ -1,3 +1,49 @@
-Fun little project I made to display my work. 
+# asmit.space
 
-Used html, css and java script
+My portfolio. Plain HTML, CSS and JavaScript, with no build step.
+
+## How it is hooked up
+
+```
+/                        landing page: the room, then an index of everything
+/views/theroom.html      the room; click the monitor or the laptop
+/views/monitorview.html  the desktop; folders and windows
+/js/portfolio-data.js    the one list of work, projects and writing
+```
+
+`js/portfolio-data.js` is the only place an entry is added, renamed or removed.
+The landing page (`home/`) and the desktop (`desktop/`) both draw from it. Its
+copy follows the fact base in the resume engine (`wewillbethere/profile/profile.yaml`),
+so the site and the resume say the same thing.
+
+Each piece of work has its own page, with its own look, and the desktop opens
+the same page in a window:
+
+| Route | What |
+|---|---|
+| `/watchdna/` | WatchDNA: store locator, backend, pipelines, the app |
+| `/myt/` | MyYogaTeacher: the health feature in Swift and UIKit |
+| `/voice/` | MyYogaTeacher: voice to SQL |
+| `/sunroom/`, `/sunroom-tech/` | Sunroom |
+| `/kya/` | Torii |
+| `/lead-engine/` | Lead Engine |
+| `/stems/` | Pash, explained. The app itself is `/pash/` |
+| `/lab/*` | Earlier projects |
+| `/brain/`, `/airpods/` | Writing |
+| `/resume/` | The current resume; prints to one page |
+
+A page hides its own "back" link when it is opened inside the desktop window
+(the `embedded` class). Link straight to something on the desktop with
+`/views/monitorview.html#open=<id>`, using an id from the data file.
+
+`shell/tokens.css` is the palette for the site's own pages. GSAP,
+ScrollTrigger and Lenis are vendored in `myt/vendor/`.
+
+## Running it
+
+Any static server from the repo root works:
+
+    python3 -m http.server 8080
+
+`npm start` runs `server.js`, which also proxies `/pash/api` to a local Pash
+backend.
