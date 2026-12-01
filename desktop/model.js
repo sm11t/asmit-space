@@ -120,17 +120,13 @@
     }).filter(function (g) { return g.entries.length; });
   }
 
-  // The front door: the first full-screen page of each role and project.
-  function pinned(limit) {
-    var out = [];
-    ['work', 'projects'].forEach(function (root) {
-      get(root).children.forEach(function (fid) {
-        var first = get(fid).children.map(get).find(function (n) { return n.kind === 'showcase' && n.item.maximize; });
-        if (first) out.push(first);
-      });
-    });
-    return out.slice(0, limit || 6);
+  // The Featured list: the entries the manifest names, in its order.
+  function featured() {
+    return (P.featured || []).map(function (f) {
+      var n = get(f.id);
+      return n ? { node: n, title: f.title || n.label, sub: f.sub || '', year: f.year || '' } : null;
+    }).filter(Boolean);
   }
 
-  window.Desk = { P: P, get: get, pathOf: pathOf, index: index, search: search, pinned: pinned, roots: ['work', 'projects', 'writing'], loose: loose.map(function (i) { return i.id; }) };
+  window.Desk = { P: P, get: get, pathOf: pathOf, index: index, search: search, featured: featured, roots: ['work', 'projects', 'writing'], loose: loose.map(function (i) { return i.id; }) };
 })();

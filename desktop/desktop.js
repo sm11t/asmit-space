@@ -313,12 +313,6 @@
     return i < 0 ? [text || '', ''] : [text.slice(0, i + 1), text.slice(i + 2)];
   }
 
-  function pinSub(n) {
-    var h = n.header;
-    if (n.label !== h.title) return n.label;
-    return n.group === 'work' ? h.role : split(h.summary)[0].replace(/\.$/, '');
-  }
-
   function renderDesk() {
     var glyph = { work: 'g-work', projects: 'g-projects', writing: 'g-writing' };
     var html = D.roots.map(function (id) {
@@ -335,13 +329,11 @@
     }).join('');
     $('#desk-icons').innerHTML = html;
 
-    $('#wg-name').textContent = P.person.name;
-    $('#wg-line').textContent = P.person.line;
-    $('#wg-loc').textContent = P.person.location;
-    $('#wg-pins').innerHTML = D.pinned(6).map(function (n) {
-      return '<li><a class="pin" ' + linkAttrs(n) + '>' +
-        '<span class="pin-t">' + esc(n.header ? n.header.title : n.label) + '</span>' +
-        '<span class="pin-s">' + esc(pinSub(n)) + '</span>' +
+    $('#wg-pins').innerHTML = D.featured().map(function (f) {
+      return '<li><a class="pin" ' + linkAttrs(f.node) + '>' +
+        '<span class="pin-t">' + esc(f.title) + '</span>' +
+        (f.sub ? '<span class="pin-s">' + esc(f.sub) + '</span>' : '') +
+        (f.year ? '<span class="pin-y">' + esc(f.year) + '</span>' : '') +
         icon('u-chev', 14) + '</a></li>';
     }).join('');
 
@@ -541,53 +533,6 @@
     }).join('');
   }
 
-  /* ---------- Wallpaper: dust in the light, and a glow that follows the pointer ---------- */
-
-  function wallpaper() {
-    var desk = $('#os');
-    var raf = 0, mx = 0, my = 0;
-    desk.addEventListener('pointermove', function (e) {
-      mx = e.clientX; my = e.clientY;
-      if (!raf) raf = requestAnimationFrame(function () {
-        desk.style.setProperty('--px', mx + 'px'); desk.style.setProperty('--py', my + 'px'); raf = 0;
-      });
-    });
-    if (reduced) return;
-
-    var c = $('#dust'), ctx = c.getContext('2d'), dots = [], W = 0, H = 0, dpr = 1, last = 0;
-    function size() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = c.clientWidth; H = c.clientHeight;
-      c.width = W * dpr; c.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    function seed() {
-      dots = [];
-      var count = Math.round(Math.min(70, W * H / 22000));
-      for (var i = 0; i < count; i++) {
-        dots.push({ x: Math.random() * W, y: Math.random() * H, r: .5 + Math.random() * 1.4,
-          vx: (Math.random() - .5) * .06, vy: -.03 - Math.random() * .09, p: Math.random() * 6.28, mint: Math.random() < .35 });
-      }
-    }
-    function frame(t) {
-      requestAnimationFrame(frame);
-      if (document.hidden || isPhone() || t - last < 33) return;  // about 30 fps is plenty for dust
-      last = t;
-      ctx.clearRect(0, 0, W, H);
-      for (var i = 0; i < dots.length; i++) {
-        var d = dots[i];
-        d.x += d.vx; d.y += d.vy; d.p += .012;
-        if (d.y < -4) { d.y = H + 4; d.x = Math.random() * W; }
-        if (d.x < -4) d.x = W + 4; else if (d.x > W + 4) d.x = -4;
-        var a = .18 + .22 * (.5 + .5 * Math.sin(d.p));
-        ctx.fillStyle = d.mint ? 'rgba(157,255,192,' + a + ')' : 'rgba(242,240,235,' + a * .7 + ')';
-        ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 6.283); ctx.fill();
-      }
-    }
-    size(); seed(); requestAnimationFrame(frame);
-    window.addEventListener('resize', function () { size(); seed(); });
-  }
-
   /* ---------- Start ---------- */
 
   renderDesk();
@@ -595,7 +540,6 @@
   renderPhoneChrome();
   renderPhone();
   tick();
-  wallpaper();
   var first = hashId();
   if (first) {
     if (isPhone()) requestAnimationFrame(function () { open(first); });
