@@ -1,0 +1,10 @@
+# The Bizzi demo is a single-page app: any path under /bizzi/app/ that is not
+# a real file is a client-side route and gets index.html.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /bizzi/app/
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /bizzi/app/index.html [L]
+</IfModule>
