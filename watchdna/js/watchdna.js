@@ -1,4 +1,4 @@
-/* WatchDNA showcase: the hero dial, the locator, the backend walk, the phone, and the scroll. */
+/* WatchDNA showcase: the hero dial, the locator, the phone, and the scroll. */
 (function () {
   'use strict';
 
@@ -141,117 +141,6 @@
     refresh(false);
   }
 
-  /* ---------- Backend walk ---------- */
-  const STEPS = [
-    {
-      on: ['clients', 'rest'], k: 'Node.js and REST', title: 'One backend under all of it.',
-      text: 'I set up the backend from scratch on Node.js: the database schema, the REST endpoints, and the auth around them. The app reuses the same auth, security and data layers.'
-    },
-    {
-      on: ['security'], k: 'Security middleware', title: 'Security before the routes.',
-      text: 'I set up security middleware on the backend. In this sketch it sits in front of the routes, so a handler only sees requests that made it through.'
-    },
-    {
-      on: ['jwt'], k: 'JWT and roles', title: 'The token says who. The route says which roles.',
-      text: 'JWT authentication with role-based access. In this sketch, the token carries the role, and each route names the roles it allows. This is the check the console above acts out.',
-      code: `<span class="c">// Illustrative. Verify the token, then check the role.</span>
-<span class="k">const</span> <span class="f">requireRole</span> = (...roles) => (req, res, next) => {
-  <span class="k">try</span> {
-    <span class="k">const</span> token = req.get(<span class="s">'Authorization'</span>)?.slice(<span class="n">7</span>);
-    <span class="k">const</span> user = jwt.verify(token, process.env.JWT_SECRET);
-    <span class="k">if</span> (!roles.includes(user.role)) <span class="k">return</span> res.sendStatus(<span class="n">403</span>);
-    req.user = user;
-    next();
-  } <span class="k">catch</span> {
-    res.sendStatus(<span class="n">401</span>);
-  }
-};
-
-router.patch(<span class="s">'/dealers/:id'</span>,
-  requireRole(<span class="s">'admin'</span>, <span class="s">'editor'</span>), update);`
-    },
-    {
-      on: ['cache'], k: 'Caching', title: 'Ask the database less often.',
-      text: 'I added caching to the API, so a repeated read does not have to go back to the database every time.',
-      code: `<span class="c">// Illustrative. Serve a fresh copy, or load and keep one.</span>
-<span class="k">const</span> cache = <span class="k">new</span> Map();
-
-<span class="k">async function</span> <span class="f">cached</span>(key, ttlMs, load) {
-  <span class="k">const</span> hit = cache.get(key);
-  <span class="k">if</span> (hit && hit.expires > Date.now()) <span class="k">return</span> hit.value;
-  <span class="k">const</span> value = <span class="k">await</span> load();
-  cache.set(key, { value, expires: Date.now() + ttlMs });
-  <span class="k">return</span> value;
-}`
-    },
-    {
-      on: ['db'], k: 'PostgreSQL', title: 'Indexes first. Then rewrite the query.',
-      text: 'I set up the database schema in PostgreSQL, then tuned it with database indexes and query rewrites.',
-      code: `<span class="c">-- Illustrative. Filter by brand without scanning every row.</span>
-<span class="k">CREATE INDEX</span> <span class="k">ON</span> dealer_brands (brand_id, dealer_id);
-
-<span class="k">SELECT</span> d.id, d.name, d.lat, d.lng
-<span class="k">FROM</span> dealers d
-<span class="k">WHERE EXISTS</span> (
-  <span class="k">SELECT</span> <span class="n">1</span> <span class="k">FROM</span> dealer_brands b
-  <span class="k">WHERE</span> b.dealer_id = d.id <span class="k">AND</span> b.brand_id = $1
-);`
-    },
-    {
-      on: ['health', 'pipe'], k: 'Health checks and alerts', title: 'Hear about it before a customer does.',
-      text: 'Health checks watch the system, and failure alerts go out when an endpoint or a pipeline step breaks, so it gets seen and fixed right away.',
-      code: `<span class="c">// Illustrative. A failing check raises an alert.</span>
-app.get(<span class="s">'/health'</span>, <span class="k">async</span> (req, res) => {
-  <span class="k">try</span> {
-    <span class="k">await</span> db.query(<span class="s">'SELECT 1'</span>);
-    res.json({ ok: <span class="k">true</span> });
-  } <span class="k">catch</span> (err) {
-    alert(<span class="s">'database unreachable'</span>, err);
-    res.status(<span class="n">503</span>).json({ ok: <span class="k">false</span> });
-  }
-});`
-    }
-  ];
-
-  function buildWalk() {
-    const stack = $('#stack');
-    const L = (id, name, sub) => `<div class="ly" data-ly="${id}">${name}${sub ? `<small>${sub}</small>` : ''}</div>`;
-    stack.innerHTML = `<span class="req"></span>
-      <div class="ly-row">${L('clients', 'Store locator')}${L('clients', 'Admin console')}${L('clients', 'iOS and Android app')}</div>
-      ${L('security', 'Security middleware', 'around the API')}
-      ${L('jwt', 'JWT authentication', 'role-based access')}
-      ${L('rest', 'REST endpoints', 'Node.js')}
-      ${L('cache', 'Cache', 'repeat reads')}
-      ${L('db', 'PostgreSQL', 'schema, indexes, tuned queries')}
-      <div class="ly-pair">${L('health', 'Health checks and failure alerts', 'watching all of it')}<div class="ly ly-side" data-ly="pipe">Python pipeline</div></div>`;
-    const steps = $('#walkSteps');
-    steps.innerHTML = STEPS.map((s, i) => `<li data-i="${i}"><article class="wcard">
-      <p class="wcard-k">${String(i + 1).padStart(2, '0')} · ${s.k}</p>
-      <h3>${s.title}</h3><p>${s.text}</p>
-      ${s.code ? `<pre class="code" aria-label="Illustrative code">${s.code}</pre>` : ''}
-    </article></li>`).join('');
-
-    const req = $('.req', stack);
-    function activate(i) {
-      $$('#walkSteps > li').forEach((li) => li.classList.toggle('on', +li.dataset.i === i));
-      const on = STEPS[i].on;
-      $$('.ly', stack).forEach((l) => l.classList.toggle('on', on.includes(l.dataset.ly)));
-      // The request dot travels down the spine to the deepest layer this step lights.
-      const targets = $$('.ly.on', stack);
-      const t = targets[targets.length - 1];
-      if (t) {
-        const top = t.getBoundingClientRect().top - stack.getBoundingClientRect().top + t.offsetHeight / 2;
-        req.style.transform = `translateY(${top.toFixed(0)}px)`;
-      }
-    }
-    activate(0);
-    if (!('IntersectionObserver' in window)) return;
-    const io = new IntersectionObserver((es) => {
-      es.forEach((e) => { if (e.isIntersecting) activate(+e.target.dataset.i); });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    $$('#walkSteps > li').forEach((li) => io.observe(li));
-  }
-
   /* ---------- The app ---------- */
   function buildPhone() {
     const box = $('#phoneBox');
@@ -328,12 +217,11 @@ app.get(<span class="s">'/health'</span>, <span class="k">async</span> (req, res
       ind.style.width = a.offsetWidth + 'px';
       ind.style.transform = `translateX(${a.offsetLeft}px)`;
     };
-    const ids = ['top', 'locator', 'console', 'pipeline', 'backend', 'app', 'impact'];
+    const ids = ['top', 'locator', 'console', 'app'];
     const update = () => {
       const y = innerHeight * .4;
       let cur = null;
       ids.forEach((id) => { const s = document.getElementById(id); if (s && s.getBoundingClientRect().top <= y) cur = id; });
-      if (cur === 'impact') cur = 'app';
       move(links.find((l) => l.dataset.go === cur) || null);
     };
     addEventListener('scroll', update, { passive: true });
@@ -367,13 +255,9 @@ app.get(<span class="s">'/health'</span>, <span class="k">async</span> (req, res
     $$('.sec-head').forEach((h) => {
       gsap.from(h.children, { y: 34, opacity: 0, duration: 1, ease: 'power3.out', stagger: .09, scrollTrigger: { trigger: h, start: 'top 82%', once: true } });
     });
-    $$('.console, .pipe, .impact, .app-grid, .code-card').forEach((p) => {
+    $$('.console, .app-grid').forEach((p) => {
       gsap.from(p, { y: 50, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: p, start: 'top 88%', once: true } });
     });
-    $$('.impact-list li').forEach((li, i) => {
-      gsap.from(li, { x: 26, opacity: 0, duration: .9, ease: 'power3.out', delay: i * .08, scrollTrigger: { trigger: li, start: 'top 90%', once: true } });
-    });
-
     // Intro
     gsap.from('.hero-copy > *', { y: 30, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: .08, delay: .1 });
     gsap.from('.hero-dial', { scale: .92, opacity: 0, rotate: -8, duration: 1.4, ease: 'power3.out', delay: .2 });
@@ -386,8 +270,6 @@ app.get(<span class="s">'/health'</span>, <span class="k">async</span> (req, res
     buildDial();
     buildLocator();
     window.WD.initConsole();
-    window.WD.initPipeline();
-    buildWalk();
     buildPhone();
     lightReview();
     startScroll();

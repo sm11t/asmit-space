@@ -90,7 +90,7 @@
       e.preventDefault();
       const brands = Array.from(brandsEl.querySelectorAll('input:checked')).map((i) => i.value);
       const ok = request('PATCH', `/api/dealers/${current}`, 'write', () => store.update(current, { brands, live: live.checked }));
-      perm.textContent = ok ? 'Saved. The locator above has the change.' : '403 Forbidden. The role in the token cannot write, so nothing changed.';
+      perm.textContent = ok ? 'Saved. The locator above has the change.' : 'A viewer cannot change records, so nothing changed.';
       perm.className = 'adm-perm ' + (ok ? 'is-ok' : 'is-no');
       if (!ok) { renderForm(); form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake'); }
     });
@@ -100,7 +100,7 @@
       const ok = restoring
         ? request('PATCH', `/api/dealers/${current}`, 'remove', () => store.update(current, { removed: false, live: true }))
         : request('DELETE', `/api/dealers/${current}`, 'remove', () => store.update(current, { removed: true, live: false }));
-      perm.textContent = ok ? (restoring ? 'Restored, and back on the map.' : 'Removed. It is gone from the map too.') : `403 Forbidden. Only an admin may ${restoring ? 'restore' : 'remove'} a record.`;
+      perm.textContent = ok ? (restoring ? 'Restored, and back on the map.' : 'Removed. It is gone from the map too.') : `Only an admin may ${restoring ? 'restore' : 'remove'} a record.`;
       perm.className = 'adm-perm ' + (ok ? 'is-ok' : 'is-no');
     });
 

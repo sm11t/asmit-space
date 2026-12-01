@@ -58,7 +58,7 @@ window.PORTFOLIO = {
       items: [
         {
           id: 'watchdna-showcase', kind: 'showcase', title: 'WatchDNA', href: '/watchdna/', maximize: true,
-          blurb: 'Store locator, backend, data pipelines and the app that went through App Store review.',
+          blurb: 'The store locator, the admin console and the app, recreated so you can try them.',
           tech: ['Node.js', 'PostgreSQL', 'Mapbox', 'Python', 'React Native', 'Expo', 'Supabase']
         }
       ]
@@ -232,6 +232,15 @@ window.PORTFOLIO = {
   ],
 
   resume: { id: 'resume', kind: 'showcase', title: 'Resume', href: '/resume/' },
+
+  // The Featured list on the desktop, in this order. `id` is an item id from above;
+  // `year` is the year the work was made.
+  featured: [
+    { id: 'myt-health', title: 'Health Metrics', sub: 'MyYogaTeacher', year: '2025' },
+    { id: 'torii-page', title: 'Torii', year: '2026' },
+    { id: 'pash-story', title: 'Pash', year: '2026' },
+    { id: 'sunroom-memo', title: 'Sunroom', year: '2026' }
+  ],
 
   // Small things that live on the desktop but are not portfolio entries.
   extras: [

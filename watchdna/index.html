@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WatchDNA · Asmit Datta</title>
-<meta name="description" content="The store locator on watchdna.com, the Node.js backend under it, the Python pipeline that keeps its data correct, and the iOS and Android app. Lead Engineer (Capstone) at WatchDNA.">
+<meta name="description" content="The store locator on watchdna.com, its admin console, and the iOS and Android app. Lead Engineer (Capstone) at WatchDNA.">
 <meta name="theme-color" content="#0D0C0A">
 <meta property="og:title" content="WatchDNA · Asmit Datta">
-<meta property="og:description" content="The store locator, the backend, the pipelines and the app.">
+<meta property="og:description" content="The store locator, the admin console and the app.">
 <meta property="og:type" content="article">
 <script>
   // Decide the mode before first paint, so the page never flashes the wrong layout.
@@ -38,8 +38,6 @@
     <span class="nav-ind" id="navInd" aria-hidden="true"></span>
     <a href="#locator" data-go="locator">Locator</a>
     <a href="#console" data-go="console">Console</a>
-    <a href="#pipeline" data-go="pipeline">Pipeline</a>
-    <a href="#backend" data-go="backend">Backend</a>
     <a href="#app" data-go="app">App</a>
   </nav>
 </header>
@@ -53,7 +51,7 @@
       <div class="hero-copy">
         <p class="wordmark">WatchDNA</p>
         <h1 id="h-hero" class="display">Every dealer, on&nbsp;one&nbsp;map.</h1>
-        <p class="lede">I built the public store locator on watchdna.com, the directory of watch brands and their authorized dealers. Then the backend under it, the pipelines that keep it correct, and the app.</p>
+        <p class="lede">I built the public store locator on watchdna.com, the directory of watch brands and their authorized dealers. Then the admin console behind it, and the app.</p>
         <dl class="hero-meta">
           <div><dt>Role</dt><dd>Lead Engineer (Capstone)</dd></div>
           <div><dt>Dates</dt><dd>Aug 2025 – Jul 2026</dd></div>
@@ -103,7 +101,7 @@
           </div>
         </div>
       </div>
-      <p class="frame-note">Made-up dealers, brands and cities. The real locator was built on Mapbox. This one is drawn in SVG for the page, so drag it, zoom it and filter it.</p>
+      <p class="frame-note">Made-up dealers, brands and cities. Drag it, zoom it and filter it.</p>
     </div>
   </section>
 
@@ -113,7 +111,7 @@
       <header class="sec-head">
         <p class="eyebrow"><span>02</span>Admin console</p>
         <h2 id="h-console" class="headline">Edit it here. The map follows.</h2>
-        <p class="lede">An admin console for data operations. What you may change depends on your role. On the backend I set up JWT authentication with role-based access.</p>
+        <p class="lede">An admin console for data operations. What you may change depends on your role.</p>
       </header>
       <div class="console" id="adm">
         <div class="adm-top">
@@ -151,92 +149,22 @@
             <p class="adm-perm" id="admPerm"></p>
           </form>
         </div>
-        <div class="adm-log">
+        <div class="adm-log" hidden>
           <div class="adm-token"><span>Token payload</span><code id="admToken"></code></div>
           <ol class="adm-req" id="admReq" aria-live="polite" aria-label="Requests sent"></ol>
         </div>
       </div>
-      <p class="frame-note">Try saving as Viewer, then as Editor, then scroll up to the map. Records, roles and request paths here are samples.</p>
+      <p class="frame-note">Try saving as Viewer, then as Editor, then scroll up to the map. The records and roles here are samples.</p>
     </div>
   </section>
 
-  <!-- 3. Discovery pipeline -->
-  <section class="sec s-pipe" id="pipeline" aria-labelledby="h-pipe">
-    <div class="wrap">
-      <header class="sec-head pipe-head">
-        <p class="eyebrow"><span>03</span>Discovery pipeline</p>
-        <h2 id="h-pipe" class="quote">“How does this dataset stay correct next&nbsp;month?”</h2>
-        <p class="lede">That was the question, not how to load it once. So I built an automated Python pipeline that discovers retailer endpoints, instead of a one-off scraper run.</p>
-      </header>
-
-      <div class="pipe" id="pipe">
-        <div class="pipe-bar">
-          <div class="pipe-ctl">
-            <button type="button" class="btn btn-gold" id="pipeRun">Run the pipeline</button>
-            <label class="switch switch-dark"><input type="checkbox" id="pipeBreak"><i aria-hidden="true"></i><span>Break one endpoint</span></label>
-          </div>
-          <p class="pipe-health" id="pipeHealth"><i aria-hidden="true"></i><span>Health check</span><b>OK</b></p>
-        </div>
-
-        <ol class="stations" id="pipeStations">
-          <li data-st="discover"><div class="st-top"><span class="st-n">1</span><b>Discover</b><em class="st-state">Waiting</em></div><p>Find the retailer endpoints.</p><div class="bin" aria-hidden="true"></div></li>
-          <li data-st="validate"><div class="st-top"><span class="st-n">2</span><b>Validate</b><em class="st-state">Waiting</em></div><p>Check each record before it counts.</p><div class="bin" aria-hidden="true"></div></li>
-          <li data-st="load"><div class="st-top"><span class="st-n">3</span><b>Load</b><em class="st-state">Waiting</em></div><p>Load only what passed.</p><div class="bin" aria-hidden="true"></div></li>
-        </ol>
-
-        <div class="pipe-lower">
-          <div class="pipe-backoff" id="pipeBackoff" aria-hidden="true">
-            <p>Retry with backoff</p>
-            <div class="bo-row"><span>try 1</span><i></i></div>
-            <div class="bo-row"><span>wait 1s</span><i style="--w:1"></i></div>
-            <div class="bo-row"><span>wait 2s</span><i style="--w:2"></i></div>
-            <div class="bo-row"><span>wait 4s</span><i style="--w:4"></i></div>
-          </div>
-          <ol class="pipe-log" id="pipeLog" aria-live="polite" aria-label="Pipeline log" data-lenis-prevent></ol>
-          <div class="pipe-alert" id="pipeAlert" role="alert" hidden>
-            <p class="alert-k">Alert raised</p>
-            <p id="pipeAlertText"></p>
-          </div>
-        </div>
-      </div>
-
-      <div class="code-card">
-        <div class="code-cap">
-          <h3>Retry, back off, then alert.</h3>
-          <p>In this sketch, a step that fails for a passing reason gets another try, after one second, then two, then four. The fourth failure raises an alert instead of failing quietly. The lines light up as the run above reaches them.</p>
-          <p class="code-note">Illustrative Python, written for this page.</p>
-        </div>
-        <pre class="code" id="codeRetry" aria-label="Illustrative Python: retry with backoff, then alert"></pre>
-      </div>
-      <p class="frame-note">A sample run, sped up. The endpoints and records are made up.</p>
-    </div>
-  </section>
-
-  <!-- 4. Backend -->
-  <section class="sec s-back" id="backend" aria-labelledby="h-back">
-    <div class="wrap">
-      <header class="sec-head">
-        <p class="eyebrow"><span>04</span>Backend</p>
-        <h2 id="h-back" class="headline">Set up from scratch.</h2>
-        <p class="lede">Node.js, REST and PostgreSQL, with JWT authentication, role-based access and the security middleware around it. Then I tuned it and watched it.</p>
-      </header>
-      <div class="walk">
-        <div class="walk-pin">
-          <div class="stack" id="stack" aria-hidden="true"></div>
-        </div>
-        <ol class="walk-steps" id="walkSteps"></ol>
-      </div>
-      <p class="frame-note">Every code sample here is illustrative, written for this page to show a technique I used. WatchDNA’s code stays with WatchDNA.</p>
-    </div>
-  </section>
-
-  <!-- 5. App -->
+  <!-- 3. App -->
   <section class="sec s-app" id="app" aria-labelledby="h-app">
     <div class="wrap">
       <header class="sec-head">
-        <p class="eyebrow"><span>05</span>The app</p>
-        <h2 id="h-app" class="headline">Two platforms, one backend.</h2>
-        <p class="lede">I shipped the iOS and Android app in React Native on Expo and Supabase, with Swift and UIKit on the iOS side. It reuses the same auth, security and data layers.</p>
+        <p class="eyebrow"><span>03</span>The app</p>
+        <h2 id="h-app" class="headline">On iOS and Android.</h2>
+        <p class="lede">I shipped the WatchDNA app for iOS and Android, and took it through App Store review.</p>
       </header>
       <div class="app-grid">
         <div class="app-device">
@@ -245,7 +173,7 @@
         <div class="review">
           <p class="review-k">App Store review</p>
           <ol class="review-steps" id="reviewSteps">
-            <li><b>Built</b><span>React Native on Expo and Supabase. Swift and UIKit on the iOS side.</span></li>
+            <li><b>Built</b><span>For iOS and Android.</span></li>
             <li><b>Submitted</b><span>Sent to App Review.</span></li>
             <li><b>Guideline 2.1</b><span>App Review wrote back under App Review Guideline 2.1. I handled the correspondence and took the app through.</span></li>
             <li><b>Live</b><span>The iOS app is live on the App Store.</span></li>
@@ -257,28 +185,11 @@
     </div>
   </section>
 
-  <!-- 6. What it changed -->
-  <section class="sec s-impact" id="impact" aria-labelledby="h-impact">
+  <section class="s-end" aria-label="About this page">
     <div class="wrap">
-      <header class="sec-head">
-        <p class="eyebrow"><span>06</span>What it changed</p>
-        <h2 id="h-impact" class="headline">It replaced a paid app.</h2>
-      </header>
-      <div class="impact">
-        <div class="impact-big">
-          <p class="big">100+</p>
-          <p>customers on the platform, counting authorized dealers, paying accounts and regular customers. It became a core part of the business.</p>
-        </div>
-        <ul class="impact-list">
-          <li><b>In-house</b><span>The locator I built replaced a third-party app the company had been paying for.</span></li>
-          <li><b>Traffic</b><span>Traffic was up within six months of it going live.</span></li>
-          <li><b>Every pipeline</b><span>I automated and maintained every data pipeline behind the platform and ran the routine bug fixes.</span></li>
-          <li><b>Around the code</b><span>I organized WatchDNA’s technical discussions into one knowledge base, set up kanban boards the other members worked from, and onboarded other students with Google Sheets, Forms and Apps Script.</span></li>
-        </ul>
-      </div>
       <footer class="foot">
         <a class="foot-link" href="/">Back to asmit.space</a>
-        <p>The locator, admin console, pipeline run and app screens on this page are recreations with made-up dealers, brands, cities and records. The code samples are illustrative and were written for this page; WatchDNA’s code stays with WatchDNA. The WatchDNA name belongs to Northern Watch Services Inc.</p>
+        <p>The locator, admin console and app screens on this page are recreations with made-up dealers, brands, cities and records. The WatchDNA name belongs to Northern Watch Services Inc.</p>
       </footer>
     </div>
   </section>
@@ -291,7 +202,6 @@
 <script src="/watchdna/js/data.js" defer></script>
 <script src="/watchdna/js/map.js" defer></script>
 <script src="/watchdna/js/console.js" defer></script>
-<script src="/watchdna/js/pipeline.js" defer></script>
 <script src="/watchdna/js/watchdna.js" defer></script>
 </body>
 </html>
