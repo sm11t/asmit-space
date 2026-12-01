@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WatchDNA · Asmit Datta</title>
+<meta name="description" content="The store locator on watchdna.com, the Node.js backend under it, the Python pipeline that keeps its data correct, and the iOS and Android app. Lead Engineer (Capstone) at WatchDNA.">
+<meta name="theme-color" content="#0D0C0A">
+<meta property="og:title" content="WatchDNA · Asmit Datta">
+<meta property="og:description" content="The store locator, the backend, the pipelines and the app.">
+<meta property="og:type" content="article">
+<script>
+  // Decide the mode before first paint, so the page never flashes the wrong layout.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('static');
+    // Opened from the portfolio's desktop, the window already has its own way back.
+    if (window.self !== window.top) root.classList.add('embedded');
+  })();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%230D0C0A' stroke='%23BEA877' stroke-width='3'/%3E%3Cpath d='M16 16V8M16 16l5 3' stroke='%23BEA877' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/watchdna/css/watchdna.css">
+</head>
+<body>
+
+<a class="skip" href="#locator">Skip to the store locator</a>
+
+<header class="nav" id="nav">
+  <a class="nav-home" href="/" aria-label="Back to asmit.space">
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Asmit</span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <span class="nav-ind" id="navInd" aria-hidden="true"></span>
+    <a href="#locator" data-go="locator">Locator</a>
+    <a href="#console" data-go="console">Console</a>
+    <a href="#pipeline" data-go="pipeline">Pipeline</a>
+    <a href="#backend" data-go="backend">Backend</a>
+    <a href="#app" data-go="app">App</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section class="s-hero" id="top" aria-labelledby="h-hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="wordmark">WatchDNA</p>
+        <h1 id="h-hero" class="display">Every dealer, on&nbsp;one&nbsp;map.</h1>
+        <p class="lede">I built the public store locator on watchdna.com, the directory of watch brands and their authorized dealers. Then the backend under it, the pipelines that keep it correct, and the app.</p>
+        <dl class="hero-meta">
+          <div><dt>Role</dt><dd>Lead Engineer (Capstone)</dd></div>
+          <div><dt>Dates</dt><dd>Aug 2025 – Jul 2026</dd></div>
+          <div><dt>Where</dt><dd>Ontario, Canada (Remote)</dd></div>
+        </dl>
+      </div>
+      <div class="hero-dial" id="heroDial" role="img" aria-label="A watch dial whose face is a map of authorized dealers, drawn with sample data."></div>
+    </div>
+    <a class="scroll-hint" href="#locator"><span>Try the locator</span><i aria-hidden="true"></i></a>
+  </section>
+
+  <!-- 1. Store locator -->
+  <section class="sec s-locator" id="locator" aria-labelledby="h-locator">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow"><span>01</span>Store locator</p>
+        <h2 id="h-locator" class="headline">Pick a brand. The map answers.</h2>
+        <p class="lede">An interactive map with real-time filtering. Choose brands or type a city, and the pins and the list redraw as you go.</p>
+      </header>
+    </div>
+    <div class="frame-stage">
+      <div class="browser" id="locFrame">
+        <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser-url">watchdna.com</span></div>
+        <div class="loc" id="loc">
+          <aside class="loc-side">
+            <h3 class="loc-title">Find an authorized dealer</h3>
+            <label class="loc-search">
+              <span class="sr">Search a city or dealer</span>
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <input id="locQuery" type="search" placeholder="Search a city or dealer" autocomplete="off">
+            </label>
+            <div class="loc-filter-head"><span>Brands</span><button type="button" class="loc-clear" id="locClear" hidden>Clear</button></div>
+            <div class="chips" id="locChips" role="group" aria-label="Filter by brand"></div>
+            <p class="loc-count" id="locCount" aria-live="polite"></p>
+            <ol class="loc-list" id="locList" data-lenis-prevent></ol>
+          </aside>
+          <div class="map" id="locMap">
+            <svg class="map-svg" aria-hidden="true"></svg>
+            <div class="map-labels" aria-hidden="true"></div>
+            <div class="map-pins" role="group" aria-label="Dealers on the map"></div>
+            <div class="map-pop" id="locPop" hidden></div>
+            <div class="map-zoom">
+              <button type="button" data-zoom="1" aria-label="Zoom in">+</button>
+              <button type="button" data-zoom="-1" aria-label="Zoom out">&minus;</button>
+            </div>
+            <p class="map-attr">Sample map</p>
+          </div>
+        </div>
+      </div>
+      <p class="frame-note">Made-up dealers, brands and cities. The real locator was built on Mapbox. This one is drawn in SVG for the page, so drag it, zoom it and filter it.</p>
+    </div>
+  </section>
+
+  <!-- 2. Admin console -->
+  <section class="sec s-console" id="console" aria-labelledby="h-console">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow"><span>02</span>Admin console</p>
+        <h2 id="h-console" class="headline">Edit it here. The map follows.</h2>
+        <p class="lede">An admin console for data operations. What you may change depends on your role. On the backend I set up JWT authentication with role-based access.</p>
+      </header>
+      <div class="console" id="adm">
+        <div class="adm-top">
+          <div class="adm-brand"><b>WatchDNA</b><span>Admin</span></div>
+          <div class="adm-role">
+            <span id="admRoleLabel">Signed in as</span>
+            <div class="seg" role="radiogroup" aria-labelledby="admRoleLabel">
+              <button type="button" role="radio" data-role="admin">Admin</button>
+              <button type="button" role="radio" data-role="editor">Editor</button>
+              <button type="button" role="radio" data-role="viewer">Viewer</button>
+            </div>
+          </div>
+        </div>
+        <div class="adm-body">
+          <div class="adm-table-wrap" data-lenis-prevent>
+            <table class="adm-table">
+              <caption class="sr">Dealer records. Choose a row to edit it.</caption>
+              <thead><tr><th scope="col">Dealer</th><th scope="col">City</th><th scope="col" class="c-brands">Brands</th><th scope="col">On map</th></tr></thead>
+              <tbody id="admRows"></tbody>
+            </table>
+          </div>
+          <form class="adm-edit" id="admEdit" novalidate>
+            <p class="adm-edit-k">Record</p>
+            <h3 id="admName">Dealer</h3>
+            <p class="adm-edit-city" id="admCity"></p>
+            <fieldset>
+              <legend>Brands carried</legend>
+              <div class="adm-brands" id="admBrands"></div>
+            </fieldset>
+            <label class="switch"><input type="checkbox" id="admLive"><i aria-hidden="true"></i><span>Show on the map</span></label>
+            <div class="adm-actions">
+              <button type="submit" class="btn btn-ink" id="admSave">Save</button>
+              <button type="button" class="btn btn-line" id="admRemove">Remove</button>
+            </div>
+            <p class="adm-perm" id="admPerm"></p>
+          </form>
+        </div>
+        <div class="adm-log">
+          <div class="adm-token"><span>Token payload</span><code id="admToken"></code></div>
+          <ol class="adm-req" id="admReq" aria-live="polite" aria-label="Requests sent"></ol>
+        </div>
+      </div>
+      <p class="frame-note">Try saving as Viewer, then as Editor, then scroll up to the map. Records, roles and request paths here are samples.</p>
+    </div>
+  </section>
+
+  <!-- 3. Discovery pipeline -->
+  <section class="sec s-pipe" id="pipeline" aria-labelledby="h-pipe">
+    <div class="wrap">
+      <header class="sec-head pipe-head">
+        <p class="eyebrow"><span>03</span>Discovery pipeline</p>
+        <h2 id="h-pipe" class="quote">“How does this dataset stay correct next&nbsp;month?”</h2>
+        <p class="lede">That was the question, not how to load it once. So I built an automated Python pipeline that discovers retailer endpoints, instead of a one-off scraper run.</p>
+      </header>
+
+      <div class="pipe" id="pipe">
+        <div class="pipe-bar">
+          <div class="pipe-ctl">
+            <button type="button" class="btn btn-gold" id="pipeRun">Run the pipeline</button>
+            <label class="switch switch-dark"><input type="checkbox" id="pipeBreak"><i aria-hidden="true"></i><span>Break one endpoint</span></label>
+          </div>
+          <p class="pipe-health" id="pipeHealth"><i aria-hidden="true"></i><span>Health check</span><b>OK</b></p>
+        </div>
+
+        <ol class="stations" id="pipeStations">
+          <li data-st="discover"><div class="st-top"><span class="st-n">1</span><b>Discover</b><em class="st-state">Waiting</em></div><p>Find the retailer endpoints.</p><div class="bin" aria-hidden="true"></div></li>
+          <li data-st="validate"><div class="st-top"><span class="st-n">2</span><b>Validate</b><em class="st-state">Waiting</em></div><p>Check each record before it counts.</p><div class="bin" aria-hidden="true"></div></li>
+          <li data-st="load"><div class="st-top"><span class="st-n">3</span><b>Load</b><em class="st-state">Waiting</em></div><p>Load only what passed.</p><div class="bin" aria-hidden="true"></div></li>
+        </ol>
+
+        <div class="pipe-lower">
+          <div class="pipe-backoff" id="pipeBackoff" aria-hidden="true">
+            <p>Retry with backoff</p>
+            <div class="bo-row"><span>try 1</span><i></i></div>
+            <div class="bo-row"><span>wait 1s</span><i style="--w:1"></i></div>
+            <div class="bo-row"><span>wait 2s</span><i style="--w:2"></i></div>
+            <div class="bo-row"><span>wait 4s</span><i style="--w:4"></i></div>
+          </div>
+          <ol class="pipe-log" id="pipeLog" aria-live="polite" aria-label="Pipeline log" data-lenis-prevent></ol>
+          <div class="pipe-alert" id="pipeAlert" role="alert" hidden>
+            <p class="alert-k">Alert raised</p>
+            <p id="pipeAlertText"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-card">
+        <div class="code-cap">
+          <h3>Retry, back off, then alert.</h3>
+          <p>In this sketch, a step that fails for a passing reason gets another try, after one second, then two, then four. The fourth failure raises an alert instead of failing quietly. The lines light up as the run above reaches them.</p>
+          <p class="code-note">Illustrative Python, written for this page.</p>
+        </div>
+        <pre class="code" id="codeRetry" aria-label="Illustrative Python: retry with backoff, then alert"></pre>
+      </div>
+      <p class="frame-note">A sample run, sped up. The endpoints and records are made up.</p>
+    </div>
+  </section>
+
+  <!-- 4. Backend -->
+  <section class="sec s-back" id="backend" aria-labelledby="h-back">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow"><span>04</span>Backend</p>
+        <h2 id="h-back" class="headline">Set up from scratch.</h2>
+        <p class="lede">Node.js, REST and PostgreSQL, with JWT authentication, role-based access and the security middleware around it. Then I tuned it and watched it.</p>
+      </header>
+      <div class="walk">
+        <div class="walk-pin">
+          <div class="stack" id="stack" aria-hidden="true"></div>
+        </div>
+        <ol class="walk-steps" id="walkSteps"></ol>
+      </div>
+      <p class="frame-note">Every code sample here is illustrative, written for this page to show a technique I used. WatchDNA’s code stays with WatchDNA.</p>
+    </div>
+  </section>
+
+  <!-- 5. App -->
+  <section class="sec s-app" id="app" aria-labelledby="h-app">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow"><span>05</span>The app</p>
+        <h2 id="h-app" class="headline">Two platforms, one backend.</h2>
+        <p class="lede">I shipped the iOS and Android app in React Native on Expo and Supabase, with Swift and UIKit on the iOS side. It reuses the same auth, security and data layers.</p>
+      </header>
+      <div class="app-grid">
+        <div class="app-device">
+          <div class="phone-box" id="phoneBox"></div>
+        </div>
+        <div class="review">
+          <p class="review-k">App Store review</p>
+          <ol class="review-steps" id="reviewSteps">
+            <li><b>Built</b><span>React Native on Expo and Supabase. Swift and UIKit on the iOS side.</span></li>
+            <li><b>Submitted</b><span>Sent to App Review.</span></li>
+            <li><b>Guideline 2.1</b><span>App Review wrote back under App Review Guideline 2.1. I handled the correspondence and took the app through.</span></li>
+            <li><b>Live</b><span>The iOS app is live on the App Store.</span></li>
+          </ol>
+          <a class="btn btn-ink review-link" href="https://apps.apple.com/ca/app/watchdna/id6802946233" target="_blank" rel="noopener">See it on the App Store</a>
+        </div>
+      </div>
+      <p class="frame-note">The phone screens are recreated with sample data. Tap a dealer in the list.</p>
+    </div>
+  </section>
+
+  <!-- 6. What it changed -->
+  <section class="sec s-impact" id="impact" aria-labelledby="h-impact">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow"><span>06</span>What it changed</p>
+        <h2 id="h-impact" class="headline">It replaced a paid app.</h2>
+      </header>
+      <div class="impact">
+        <div class="impact-big">
+          <p class="big">100+</p>
+          <p>customers on the platform, counting authorized dealers, paying accounts and regular customers. It became a core part of the business.</p>
+        </div>
+        <ul class="impact-list">
+          <li><b>In-house</b><span>The locator I built replaced a third-party app the company had been paying for.</span></li>
+          <li><b>Traffic</b><span>Traffic was up within six months of it going live.</span></li>
+          <li><b>Every pipeline</b><span>I automated and maintained every data pipeline behind the platform and ran the routine bug fixes.</span></li>
+          <li><b>Around the code</b><span>I organized WatchDNA’s technical discussions into one knowledge base, set up kanban boards the other members worked from, and onboarded other students with Google Sheets, Forms and Apps Script.</span></li>
+        </ul>
+      </div>
+      <footer class="foot">
+        <a class="foot-link" href="/">Back to asmit.space</a>
+        <p>The locator, admin console, pipeline run and app screens on this page are recreations with made-up dealers, brands, cities and records. The code samples are illustrative and were written for this page; WatchDNA’s code stays with WatchDNA. The WatchDNA name belongs to Northern Watch Services Inc.</p>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<script src="/myt/vendor/gsap.min.js" defer></script>
+<script src="/myt/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/myt/vendor/lenis.min.js" defer></script>
+<script src="/watchdna/js/data.js" defer></script>
+<script src="/watchdna/js/map.js" defer></script>
+<script src="/watchdna/js/console.js" defer></script>
+<script src="/watchdna/js/pipeline.js" defer></script>
+<script src="/watchdna/js/watchdna.js" defer></script>
+</body>
+</html>
