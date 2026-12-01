@@ -1,0 +1,23 @@
+/* asmit.space shell tokens, shared by the landing page, the room, the desktop and the resume.
+   The palette is taken from the room render itself: concrete walls, a bone-white guitar,
+   and the mint glow of the keyboard as the one accent. Showcase pages do not use this file;
+   each of those carries its subject's own brand. */
+:root {
+  --night: #09090A;
+  --coal: #121214;
+  --slate: #1C1C20;
+  --concrete: #8B8B8E;
+  --fog: #B9B9BC;
+  --bone: #F2F0EB;
+  --mint: #9DFFC0;
+  --mint-deep: #3FD98A;
+  --ink: var(--bone);
+  --ink-2: rgba(242, 240, 235, .72);
+  --ink-3: rgba(242, 240, 235, .5);
+  --line: rgba(242, 240, 235, .12);
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --gutter: clamp(20px, 5vw, 72px);
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --radius: 18px;
+}
