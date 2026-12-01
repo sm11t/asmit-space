@@ -241,8 +241,41 @@
     if (lenis) lenis.start();
   });
 
+  /* ---------- Coming back ---------- */
+  // Leaving for the room or a showcase and coming back, by the Back button or by a
+  // "back to asmit.space" link, lands where the visitor left off. The index is drawn
+  // by script, so the browser's own restore runs before the page has its height;
+  // this one runs after. A first visit and a link with a #section start as usual.
+  const POS_KEY = 'asmit.home.scrollY';
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const savePosition = () => { try { sessionStorage.setItem(POS_KEY, String(Math.round(scrollY))); } catch (e) { /* private mode */ } };
+  window.addEventListener('pagehide', savePosition);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') savePosition(); });
+
+  function restorePosition() {
+    if (location.hash) return;
+    let y = 0;
+    try { y = Number(sessionStorage.getItem(POS_KEY)) || 0; } catch (e) { return; }
+    if (y <= 0) return;
+    const nav = performance.getEntriesByType('navigation')[0];
+    let fromThisSite = false;
+    try { fromThisSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) { /* no referrer */ }
+    if (!(fromThisSite || (nav && nav.type !== 'navigate'))) return;
+    const go = () => {
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+      if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+      else scrollTo(0, y);
+    };
+    go();
+    // Fonts and pictures can still change the page's height; settle once more unless the visitor has moved.
+    let moved = false;
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((type) => addEventListener(type, () => { moved = true; }, { once: true, passive: true }));
+    addEventListener('load', () => { if (!moved) go(); }, { once: true });
+  }
+
   /* ---------- Start ---------- */
   motion();
+  restorePosition();
   reveal();
   navState();
   // The copy shows at once; the room fades in when its picture has arrived.
