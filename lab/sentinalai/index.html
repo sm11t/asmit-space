@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SentinalAI · Asmit Datta</title>
+<meta name="description" content="An AI-powered CCTV camera that reads LiDAR and proximity sensors to map the objects in its view, detects them with YOLOv8 in Python, and shows the readings and detections live.">
+<meta name="theme-color" content="#09090A">
+<meta property="og:title" content="SentinalAI · Asmit Datta">
+<meta property="og:description" content="A camera that maps what it sees.">
+<meta property="og:type" content="article">
+<script>
+  // Set the mode before first paint, the same way the showcases do.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('static');
+    // Opened from the portfolio's desktop, the window already has its own way back.
+    if (window.self !== window.top) root.classList.add('embedded');
+  })();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='2' fill='none' stroke='%23FF4F3F' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lab/lab.css">
+</head>
+<body data-entry="sentinalai">
+
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="desk">
+  <div class="desk-bar">
+    <a class="home" href="/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>asmit.space</a>
+    <span class="desk-title">Lab notebook</span>
+  </div>
+  <nav class="tabs" aria-label="Lab notebook entries">
+    <a href="/lab/jobify/" style="--c:#3A7EBF"><span class="no">01</span><span class="dot"></span><span class="tab-name">JobifyASU</span></a>
+    <a href="/lab/lynti/" style="--c:#00FF00"><span class="no">02</span><span class="dot"></span><span class="tab-name">Lynti</span></a>
+    <a href="/lab/neuropilot/" style="--c:#FFA500"><span class="no">03</span><span class="dot"></span><span class="tab-name">NeuroPilot</span></a>
+    <a href="/lab/sentinalai/" aria-current="page" style="--c:#FF4F3F"><span class="no">04</span><span class="dot"></span><span class="tab-name">SentinalAI</span></a>
+  </nav>
+</header>
+
+<main class="sheet" id="main">
+<article class="paper">
+
+  <div class="sheet-head"><span><b>No. 04</b> · 2025</span><span>Computer vision, sensors</span></div>
+
+  <section class="cover solo" aria-labelledby="h-name">
+    <div>
+      <h1 class="name" id="h-name">SentinalAI</h1>
+      <p class="claim">A CCTV camera that <mark>maps what it sees</mark>.</p>
+      <p class="lede">LiDAR and proximity sensors map the objects in the camera's view. YOLOv8, in Python, detects them. The screen shows the sensor readings and the detections live.</p>
+    </div>
+    <dl class="spec">
+      <div><dt>Year</dt><dd>2025</dd></div>
+      <div><dt>Stack</dt><dd>Python, YOLOv8, LiDAR and proximity sensors</dd></div>
+      <div><dt>Source</dt><dd>No public source</dd></div>
+    </dl>
+  </section>
+
+  <section class="sec" aria-labelledby="h-how">
+    <p class="label"><b>02</b> How it works</p>
+    <h2 class="h2" id="h-how">Two inputs, one screen.</h2>
+
+    <div class="mech wide" data-mech>
+      <figure class="diagram">
+        <svg class="d" viewBox="0 0 520 236" role="img" aria-labelledby="d-title">
+          <title id="d-title">Camera frames go to YOLOv8 in Python for detection, the LiDAR and proximity sensors map the objects in view, and both go to one live display.</title>
+          <defs>
+            <marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="head" d="M0,0 L8,4 L0,8 z"/></marker>
+          </defs>
+
+          <g data-s="1"><rect class="box" x="12" y="34" width="140" height="56" rx="8"/><text class="t1" x="26" y="58">Camera</text><text class="t2" x="26" y="77">video frames</text></g>
+          <g data-s="2"><rect class="box" x="12" y="146" width="320" height="56" rx="8"/><text class="t1" x="26" y="170">LiDAR and proximity sensors</text><text class="t2" x="26" y="189">map the objects in view</text></g>
+
+          <g data-s="1"><rect class="box" x="174" y="34" width="158" height="56" rx="8"/><text class="t1" x="188" y="58">YOLOv8 in Python</text><text class="t2" x="188" y="77">detects objects</text></g>
+
+          <g data-s="3"><rect class="box" x="372" y="74" width="136" height="88" rx="8"/><text class="t1" x="386" y="108">Live display</text><text class="t2" x="386" y="128">detections</text><text class="t2" x="386" y="143">and readings</text></g>
+
+          <path class="edge" data-s="1" pathLength="1" d="M152,62 H172" marker-end="url(#ah)"/>
+          <path class="edge" data-s="1 3" pathLength="1" d="M332,62 C354,62 350,104 370,104" marker-end="url(#ah)"/>
+          <path class="edge" data-s="2 3" pathLength="1" d="M332,174 C354,174 350,134 370,134" marker-end="url(#ah)"/>
+        </svg>
+        <p class="swipe" aria-hidden="true">Swipe the diagram sideways to see all of it.</p>
+      </figure>
+
+      <div>
+        <ol class="steps">
+          <li><button type="button" class="step" data-step="1" aria-pressed="false"><span class="n">1</span><span><strong>See</strong><span class="t">Frames from the camera go to YOLOv8, which detects the objects in view.</span></span></button></li>
+          <li><button type="button" class="step" data-step="2" aria-pressed="false"><span class="n">2</span><span><strong>Measure</strong><span class="t">The LiDAR and proximity sensors map the objects in the camera's view.</span></span></button></li>
+          <li><button type="button" class="step" data-step="3" aria-pressed="false"><span class="n">3</span><span><strong>Show</strong><span class="t">The screen shows the detections and the sensor readings live.</span></span></button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <nav class="pager" aria-label="Other entries">
+      <a href="/lab/neuropilot/"><small>Previous · No. 03</small><span>NeuroPilot</span></a>
+      <a href="/lab/jobify/"><small>Back to · No. 01</small><span>JobifyASU</span></a>
+    </nav>
+    <p class="fine"><a class="back" href="/">Back to asmit.space.</a> There is no public source for this entry, so it stays short. The diagram is drawn from the project description, not from code.</p>
+  </footer>
+
+</article>
+</main>
+
+<script src="/lab/lab.js" defer></script>
+</body>
+</html>

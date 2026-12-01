@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NeuroPilot · Asmit Datta</title>
+<meta name="description" content="An Electron browser shell with a Work mode, a Relax mode and a summarize button: the page's text crosses the preload bridge to gpt-3.5-turbo and comes back as three bullets.">
+<meta name="theme-color" content="#09090A">
+<meta property="og:title" content="NeuroPilot · Asmit Datta">
+<meta property="og:description" content="Work, Relax, and a summarize button.">
+<meta property="og:type" content="article">
+<script>
+  // Set the mode before first paint, the same way the showcases do.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('static');
+    // Opened from the portfolio's desktop, the window already has its own way back.
+    if (window.self !== window.top) root.classList.add('embedded');
+  })();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23FFA500'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lab/lab.css">
+</head>
+<body data-entry="neuropilot">
+
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="desk">
+  <div class="desk-bar">
+    <a class="home" href="/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>asmit.space</a>
+    <span class="desk-title">Lab notebook</span>
+  </div>
+  <nav class="tabs" aria-label="Lab notebook entries">
+    <a href="/lab/jobify/" style="--c:#3A7EBF"><span class="no">01</span><span class="dot"></span><span class="tab-name">JobifyASU</span></a>
+    <a href="/lab/lynti/" style="--c:#00FF00"><span class="no">02</span><span class="dot"></span><span class="tab-name">Lynti</span></a>
+    <a href="/lab/neuropilot/" aria-current="page" style="--c:#FFA500"><span class="no">03</span><span class="dot"></span><span class="tab-name">NeuroPilot</span></a>
+    <a href="/lab/sentinalai/" style="--c:#FF4F3F"><span class="no">04</span><span class="dot"></span><span class="tab-name">SentinalAI</span></a>
+  </nav>
+</header>
+
+<main class="sheet" id="main">
+<article class="paper">
+
+  <div class="sheet-head"><span><b>No. 03</b> · 2025</span><span>Electron desktop app</span></div>
+
+  <section class="cover" aria-labelledby="h-name">
+    <div>
+      <h1 class="name" id="h-name">NeuroPilot</h1>
+      <p class="claim">Work, Relax, and <mark>a summarize button</mark>.</p>
+      <p class="lede">An Electron app that sorts the services you use into Work and Relax, gives each mode its own home screen, and puts a language model behind two buttons. One summarizes the page you are reading. The other says whether to keep working or take a break.</p>
+      <dl class="spec">
+        <div><dt>Year</dt><dd>2025</dd></div>
+        <div><dt>Built</dt><dd>With two collaborators, over two days</dd></div>
+        <div><dt>Stack</dt><dd>Electron, JavaScript, HTML and CSS, Tailwind, OpenAI API (gpt-3.5-turbo), electron-store</dd></div>
+        <div><dt>Source</dt><dd><a href="https://github.com/sm11t/NeuroPilot" rel="noopener">github.com/sm11t/NeuroPilot</a></dd></div>
+      </dl>
+    </div>
+
+    <figure class="specimen">
+      <div class="specimen-card">
+        <div class="np" data-np role="group" aria-label="Recreation of the summarizer view: a browser with a URL bar, a sample page and a round orange S button">
+          <div class="np-chrome" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="np-controls" aria-hidden="true"><span class="url">https://www.example.com</span><span class="go">Go</span></div>
+          <div class="np-page" aria-hidden="true">
+            <h4>A sample article</h4>
+            <p>Any page loads in the webview. This one is filler.</p>
+            <div class="ln"></div><div class="ln" style="width:92%"></div><div class="ln" style="width:96%"></div><div class="ln" style="width:70%"></div>
+            <div class="ln" style="margin-top:18px"></div><div class="ln" style="width:88%"></div><div class="ln" style="width:94%"></div><div class="ln" style="width:56%"></div>
+          </div>
+          <button type="button" class="np-s" title="Summarize" aria-label="Summarize">S</button>
+          <div class="np-overlay">
+            <div class="np-panel" role="dialog" aria-label="Summarize Article">
+              <h5>Summarize Article</h5>
+              <textarea readonly aria-label="Summary" placeholder="Your summary will appear here…"></textarea>
+              <div><button type="button" data-np-do>Summarize</button><button type="button" data-np-close>Close</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption><b>Fig. 1</b> The summarizer view, recreated in HTML. Press S, then Summarize. The summary here is sample text; the app's came from gpt-3.5-turbo.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec" aria-labelledby="h-how">
+    <p class="label"><b>02</b> How it works</p>
+    <h2 class="h2" id="h-how">Page text, the long way round.</h2>
+    <p class="intro">Electron keeps web pages away from Node, and this app sends everything through the main process. The overlay asks main for the text, main reaches into the <code>&lt;webview&gt;</code>, and the text crosses the preload bridge again on its way to the model.</p>
+
+    <div class="mech" data-mech>
+      <figure class="diagram">
+        <svg class="d" viewBox="0 0 520 540" role="img" aria-labelledby="d-title">
+          <title id="d-title">A sequence diagram with five lifelines: renderer, preload, main process, webview and OpenAI. The renderer asks for the page text through preload, main reads innerText from the webview, the text goes back through preload to main, main adds the last five exchanges from electron-store, calls OpenAI, and returns the summary to the renderer.</title>
+          <defs>
+            <marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="head" d="M0,0 L8,4 L0,8 z"/></marker>
+          </defs>
+
+          <g text-anchor="middle">
+            <rect class="box" x="12" y="12" width="92" height="46" rx="8"/><text class="t1" x="58" y="33">Renderer</text><text class="t2" x="58" y="50">overlay</text>
+            <rect class="box" x="116" y="12" width="92" height="46" rx="8"/><text class="t1" x="162" y="33">Preload</text><text class="t2" x="162" y="50">novaAPI</text>
+            <rect class="box" x="220" y="12" width="92" height="46" rx="8"/><text class="t1" x="266" y="33">Main</text><text class="t2" x="266" y="50">ipcMain</text>
+            <rect class="box" x="324" y="12" width="92" height="46" rx="8"/><text class="t1" x="370" y="33">Webview</text><text class="t2" x="370" y="50">the page</text>
+            <rect class="box" x="428" y="12" width="92" height="46" rx="8"/><text class="t1" x="474" y="33">OpenAI</text><text class="t2" x="474" y="50">chat API</text>
+          </g>
+          <path class="life" d="M58,58 V528 M162,58 V528 M266,58 V528 M370,58 V528 M474,58 V528"/>
+
+          <g text-anchor="middle">
+            <g data-s="1"><path class="edge" pathLength="1" d="M58,96 H158" marker-end="url(#ah)"/><text class="te" x="110" y="88">getPageText()</text></g>
+            <g data-s="1"><path class="edge" pathLength="1" d="M162,130 H262" marker-end="url(#ah)"/><text class="te" x="214" y="122">get-page-text</text></g>
+
+            <g data-s="2"><path class="edge" pathLength="1" d="M266,172 H366" marker-end="url(#ah)"/><text class="te" x="318" y="164">innerText</text></g>
+            <g data-s="2"><path class="edge dash" d="M370,206 H270" marker-end="url(#ah)"/><text class="te" x="318" y="198">text</text></g>
+            <g data-s="2"><path class="edge dash" d="M266,240 H62" marker-end="url(#ah)"/><text class="te" x="214" y="232">text</text></g>
+
+            <g data-s="3"><path class="edge" pathLength="1" d="M58,282 H158" marker-end="url(#ah)"/><text class="te" x="110" y="274">summarizePage()</text></g>
+            <g data-s="3"><path class="edge" pathLength="1" d="M162,316 H262" marker-end="url(#ah)"/><text class="te" x="214" y="308">summarize-text</text></g>
+
+            <g data-s="4"><rect class="box" x="206" y="342" width="120" height="46" rx="8"/><text class="t1" x="266" y="362">Memory</text><text class="t2" x="266" y="379">last 5 Q&amp;A</text></g>
+            <g data-s="4"><path class="edge" pathLength="1" d="M266,420 H470" marker-end="url(#ah)"/><text class="te" x="418" y="412">messages</text></g>
+
+            <g data-s="5"><path class="edge dash" d="M474,456 H270" marker-end="url(#ah)"/><text class="te" x="418" y="448">answer</text></g>
+            <g data-s="5"><path class="edge dash" d="M266,498 H62" marker-end="url(#ah)"/><text class="te" x="162" y="490">summary</text></g>
+          </g>
+        </svg>
+        <p class="swipe" aria-hidden="true">Swipe the diagram sideways to see all of it.</p>
+      </figure>
+
+      <div>
+        <ol class="steps">
+          <li><button type="button" class="step" data-step="1" aria-pressed="false"><span class="n">1</span><span><strong>Ask</strong><span class="t">Summarize in the overlay calls <code>window.novaAPI.getPageText()</code>, which the preload script exposes through <code>contextBridge</code>.</span></span></button></li>
+          <li><button type="button" class="step" data-step="2" aria-pressed="false"><span class="n">2</span><span><strong>Read the page</strong><span class="t">The main process runs <code>document.body.innerText</code> inside the webview and hands the text back to the renderer.</span></span></button></li>
+          <li><button type="button" class="step" data-step="3" aria-pressed="false"><span class="n">3</span><span><strong>Trim and send</strong><span class="t">The preload bridge keeps the first 10,000 characters and invokes <code>summarize-text</code> over IPC.</span></span></button></li>
+          <li><button type="button" class="step" data-step="4" aria-pressed="false"><span class="n">4</span><span><strong>Add memory</strong><span class="t">llmService sends a prompt asking for three concise bullets, the last five question and answer pairs from electron-store, then the text.</span></span></button></li>
+          <li><button type="button" class="step" data-step="5" aria-pressed="false"><span class="n">5</span><span><strong>Answer</strong><span class="t">gpt-3.5-turbo replies. The answer is saved back to the store and shown in the overlay.</span></span></button></li>
+        </ol>
+        <p class="steps-hint">Select a step to light up its part of the diagram.</p>
+      </div>
+    </div>
+
+    <div class="bench">
+      <figure class="code">
+        <pre aria-label="JavaScript excerpt from main.js"><code><span class="ln">27</span><span class="c">// IPC: get raw page text from &lt;webview&gt;</span>
+<span class="ln">28</span>ipcMain.<span class="f">handle</span>(<span class="s">'get-page-text'</span>, <span class="k">async</span> () =&gt; {
+<span class="ln">29</span>  console.<span class="f">log</span>(<span class="s">'IPC Main: get-page-text invoked'</span>);
+<span class="ln">30</span>  <span class="k">try</span> {
+<span class="hl"><span class="ln">31</span>    <span class="k">const</span> text = <span class="k">await</span> mainWindow.webContents.<span class="f">executeJavaScript</span>(</span>
+<span class="hl"><span class="ln">32</span>      <span class="s">`document.querySelector('webview').executeJavaScript("document.body.innerText")`</span></span>
+<span class="ln">33</span>    );</code></pre>
+        <figcaption><b>main.js</b>, lines 27 to 33, as committed. Script inside a script: the window runs code that asks the webview to run code of its own.</figcaption>
+      </figure>
+
+      <div class="notes">
+        <h3>On the bench</h3>
+        <ul>
+          <li>The app opens on a screen for sorting services into Work and Relax, then a mode picker, then a home screen for each mode.</li>
+          <li>The Relax home has a health card. Sample blood pressure, sleep and step values go to the same model, which answers in two lines.</li>
+          <li>The other widgets on the home screens, like weather and events, are static in the code.</li>
+          <li>Three of us committed to it over two days in April 2025. I started the repository with the Electron shell, the IPC bridge and the first summarizer.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <nav class="pager" aria-label="Other entries">
+      <a href="/lab/lynti/"><small>Previous · No. 02</small><span>Lynti</span></a>
+      <a href="/lab/sentinalai/"><small>Next · No. 04</small><span>SentinalAI</span></a>
+    </nav>
+    <p class="fine"><a class="back" href="/">Back to asmit.space.</a> The browser window above is a recreation in HTML with a sample page and a sample summary, not a screenshot. The code excerpt is copied from the repository as committed.</p>
+  </footer>
+
+</article>
+</main>
+
+<script src="/lab/lab.js" defer></script>
+</body>
+</html>

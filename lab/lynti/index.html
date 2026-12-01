@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lynti · Asmit Datta</title>
+<meta name="description" content="Driver and rider apps for ride booking and sharing in Shillong, India, where Uber and other large ride-hailing companies are not allowed. React Native, Expo, Clerk, Neon Postgres and Google Maps.">
+<meta name="theme-color" content="#09090A">
+<meta property="og:title" content="Lynti · Asmit Datta">
+<meta property="og:description" content="Ride booking for Shillong, where Uber is not allowed.">
+<meta property="og:type" content="article">
+<script>
+  // Set the mode before first paint, the same way the showcases do.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('static');
+    // Opened from the portfolio's desktop, the window already has its own way back.
+    if (window.self !== window.top) root.classList.add('embedded');
+  })();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='5' fill='%231C1C1C'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2300FF00'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lab/lab.css">
+</head>
+<body data-entry="lynti">
+
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="desk">
+  <div class="desk-bar">
+    <a class="home" href="/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>asmit.space</a>
+    <span class="desk-title">Lab notebook</span>
+  </div>
+  <nav class="tabs" aria-label="Lab notebook entries">
+    <a href="/lab/jobify/" style="--c:#3A7EBF"><span class="no">01</span><span class="dot"></span><span class="tab-name">JobifyASU</span></a>
+    <a href="/lab/lynti/" aria-current="page" style="--c:#00FF00"><span class="no">02</span><span class="dot"></span><span class="tab-name">Lynti</span></a>
+    <a href="/lab/neuropilot/" style="--c:#FFA500"><span class="no">03</span><span class="dot"></span><span class="tab-name">NeuroPilot</span></a>
+    <a href="/lab/sentinalai/" style="--c:#FF4F3F"><span class="no">04</span><span class="dot"></span><span class="tab-name">SentinalAI</span></a>
+  </nav>
+</header>
+
+<main class="sheet" id="main">
+<article class="paper">
+
+  <div class="sheet-head"><span><b>No. 02</b> · 2024</span><span>React Native, two apps</span></div>
+
+  <section class="cover" aria-labelledby="h-name">
+    <div>
+      <h1 class="name" id="h-name">Lynti</h1>
+      <p class="claim">Ride booking for <mark>Shillong, India</mark>, where Uber is not allowed.</p>
+      <p class="lede">Uber and the other large ride-hailing companies are not allowed in Shillong. Lynti is a rider app and a driver app that put booking and sharing a ride on the phone, built to save drivers' earnings. The two apps talk over WebSockets.</p>
+      <p class="lede">The repository below is the rider app: sign-in, search, and a route drawn on the map.</p>
+      <dl class="spec">
+        <div><dt>Year</dt><dd>2024</dd></div>
+        <div><dt>Built</dt><dd>With one collaborator</dd></div>
+        <div><dt>Stack</dt><dd>React Native (Expo), TypeScript, NativeWind, Clerk, Neon Postgres, Google Maps Platform, Node.js, WebSockets</dd></div>
+      </dl>
+    </div>
+
+    <figure class="specimen">
+      <div class="specimen-card">
+        <div class="phone" data-lynti role="group" aria-label="Recreation of the rider app's search screen with sample places">
+          <div class="phone-screen">
+            <div class="ly-top">
+              <span class="x" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M5 5l10 10M15 5 5 15" stroke="red" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+              <span class="ttl">Destination</span>
+              <span class="ok" aria-hidden="true"><svg viewBox="0 0 20 20" width="22" height="22"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#A6A6A6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+            <div class="ly-card">
+              <div class="ly-field"><span class="ly-ring" aria-hidden="true"></span><div><label for="ly-start">Start</label><input id="ly-start" type="text" placeholder="Current Location" autocomplete="off" spellcheck="false"></div></div>
+              <div class="ly-field"><span class="ly-ring full" aria-hidden="true"></span><div><label for="ly-dest">Destination</label><input id="ly-dest" type="text" placeholder="Enter Destination" autocomplete="off" spellcheck="false"></div></div>
+            </div>
+            <ul class="ly-list" aria-live="polite" aria-label="Results"></ul>
+          </div>
+        </div>
+      </div>
+      <figcaption><b>Fig. 1</b> The rider app's search screen, recreated in HTML. Type a place: the list is sample data, filtered after a 300 ms pause, the way the app waited before calling Google.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec" aria-labelledby="h-how">
+    <p class="label"><b>02</b> How it works</p>
+    <h2 class="h2" id="h-how">From a search box to a drawn route.</h2>
+    <p class="intro">Every screen is a file under <code>app/</code>, routed by Expo Router. Sign-in goes through Clerk, riders are saved in Neon Postgres, and search and routing call Google's Maps APIs straight from the phone.</p>
+
+    <div class="mech" data-mech>
+      <figure class="diagram">
+        <svg class="d" viewBox="0 0 520 524" role="img" aria-labelledby="d-title">
+          <title id="d-title">The rider app's five screens in order, with Clerk, an Expo API route and Neon Postgres for sign-up, Google Places and Directions for search and routing, and the driver app connected over WebSockets outside this repository.</title>
+          <defs>
+            <marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="head" d="M0,0 L8,4 L0,8 z"/></marker>
+          </defs>
+
+          <rect class="zone" x="12" y="12" width="214" height="388" rx="30"/>
+          <text class="tl" x="32" y="38">Rider app · Expo Router</text>
+
+          <g data-s="1"><rect class="box" x="30" y="52" width="178" height="50" rx="8"/><text class="t1" x="44" y="74">Onboarding</text><text class="t2" x="44" y="92">(auth)/welcome</text></g>
+          <g data-s="1 2"><rect class="box" x="30" y="120" width="178" height="50" rx="8"/><text class="t1" x="44" y="142">Sign in / up</text><text class="t2" x="44" y="160">Clerk</text></g>
+          <g data-s="3"><rect class="box" x="30" y="188" width="178" height="50" rx="8"/><text class="t1" x="44" y="210">Home</text><text class="t2" x="44" y="228">expo-location</text></g>
+          <g data-s="3 4"><rect class="box" x="30" y="256" width="178" height="50" rx="8"/><text class="t1" x="44" y="278">Search</text><text class="t2" x="44" y="296">search.tsx</text></g>
+          <g data-s="5"><rect class="box" x="30" y="324" width="178" height="50" rx="8"/><text class="t1" x="44" y="346">Find ride</text><text class="t2" x="44" y="364">react-native-maps</text></g>
+
+          <path class="edge" data-s="1" pathLength="1" d="M119,102 V118" marker-end="url(#ah)"/>
+          <path class="edge" data-s="3" pathLength="1" d="M119,170 V186" marker-end="url(#ah)"/>
+          <path class="edge" data-s="3" pathLength="1" d="M119,238 V254" marker-end="url(#ah)"/>
+          <path class="edge" data-s="5" pathLength="1" d="M119,306 V322" marker-end="url(#ah)"/>
+
+          <g data-s="1"><rect class="box" x="296" y="52" width="214" height="50" rx="8"/><text class="t1" x="310" y="74">Clerk</text><text class="t2" x="310" y="92">email, Google OAuth</text></g>
+          <g data-s="2"><rect class="box" x="296" y="120" width="214" height="50" rx="8"/><text class="t1" x="310" y="142">POST /(api)/user</text><text class="t2" x="310" y="160">Expo API route</text></g>
+          <g data-s="2"><rect class="box" x="296" y="188" width="214" height="50" rx="8"/><text class="t1" x="310" y="210">Neon Postgres</text><text class="t2" x="310" y="228">INSERT INTO users</text></g>
+          <path class="edge" data-s="1" pathLength="1" d="M208,138 C252,138 250,77 294,77" marker-end="url(#ah)"/>
+          <path class="edge" data-s="2" pathLength="1" d="M208,152 C250,152 252,145 294,145" marker-end="url(#ah)"/>
+          <path class="edge" data-s="2" pathLength="1" d="M403,170 V186" marker-end="url(#ah)"/>
+
+          <rect class="zone" x="282" y="252" width="236" height="148" rx="14"/>
+          <text class="tl" x="296" y="274">Google Maps Platform</text>
+          <g data-s="3"><rect class="box" x="296" y="284" width="214" height="32" rx="7"/><text class="t1" x="310" y="305">Places Autocomplete</text></g>
+          <g data-s="4"><rect class="box" x="296" y="324" width="214" height="32" rx="7"/><text class="t1" x="310" y="345">Place Details</text></g>
+          <g data-s="5"><rect class="box" x="296" y="364" width="214" height="32" rx="7"/><text class="t1" x="310" y="385">Directions</text></g>
+          <path class="edge" data-s="3" pathLength="1" d="M208,272 C252,272 250,300 294,300" marker-end="url(#ah)"/>
+          <path class="edge" data-s="4" pathLength="1" d="M208,290 C252,290 250,340 294,340" marker-end="url(#ah)"/>
+          <path class="edge" data-s="5" pathLength="1" d="M208,349 C252,349 250,380 294,380" marker-end="url(#ah)"/>
+
+          <path class="edge dash" data-s="6" d="M119,402 V452" marker-start="url(#ah)" marker-end="url(#ah)"/>
+          <text class="te" data-s="6" x="132" y="431">WebSockets</text>
+          <g data-s="6"><rect class="ext" x="12" y="456" width="214" height="56" rx="14"/><text class="t1" x="32" y="480">Driver app</text><text class="t2" x="32" y="499">not in this repository</text></g>
+        </svg>
+        <p class="swipe" aria-hidden="true">Swipe the diagram sideways to see all of it.</p>
+      </figure>
+
+      <div>
+        <ol class="steps">
+          <li><button type="button" class="step" data-step="1" aria-pressed="false"><span class="n">1</span><span><strong>Sign in</strong><span class="t">Clerk handles email and Google sign-in. Its session token is kept in the phone's SecureStore.</span></span></button></li>
+          <li><button type="button" class="step" data-step="2" aria-pressed="false"><span class="n">2</span><span><strong>Save the rider</strong><span class="t">On first sign-up the app posts name, email and Clerk id to an Expo API route, which inserts the row into Neon Postgres.</span></span></button></li>
+          <li><button type="button" class="step" data-step="3" aria-pressed="false"><span class="n">3</span><span><strong>Search</strong><span class="t">Start and Destination share one search. Each keystroke restarts a 300 ms timer, and only a pause calls Places Autocomplete.</span></span></button></li>
+          <li><button type="button" class="step" data-step="4" aria-pressed="false"><span class="n">4</span><span><strong>Pin it</strong><span class="t">Picking a result asks Place Details for its coordinates, then moves the cursor to the next field.</span></span></button></li>
+          <li><button type="button" class="step" data-step="5" aria-pressed="false"><span class="n">5</span><span><strong>Route</strong><span class="t">Find Ride calls Directions, decodes the polyline, and draws it on the map with the distance and the duration.</span></span></button></li>
+          <li><button type="button" class="step" data-step="6" aria-pressed="false"><span class="n">6</span><span><strong>The driver side</strong><span class="t">The driver app and the WebSocket link between the two apps are not in this repository.</span></span></button></li>
+        </ol>
+        <p class="steps-hint">Select a step to light up its part of the diagram.</p>
+      </div>
+    </div>
+
+    <div class="bench">
+      <figure class="code">
+        <pre aria-label="TypeScript excerpt from search.tsx"><code><span class="ln">47</span><span class="k">const</span> <span class="f">handleInputChange</span> = (text: string) =&gt; {
+<span class="ln">48</span>    <span class="f">setTransientInput</span>(text);
+<span class="ln">49</span>    <span class="f">clearTimeout</span>(debounceTimeout.current);
+<span class="hl"><span class="ln">50</span>    debounceTimeout.current = <span class="f">setTimeout</span>(() =&gt; <span class="f">fetchPlaces</span>(text), <span class="k">300</span>);</span>
+<span class="ln">51</span>};</code></pre>
+        <figcaption><b>app/(root)/(stray_pages)/search.tsx</b>, lines 47 to 51, as committed. One timer for both fields: typing cancels the last request before it is sent.</figcaption>
+      </figure>
+
+      <div class="notes">
+        <h3>On the bench</h3>
+        <ul>
+          <li>The onboarding screens name the route: the easiest way between Shillong and Guwahati, with fixed and transparent pricing.</li>
+          <li>The user's location and the driver list live in two small zustand stores.</li>
+          <li>Two of us committed to this repository. I built sign-in, the home screen and search; my collaborator built sign-up, the route screen, and the profile and password screens.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <nav class="pager" aria-label="Other entries">
+      <a href="/lab/jobify/"><small>Previous · No. 01</small><span>JobifyASU</span></a>
+      <a href="/lab/neuropilot/"><small>Next · No. 03</small><span>NeuroPilot</span></a>
+    </nav>
+    <p class="fine"><a class="back" href="/">Back to asmit.space.</a> The phone screen above is a recreation in HTML with sample places, not a screenshot. The code excerpt is copied from the repository as committed.</p>
+  </footer>
+
+</article>
+</main>
+
+<script src="/lab/lab.js" defer></script>
+</body>
+</html>
