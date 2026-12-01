@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pash · Asmit Datta</title>
+<meta name="description" content="How Pash splits a song into vocals, drums, bass and other with Demucs v4: S3 uploads, an SQS queue, and a CUDA GPU worker off the request path. With a working four-channel mixer.">
+<meta name="theme-color" content="#09090b">
+<meta property="og:title" content="Pash · Asmit Datta">
+<meta property="og:description" content="One song in. Four stems out.">
+<meta property="og:type" content="article">
+<script>
+  // Decide the mode before first paint, so the page never flashes the wrong layout.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('static');
+    // Opened from the portfolio's desktop, the window already has its own way back.
+    if (window.self !== window.top) root.classList.add('embedded');
+  })();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Cg fill='%2322c55e'%3E%3Crect x='6' y='12' width='3' height='8' rx='1.5'/%3E%3Crect x='11.5' y='7' width='3' height='18' rx='1.5'/%3E%3Crect x='17' y='10' width='3' height='12' rx='1.5'/%3E%3Crect x='22.5' y='13' width='3' height='6' rx='1.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/stems/css/stems.css">
+</head>
+<body>
+
+<a class="skip" href="#journey">Skip to the content</a>
+
+<header class="nav" id="nav">
+  <a class="nav-home" href="/" aria-label="Back to asmit.space">
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Asmit</span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <span class="nav-ind" id="navInd" aria-hidden="true"></span>
+    <a href="#journey" data-go="journey">Journey</a>
+    <a href="#mixer" data-go="mixer">Mixer</a>
+    <a href="#architecture" data-go="architecture">Code</a>
+    <a href="#why" data-go="why">Why</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- 1. Hero: one waveform separates into four. -->
+  <section class="sec hero" id="top" aria-labelledby="h-hero">
+    <div class="hero-copy">
+      <p class="wordmark">Pash</p>
+      <h1 id="h-hero" class="display">One song in.<br><span>Four stems out.</span></h1>
+      <p class="lede">I built Pash to pull a song apart into vocals, drums, bass and everything else. Demucs v4 does the separation on a CUDA GPU, and a queue keeps that work off the request path.</p>
+      <div class="hero-actions">
+        <a class="btn btn-go" href="/pash/">Open the app</a>
+        <a class="btn btn-quiet" href="#mixer" data-go="mixer">Hear the mixer</a>
+      </div>
+      <ul class="stack" aria-label="Built with">
+        <li>Demucs v4</li><li>CUDA</li><li>AWS S3</li><li>SQS</li><li>FastAPI</li><li>React</li>
+      </ul>
+    </div>
+    <div class="wave" id="wave" role="img" aria-label="A drawn waveform of a mixed song that separates, as you scroll, into four lanes: drums, bass, vocals and other.">
+      <canvas id="waveCanvas"></canvas>
+      <p class="wave-cap" aria-hidden="true">Every song, split into these four.</p>
+      <ol class="wave-labels" aria-hidden="true">
+        <li>Drums</li><li>Bass</li><li>Vocals</li><li>Other</li>
+      </ol>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"><span>Scroll</span><i></i></div>
+  </section>
+
+  <!-- 2. The journey: a scroll-driven walk from file to stems. -->
+  <section class="sec journey" id="journey" aria-labelledby="h-journey">
+    <div class="j-inner">
+      <header class="j-head">
+        <p class="eyebrow">The journey</p>
+        <h2 id="h-journey" class="headline">Upload to stems.</h2>
+      </header>
+
+      <div class="j-diagram" id="diagram" role="img" aria-label="Diagram, recreated: the browser uploads to the API. The API writes the file to S3 and a message to the SQS queue. A GPU worker takes the message, pulls the file from S3, runs Demucs, and writes four stems back to S3. The browser loads the stems from S3."></div>
+
+      <div class="j-foot">
+        <ol class="steps" id="steps">
+          <li><b>Pick a song.</b><span>MP3, WAV, FLAC, M4A, OGG or AAC. Each account keeps up to three songs.</span></li>
+          <li><b>POST /upload.</b><span>The API checks the sign-in token, the file type and the song limit before it touches storage.</span></li>
+          <li><b>Into S3.</b><span>The file lands under the user’s own prefix, and the job row is written as queued.</span></li>
+          <li><b>Onto the queue.</b><span>One SQS message carries the job. The API returns the job id, and the request is over.</span></li>
+          <li><b>A GPU worker takes it.</b><span>The worker long-polls SQS, takes one message, and hides it from other workers for ten minutes.</span></li>
+          <li><b>Demucs runs.</b><span>It pulls the file from S3 and runs Demucs v4 on CUDA, 5-10x faster than on CPU.</span></li>
+          <li><b>Four stems out.</b><span>Drums, bass, vocals and other go back to S3. Only then is the queue message deleted.</span></li>
+          <li><b>Back to the browser.</b><span>The page has polled the job every second. Now it loads each stem through a presigned link.</span></li>
+        </ol>
+        <div class="job" id="job" role="img" aria-label="The app's job card, recreated with sample data, showing the status and progress the worker writes at each step."></div>
+      </div>
+      <div class="j-dots" id="jDots" aria-label="Steps of the journey"></div>
+    </div>
+  </section>
+
+  <!-- 3. The mixer: a real four-channel mixer on a synthesized loop. -->
+  <section class="sec mixer-sec" id="mixer" aria-labelledby="h-mixer">
+    <div class="m-copy">
+      <p class="eyebrow">The mixer</p>
+      <h2 id="h-mixer" class="headline">Mute the drums.<br>Solo the bass.</h2>
+      <p class="lede">When a job finishes, the app loads all four stems into the Web Audio API and plays them in sync. Each stem gets mute, solo and a fader. This is that mixer, working.</p>
+      <p class="m-rule"><code>gain = (anySolo ? solo : !muted) ? volume : 0</code><span>The app’s rule. Solo is one stem at a time.</span></p>
+    </div>
+
+    <div class="mixer" id="mixerBox">
+      <div class="m-badge"><i aria-hidden="true"></i>Demo loop, synthesized in your browser. Not a separated song.</div>
+      <div class="m-transport">
+        <button class="m-play" id="mPlay" type="button" aria-label="Play the demo loop">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </button>
+        <button class="m-stop" id="mStop" type="button" aria-label="Stop and rewind">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12"/></svg>
+        </button>
+        <div class="m-pos">
+          <span class="m-time" id="mTime">0:00</span>
+          <div class="m-bars" id="mBars" aria-hidden="true"><i></i><i></i><i></i><i></i><b id="mHead"></b></div>
+          <span class="m-time m-len" id="mLen">0:10</span>
+        </div>
+      </div>
+      <div class="m-strips" id="mStrips"></div>
+      <p class="m-note" id="mNote">Press play. Sound starts only when you do.</p>
+    </div>
+  </section>
+
+  <!-- 4. Architecture walk, with code. -->
+  <section class="sec arch" id="architecture" aria-labelledby="h-arch">
+    <header class="a-head">
+      <p class="eyebrow">Architecture</p>
+      <h2 id="h-arch" class="headline">Four parts.<br>One queue between them.</h2>
+    </header>
+    <div class="a-body">
+      <div class="a-tabs" role="tablist" aria-label="Parts of Pash">
+        <button role="tab" id="t-api" aria-controls="p-api" aria-selected="true"><b>API</b><span>accepts and enqueues</span></button>
+        <button role="tab" id="t-queue" aria-controls="p-queue" aria-selected="false" tabindex="-1"><b>Queue</b><span>holds the job</span></button>
+        <button role="tab" id="t-worker" aria-controls="p-worker" aria-selected="false" tabindex="-1"><b>GPU worker</b><span>separates</span></button>
+        <button role="tab" id="t-browser" aria-controls="p-browser" aria-selected="false" tabindex="-1"><b>Browser</b><span>polls and plays</span></button>
+      </div>
+
+      <div class="a-panels">
+        <div class="a-panel" role="tabpanel" id="p-api" aria-labelledby="t-api">
+          <div class="a-text">
+            <h3>Accept, store, enqueue, return.</h3>
+            <p>FastAPI with JWT bearer tokens. Passwords are hashed with argon2, and Google sign-in is the other way in. Every job and song route checks that it belongs to the caller. The upload route never touches a model.</p>
+            <ul class="chips"><li>FastAPI</li><li>JWT</li><li>argon2</li><li>Google sign-in</li><li>S3</li><li>DynamoDB</li><li>SQS</li></ul>
+          </div>
+          <figure class="code"><figcaption>backend/main.py, simplified</figcaption><pre><code data-lang="py">@app.post("/upload")
+async def upload(file: UploadFile, user: User = Depends(get_current_user)):
+    if await song_count(user) &gt;= MAX_SONGS_PER_USER:      # 3
+        raise HTTPException(429, "Song limit reached")
+    ext = Path(file.filename).suffix.lower()
+    if ext not in {".mp3", ".wav", ".flac", ".m4a", ".ogg", ".aac"}:
+        raise HTTPException(400, "Invalid file type")
+
+    job_id = str(uuid4())[:8]
+    key = f"users/{user.user_id}/uploads/{job_id}/input{ext}"
+    await storage.upload_file(key, file.file)               # S3
+    await db.save_job(job_id, {"status": "queued", "progress": 0, ...})
+    await queue.send_message({"job_id": job_id, "file_path": key, ...})
+
+    # No separation here. The request ends with a job id.
+    return JobResponse(job_id=job_id, status="queued")</code></pre></figure>
+        </div>
+
+        <div class="a-panel" role="tabpanel" id="p-queue" aria-labelledby="t-queue" hidden>
+          <div class="a-text">
+            <h3>One message per job.</h3>
+            <p>SQS holds the job until a worker asks for it. A long poll waits up to 20 seconds for work, so an idle worker is not hammering the queue. A message it receives stays hidden from other workers for ten minutes while the song runs.</p>
+            <ul class="chips"><li>SQS</li><li>Long polling</li><li>Visibility timeout</li><li>boto3</li></ul>
+          </div>
+          <figure class="code"><figcaption>backend/worker/worker.py, simplified</figcaption><pre><code data-lang="py">while self.running:
+    resp = sqs.receive_message(
+        QueueUrl=queue_url,
+        MaxNumberOfMessages=1,     # one song at a time
+        WaitTimeSeconds=20,        # long poll
+        VisibilityTimeout=600,     # hidden for 10 minutes
+    )
+    for message in resp.get("Messages", []):
+        await self.process_job(message)</code></pre></figure>
+        </div>
+
+        <div class="a-panel" role="tabpanel" id="p-worker" aria-labelledby="t-worker" hidden>
+          <div class="a-text">
+            <h3>Demucs, then four uploads.</h3>
+            <p>The worker pulls the file from S3, runs Demucs 4.0.1 with the htdemucs model, and writes each stem back. It deletes the queue message last, so a crash mid-song means the job comes back. Progress inside Demucs is coarse. The processor reports 0.3 as Demucs starts and 1.0 when it ends, which the job row shows as 41 and 90.</p>
+            <ul class="chips"><li>Demucs 4.0.1</li><li>htdemucs</li><li>PyTorch</li><li>CUDA</li><li>S3</li><li>DynamoDB</li></ul>
+          </div>
+          <figure class="code"><figcaption>backend/worker/worker.py and processor.py, simplified</figcaption><pre><code data-lang="py">async def process_job(self, message):
+    job = json.loads(message["Body"])
+    await self.set_status(job_id, "processing", 10)
+    s3.download_file(bucket, job["file_path"], "input.wav")
+    await self.set_status(job_id, "processing", 20)
+
+    # python -m demucs -n htdemucs -o out input.wav
+    stems_dir = await self.processor.process(
+        audio_path, out_dir,
+        on_progress=lambda p: self.set_status(job_id, "processing", 20 + int(p * .7)))
+
+    for stem in ("drums", "bass", "vocals", "other"):
+        s3.upload_file(stems_dir / f"{stem}.wav", bucket,
+                       f"users/{user_id}/songs/{song_id}/stems/{stem}.wav")
+    await self.set_status(job_id, "completed", 100)
+
+    # Deleted only after the stems are safe in S3.
+    sqs.delete_message(QueueUrl=queue_url, ReceiptHandle=message["ReceiptHandle"])</code></pre></figure>
+        </div>
+
+        <div class="a-panel" role="tabpanel" id="p-browser" aria-labelledby="t-browser" hidden>
+          <div class="a-text">
+            <h3>Poll, fetch, play in sync.</h3>
+            <p>React polls the job once a second. When it completes, each stem comes straight from S3 through a presigned link that lasts an hour, decodes into an AudioBuffer, and plays through its own GainNode. Download MP3 sends the unmuted stems to the API, which mixes them with ffmpeg.</p>
+            <ul class="chips"><li>React</li><li>TypeScript</li><li>Web Audio API</li><li>Presigned URLs</li><li>ffmpeg</li></ul>
+          </div>
+          <figure class="code"><figcaption>frontend/src/pages/Home.tsx, simplified</figcaption><pre><code data-lang="ts">// Ask for the job row once a second until the worker is done.
+const timer = setInterval(async () =&gt; {
+  const job = await get(`/status/${jobId}`)
+  if (job.status === 'completed') {
+    clearInterval(timer)
+    loadStems(jobId, job.stems)   // each one via a presigned S3 link
+  }
+}, 1000)
+
+// Mute and solo only move gain. Four sources keep playing,
+// so the stems never drift apart.
+const hasSolo = stems.some(s =&gt; s.solo)
+stem.gainNode.gain.value = (hasSolo ? stem.solo : !stem.muted) ? stem.volume : 0</code></pre></figure>
+        </div>
+      </div>
+    </div>
+    <p class="a-note">Code is simplified and rewritten for this page from the Pash source. It is not the shipped code line for line.</p>
+  </section>
+
+  <!-- 5. Why the GPU is off the request path. -->
+  <section class="sec why" id="why" aria-labelledby="h-why">
+    <header class="w-head">
+      <p class="eyebrow">Why a queue</p>
+      <h2 id="h-why" class="headline">The GPU stays off<br>the request path.</h2>
+    </header>
+
+    <div class="lanes" id="lanes" role="img" aria-label="Two lanes. The request lane holds a short upload that returns a job id, then small status checks. The worker lane holds the long Demucs run, which happens on its own machine.">
+      <div class="lane">
+        <span class="lane-name">Request</span>
+        <div class="lane-track">
+          <i class="seg seg-req">POST /upload<b>job id</b></i>
+          <i class="tick"></i><i class="tick"></i><i class="tick"></i><i class="tick"></i><i class="tick"></i><i class="tick"></i><i class="tick"></i>
+          <i class="seg seg-get">GET /stems</i>
+        </div>
+      </div>
+      <div class="lane">
+        <span class="lane-name">GPU worker</span>
+        <div class="lane-track">
+          <i class="seg seg-gpu">Demucs on CUDA</i>
+        </div>
+      </div>
+      <p class="lanes-key"><i></i>Each tick is a status check, once a second. Not to scale.</p>
+    </div>
+
+    <div class="points">
+      <div class="point">
+        <h3>The API never runs Demucs.</h3>
+        <p>No route imports it or calls it. An upload writes a file to S3 and a message to SQS, then returns a job id.</p>
+      </div>
+      <div class="point">
+        <h3>They never call each other.</h3>
+        <p>The API and the worker meet only in S3, SQS and DynamoDB, and never connect directly. The worker only needs internet access, so it can run on a Windows laptop with an NVIDIA GPU.</p>
+      </div>
+      <div class="point">
+        <h3>A crash does not lose the job.</h3>
+        <p>The message is deleted after the stems are saved. If the worker dies mid-song, the message reappears after ten minutes and the job runs again.</p>
+      </div>
+    </div>
+
+    <div class="stat">
+      <p class="stat-n">5-10x</p>
+      <p class="stat-l">faster on a CUDA GPU than on CPU.</p>
+    </div>
+  </section>
+
+  <!-- 6. Try it. -->
+  <section class="sec cta" aria-labelledby="h-cta">
+    <h2 id="h-cta" class="headline">Try it on a song of your own.</h2>
+    <p class="lede">Sign in with email or Google. Each account holds three songs.</p>
+    <div class="hero-actions">
+      <a class="btn btn-go" href="/pash/">Open Pash</a>
+    </div>
+    <footer class="foot">
+      <a class="foot-link" href="/">Back to asmit.space</a>
+      <p>The diagram, job card and code on this page are recreations of how Pash works, with sample data. Code is simplified and rewritten from the source. The mixer plays a loop synthesized in your browser with the Web Audio API. It is not a separated song.</p>
+    </footer>
+  </section>
+
+</main>
+
+<noscript><p class="noscript">This page needs JavaScript to draw the diagram, the job card and the mixer.</p></noscript>
+
+<script src="/myt/vendor/gsap.min.js" defer></script>
+<script src="/myt/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/myt/vendor/lenis.min.js" defer></script>
+<script src="/stems/js/mixer.js" defer></script>
+<script src="/stems/js/stems.js" defer></script>
+</body>
+</html>
