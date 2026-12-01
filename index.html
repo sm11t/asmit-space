@@ -1,15 +1,153 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Redirecting...</title>
-    <script>
-        window.location.href = "welcome.html";  // Redirect to correct file
-    </script>
-    <meta http-equiv="refresh" content="0;url=welcome.html">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Asmit Datta</title>
+<meta name="description" content="Asmit Datta, New York. My work at WatchDNA and MyYogaTeacher, projects like Sunroom, Torii, Lead Engine and Pash, and my room, modeled in Blender.">
+<meta name="theme-color" content="#09090A">
+<meta property="og:title" content="Asmit Datta">
+<meta property="og:description" content="Welcome to my space. My work, and my room, modeled in Blender.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://asmit.space/assets/room.jpg">
+<link rel="canonical" href="https://asmit.space/">
+<script>
+  // Decide the mode before first paint, so the page never flashes the wrong layout.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('static');
+    if (window.self !== window.top) root.classList.add('embedded');
+  })();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%239DFFC0' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="/assets/room.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shell/tokens.css">
+<link rel="stylesheet" href="/home/css/shell.css">
+<link rel="stylesheet" href="/home/css/home.css">
 </head>
-<body>
-<p>Redirecting to <a href="welcome.html">welcome page</a>...</p>
+<body class="home">
+
+<a class="skip" href="#work">Skip to the work</a>
+
+<header class="nav glass" id="nav">
+  <a class="nav-home" href="#top">Asmit Datta</a>
+  <nav class="nav-links" aria-label="Sections">
+    <span class="nav-ind" id="navInd" aria-hidden="true"></span>
+    <a href="#work" data-go="work">Work</a>
+    <a href="#projects" data-go="projects">Projects</a>
+    <a href="#writing" data-go="writing">Writing</a>
+    <a href="#elsewhere" data-go="elsewhere">Elsewhere</a>
+  </nav>
+</header>
+
+<main>
+  <!-- The room. Scrolling pushes the camera into the monitor, and the work is on the other side. -->
+  <section class="hero" id="top" aria-labelledby="h-name">
+    <div class="hero-stage stage" id="heroStage">
+      <div class="frame" id="heroFrame">
+        <div class="cam" id="heroCam">
+          <img src="/assets/room.jpg" width="2560" height="1440" fetchpriority="high" alt="My room, rendered in Blender: a desk against a concrete wall with a monitor, a laptop and a keyboard lit in mint, and a white electric guitar in the corner.">
+        </div>
+      </div>
+      <div class="scrim" aria-hidden="true"></div>
+      <div class="hero-copy" id="heroCopy">
+        <div class="hero-top">
+          <p class="hero-eyebrow">Welcome to my space.</p>
+          <h1 id="h-name" class="hero-name" data-person="name">Asmit Datta</h1>
+        </div>
+        <div class="hero-bottom">
+          <p class="hero-line" data-person="line">M.S. Computer Science at New York University, expected May 2028. B.S. Computer Science from Arizona State University, May 2026.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" id="enter" href="/views/theroom.html">Enter the room
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost glass" href="#work">See the work</a>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"><span>Scroll</span><i></i></div>
+      <div class="hero-fade" id="heroFade" aria-hidden="true"></div>
+      <i class="hero-caret" id="heroCaret" aria-hidden="true"></i>
+    </div>
+  </section>
+
+  <section class="sec" id="work" aria-labelledby="h-work">
+    <header class="sec-head">
+      <h2 id="h-work" class="sec-title">Work</h2>
+    </header>
+    <div class="roles" id="workList"></div>
+  </section>
+
+  <section class="sec" id="projects" aria-labelledby="h-projects">
+    <header class="sec-head">
+      <h2 id="h-projects" class="sec-title">Projects</h2>
+    </header>
+    <div class="projs" id="projectList"></div>
+    <h3 class="sub-title" id="h-more">More projects</h3>
+    <div class="rows" id="moreList" aria-labelledby="h-more"></div>
+  </section>
+
+  <section class="sec" id="writing" aria-labelledby="h-writing">
+    <header class="sec-head">
+      <h2 id="h-writing" class="sec-title">Writing</h2>
+    </header>
+    <div class="rows" id="writingList"></div>
+  </section>
+
+  <section class="sec sec-end" id="elsewhere" aria-labelledby="h-elsewhere">
+    <header class="sec-head">
+      <h2 id="h-elsewhere" class="sec-title">Elsewhere</h2>
+      <p class="sec-note" data-person="location">New York, NY</p>
+    </header>
+    <ul class="links" id="personLinks"></ul>
+    <a class="door" href="/views/theroom.html" id="door">
+      <span class="door-img" aria-hidden="true"><img src="/assets/room.jpg" width="2560" height="1440" alt="" loading="lazy"><i class="door-ring"></i></span>
+      <span class="door-copy">
+        <span class="door-k">The room</span>
+        <span class="door-t">My work lives on the desktop in my room.</span>
+        <span class="door-go">Enter the room <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </span>
+    </a>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><span data-person="name">Asmit Datta</span> · <span data-person="location">New York, NY</span></p>
+  <p>The room is my own, modeled in Blender. Company names belong to their owners.</p>
+</footer>
+
+<div class="veil" id="veil"></div>
+
+<noscript>
+  <div class="noscript">
+    <p>The full index needs JavaScript. The main pages:</p>
+    <ul>
+      <li><a href="/watchdna/">WatchDNA</a>, Lead Engineer (Capstone)</li>
+      <li><a href="/myt/">MyYogaTeacher: Health Metrics</a>, Software Engineer Intern</li>
+      <li><a href="/voice/">MyYogaTeacher: Voice to SQL</a></li>
+      <li><a href="/sunroom/">Sunroom</a> and its <a href="/sunroom-tech/">technical deep-dive</a></li>
+      <li><a href="/kya/">Torii</a></li>
+      <li><a href="/lead-engine/">Lead Engine</a></li>
+      <li><a href="/stems/">Pash</a></li>
+      <li><a href="/brain/">Brain</a></li>
+      <li><a href="/airpods/">AirPods that read your brain</a></li>
+      <li><a href="/views/theroom.html">The room</a></li>
+      <li><a href="/resume/">Resume</a></li>
+      <li><a href="https://linkedin.com/in/asmitrajeet">LinkedIn</a></li>
+      <li><a href="https://github.com/sm11t">GitHub</a></li>
+    </ul>
+  </div>
+</noscript>
+
+<script src="/js/portfolio-data.js"></script>
+<script src="/myt/vendor/gsap.min.js" defer></script>
+<script src="/myt/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/myt/vendor/lenis.min.js" defer></script>
+<script src="/home/js/camera.js" defer></script>
+<script src="/home/js/home.js" defer></script>
 </body>
 </html>
