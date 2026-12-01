@@ -19,6 +19,7 @@
     if (n.type === 'folder') return 'u-folder';
     if (n.id === 'resume') return 'u-doc';
     if (n.id === 'space') return 'u-orb';
+    if (n.item && n.item.icon && document.getElementById('u-' + n.item.icon)) return 'u-' + n.item.icon;
     return { showcase: 'u-page', card: 'u-note', external: 'u-link' }[n.kind] || 'u-page';
   }
   function host(href) { try { return new URL(href, location.href).host.replace(/^www\./, ''); } catch (e) { return href; } }
@@ -327,6 +328,7 @@
         '<span class="dicon-l">' + esc(n.label) + '</span></a></li>';
     }).join('') + D.loose.map(function (id) {
       var n = D.get(id), art = id === 'resume' ? 'i-doc' : id === 'space' ? 'i-orb' : 'i-doc';
+      if (n.item.icon && document.getElementById('i-' + n.item.icon)) art = 'i-' + n.item.icon;
       return '<li><a class="dicon" ' + linkAttrs(n) + '>' +
         '<svg class="dicon-art" viewBox="0 0 64 64" aria-hidden="true"><use href="#' + art + '"/></svg>' +
         '<span class="dicon-l">' + esc(n.label) + '</span></a></li>';

@@ -28,6 +28,7 @@ the same page in a window:
 | `/kya/` | Torii |
 | `/lead-engine/` | Lead Engine |
 | `/stems/` | Pash, explained. The app itself is `/pash/` |
+| `/bizzi/` | Bizzi: the app itself in a phone frame, beside its agents |
 | `/lab/*` | Earlier projects |
 | `/brain/`, `/airpods/` | Writing |
 | `/resume/` | The current resume; prints to one page |
@@ -47,3 +48,16 @@ Any static server from the repo root works:
 
 `npm start` runs `server.js`, which also proxies `/pash/api` to a local Pash
 backend.
+
+## The Bizzi demo
+
+`/bizzi/app/` is the Bizzi app (Expo, React Native) compiled for the web. It is
+a build output, so do not edit it by hand. To update it, in the `bizzinyc`
+repo on the `portfolio-web` branch:
+
+    npm run export:portfolio
+    rsync -a --delete --exclude .htaccess dist-portfolio/ <this repo>/bizzi/app/
+
+`/bizzi/` wraps it: the phone frame, the time-of-night control and the agent
+console (`bizzi/js/`). The two talk over `postMessage`; the protocol is written
+at the top of `src/features/demo/PortfolioBridge.tsx` in the app.

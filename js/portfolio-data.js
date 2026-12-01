@@ -32,7 +32,12 @@ window.PORTFOLIO = {
       summary: 'A real-time New York nightlife app that shows people where the night is happening and which bars have live deals.',
       items: [
         {
-          id: 'bizzi-card', kind: 'card', title: 'Bizzi',
+          id: 'bizzi-demo', kind: 'showcase', title: 'Try the app', href: '/bizzi/', maximize: true, icon: 'bizzi',
+          blurb: 'The app itself, running in the browser, beside the agents that search, plan and keep its data current.',
+          tech: ['Expo', 'React Native', 'TypeScript', 'MapLibre', 'Supabase']
+        },
+        {
+          id: 'bizzi-card', kind: 'card', title: 'About Bizzi',
           points: [
             'Building the consumer app and its backend on Supabase.',
             'A multi-agent pipeline on LangGraph and the Claude API, through the Vercel AI SDK, keeps the venue data current: a scout agent on the Google Places API, a deals agent reading venue websites and Instagram, and a verifier agent that checks each result against Pinecone vector search before it is stored.',
@@ -230,6 +235,7 @@ window.PORTFOLIO = {
 
   // Small things that live on the desktop but are not portfolio entries.
   extras: [
+    { id: 'bizzi-app', kind: 'showcase', title: 'Bizzi', href: '/bizzi/', maximize: true, icon: 'bizzi', note: 'The Bizzi app and its agents.' },
     { id: 'space', kind: 'showcase', title: 'Space', href: '/space/index.html', note: 'A walkable 3D space, in progress.' }
   ]
 };
