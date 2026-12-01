@@ -12,6 +12,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script>
+  // Opened from the portfolio's desktop, the window already has its own way back.
+  if (window.self !== window.top) document.documentElement.classList.add('embedded');
+</script>
+<style>
+  /* The way home to asmit.space: set apart from the section links, and the only nav link kept on phones. */
+  .nav-links .nav-home { padding-left: 1.75rem; border-left: 1px solid var(--hairline); }
+  @media (max-width: 880px) {
+    .nav-links { display: flex; }
+    .nav-links a:not(.nav-home) { display: none; }
+    .nav-links .nav-home { padding-left: 0; border-left: 0; }
+  }
+  html.embedded .nav-home { display: none; }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
@@ -25,6 +39,7 @@
       <a href="#product">Product</a>
       <a href="#how">How it works</a>
       <a href="#place">For PLACE</a>
+      <a class="nav-home" href="/">← asmit.space</a>
     </nav>
   </div>
 </header>
