@@ -12,6 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2339FF14'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shell/did.css">
 <style>
   :root {
     --neon: #39FF14;
@@ -366,6 +367,16 @@
   .source-item { font-size: 15px; font-weight: 700; color: var(--text-secondary); letter-spacing: -0.3px; }
   .source-item span { color: var(--neon); }
 
+  /* WHAT I DID: the marks from /shell/did.css, in neon on the dark cards */
+  :root { --did-accent: var(--neon); --did-strong: var(--text); --did-ink: var(--text-secondary); --did-mark: rgba(57,255,20,0.22); --did-line: var(--border-bright); }
+  .did-card {
+    margin-top: 64px; background: var(--bg-card); border: 1px solid var(--border-bright);
+    border-radius: 16px; padding: 8px 32px;
+  }
+  .did-card .did-list li { font-size: 16px; line-height: 1.7; padding: 22px 0; max-width: none; }
+  .did-card .did-list li:first-child { border-top: 0; }
+  .did-card .did-list li:last-child { border-bottom: 0; }
+
   @media (max-width: 768px) {
     nav { padding: 0 20px; }
     .nav-links li:not(.nav-home-item) { display: none; }
@@ -375,6 +386,7 @@
     .pipeline-flow { flex-direction: column; align-items: stretch; }
     .pipeline-arrow { transform: rotate(90deg); text-align: center; }
     .feature-highlight-content { padding: 24px; }
+    .did-card { padding: 4px 20px; }
   }
 </style>
 </head>
@@ -391,6 +403,7 @@
     <li><a href="#acs">AI Calling</a></li>
     <li><a href="#node-view">Node View</a></li>
     <li><a href="#screenshots">Dashboard</a></li>
+    <li><a href="#did">What I Did</a></li>
     <li><a href="#roadmap">Roadmap</a></li>
     <li class="nav-home-item"><a href="/">← asmit.space</a></li>
   </ul>
@@ -792,6 +805,25 @@
         </div>
       </div>
 
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- WHAT I DID -->
+<section id="did">
+  <div class="container">
+    <span class="section-tag">What I Did</span>
+    <h2 class="section-title">Data first, then agents</h2>
+    <div class="did-card">
+      <ul class="did-list">
+        <li><b class="did-v">Tracked</b> real estate prices across Arizona from five sources: Zillow, Redfin, FSBO, expired listings and the Maricopa County Assessor.</li>
+        <li><b class="did-v">Ran</b> tests on the data as it grew, and <span class="did-r">took the analysis into a machine learning project</span>.</li>
+        <li><b class="did-v">Wired</b> the rest together as a multi-agent system on <span class="did-t">LangChain</span> and <span class="did-t">LangGraph</span>: five scouts running in parallel, deduplication by address, and an AI voice that calls homeowners.</li>
+        <li><b class="did-v">Scored</b> every lead on motivation, ability and timeline, <span class="did-r">with the reasoning written out</span>.</li>
+        <li><b class="did-v">Sourced</b> <span class="did-m">2,129 leads</span>, and drew an observability dashboard as a live pipeline graph in <span class="did-t">React</span>, so <span class="did-r">a failed scout shows up the moment it fails</span>.</li>
+      </ul>
     </div>
   </div>
 </section>

@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shell/did.css">
 <link rel="stylesheet" href="styles.css">
 <script>
   // Opened from the portfolio's desktop, the window already has its own way back.
@@ -25,6 +26,12 @@
     .nav-links .nav-home { padding-left: 0; border-left: 0; }
   }
   html.embedded .nav-home { display: none; }
+
+  /* What I did: the marks from /shell/did.css, in Sunroom's burnt orange on paper. */
+  :root { --did-accent: var(--accent-ink); --did-strong: var(--ink); --did-ink: var(--ink-2); --did-mark: var(--accent-soft); --did-line: var(--hairline); }
+  .did-list li { font-size: var(--text-base); line-height: 1.65; padding: 1.1rem 0; }
+  .did-list .did-v, .did-list .did-m { font-weight: 600; }
+  .did-list li:first-child { padding-top: 0; border-top: 0; }
 </style>
 </head>
 <body>
@@ -39,6 +46,7 @@
       <a href="#product">Product</a>
       <a href="#how">How it works</a>
       <a href="#place">For PLACE</a>
+      <a href="#did">What I did</a>
       <a class="nav-home" href="/">← asmit.space</a>
     </nav>
   </div>
@@ -420,6 +428,25 @@
       </div>
 
       <p class="footnote reveal">Integration is additive: Brivity's App Store already supports API keys and webhook events for new and updated leads. We plug into seams that exist today. A pilot needs no Brivity engineering.</p>
+    </div>
+  </section>
+
+  <!-- ============ 06 WHAT I DID ============ -->
+  <section id="did">
+    <div class="container section-rule">
+      <div class="cols-2">
+        <div class="reveal">
+          <span class="eyebrow"><span class="idx">06</span> · What I did</span>
+          <h2>Built solo, as a working demo.</h2>
+        </div>
+        <ul class="did-list reveal" style="--i:1">
+          <li><b class="did-v">Designed and built</b> Sunroom solo, an agent-native New York rental marketplace, as a working demo.</li>
+          <li><b class="did-v">Built</b> a renter agent and a landlord agent on the <span class="did-t">Vercel AI SDK</span> and <span class="did-t">Claude</span> that negotiate within limits each side signs, so <span class="did-r">nothing binds until a person approves it</span>.</li>
+          <li><b class="did-v">Engineered</b> the web app on <span class="did-t">Next.js</span>, <span class="did-t">React</span> and <span class="did-t">TypeScript</span> over <span class="did-t">Postgres</span> with <span class="did-t">pgvector</span>.</li>
+          <li><b class="did-v">Checked</b> every listing against the city's <span class="did-t">ACRIS</span> deed records.</li>
+          <li><b class="did-v">Traced</b> each agent step in <span class="did-t">Langfuse</span>, so <span class="did-r">any decision can be audited after the fact</span>.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
