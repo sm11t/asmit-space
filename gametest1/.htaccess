@@ -1,0 +1,3 @@
+# The math inspector imports math/checks.mjs as a module. Browsers refuse a
+# module that is not served as JavaScript, so make sure .mjs is.
+AddType text/javascript .mjs
