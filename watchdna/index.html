@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shell/did.css">
 <link rel="stylesheet" href="/watchdna/css/watchdna.css">
 </head>
 <body>
@@ -39,6 +40,7 @@
     <a href="#locator" data-go="locator">Locator</a>
     <a href="#console" data-go="console">Console</a>
     <a href="#app" data-go="app">App</a>
+    <a href="#did" data-go="did">What I did</a>
   </nav>
 </header>
 
@@ -51,7 +53,7 @@
       <div class="hero-copy">
         <p class="wordmark">WatchDNA</p>
         <h1 id="h-hero" class="display">Every dealer, on&nbsp;one&nbsp;map.</h1>
-        <p class="lede">I built the public store locator on watchdna.com, the directory of watch brands and their authorized dealers. Then the admin console behind it, and the app.</p>
+        <p class="lede"><b class="did-v">Built</b> the public store locator on watchdna.com, the directory of watch brands and their authorized dealers. <b class="did-v">Shipped</b> the admin console behind it, and the app.</p>
         <dl class="hero-meta">
           <div><dt>Role</dt><dd>Lead Engineer (Capstone)</dd></div>
           <div><dt>Dates</dt><dd>Aug 2025 – Jul 2026</dd></div>
@@ -69,7 +71,7 @@
       <header class="sec-head">
         <p class="eyebrow"><span>01</span>Store locator</p>
         <h2 id="h-locator" class="headline">Pick a brand. The map answers.</h2>
-        <p class="lede">An interactive map with real-time filtering. Choose brands or type a city, and the pins and the list redraw as you go.</p>
+        <p class="lede"><b class="did-v">Built</b> an interactive map with real-time filtering. Choose brands or type a city, and the pins and the list redraw as you go.</p>
       </header>
     </div>
     <div class="frame-stage">
@@ -111,7 +113,7 @@
       <header class="sec-head">
         <p class="eyebrow"><span>02</span>Admin console</p>
         <h2 id="h-console" class="headline">Edit it here. The map follows.</h2>
-        <p class="lede">An admin console for data operations. What you may change depends on your role.</p>
+        <p class="lede"><b class="did-v">Designed</b> an admin console for data operations. What you may change depends on your role.</p>
       </header>
       <div class="console" id="adm">
         <div class="adm-top">
@@ -164,7 +166,7 @@
       <header class="sec-head">
         <p class="eyebrow"><span>03</span>The app</p>
         <h2 id="h-app" class="headline">On iOS and Android.</h2>
-        <p class="lede">I shipped the WatchDNA app for iOS and Android, and took it through App Store review.</p>
+        <p class="lede"><b class="did-v">Shipped</b> the WatchDNA app for iOS and Android, and <b class="did-v">took</b> it through App Store review.</p>
       </header>
       <div class="app-grid">
         <div class="app-device">
@@ -182,6 +184,23 @@
         </div>
       </div>
       <p class="frame-note">The phone screens are recreated with sample data. Tap a dealer in the list.</p>
+    </div>
+  </section>
+
+  <!-- 4. What I did -->
+  <section class="sec s-did" id="did" aria-labelledby="h-did">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow"><span>04</span>What I did</p>
+        <h2 id="h-did" class="headline">Built it. Shipped it. Kept it running.</h2>
+      </header>
+      <ul class="did-list">
+        <li><b class="did-v">Built</b> the public store locator on watchdna.com, the directory of watch brands and their authorized dealers: an interactive <span class="did-t">Mapbox</span> map with real-time filtering, an admin console for data operations, and an automated <span class="did-t">Python</span> pipeline that discovers retailer endpoints.</li>
+        <li><b class="did-v">Set up</b> the backend from scratch on <span class="did-t">Node.js</span>: the database schema in <span class="did-t">PostgreSQL</span>, the <span class="did-t">REST</span> endpoints, <span class="did-t">JWT authentication with role-based access</span>, and the security middleware around it.</li>
+        <li><b class="did-v">Shipped</b> WatchDNA&rsquo;s iOS and Android app in <span class="did-t">React Native on Expo</span> and <span class="did-t">Supabase</span>, reusing the same auth, security and data layers, and <span class="did-r">took it through iOS App Store review</span>.</li>
+        <li><b class="did-v">Automated</b> and maintained every data pipeline behind the platform and ran routine bug fixes, <span class="did-r">keeping it reliable as it became a core part of the business</span> serving <span class="did-m">100+ customers</span>.</li>
+        <li><b class="did-v">Replaced</b> the paid third-party locator app with the in-house build, <span class="did-r">cutting a recurring cost</span>, and <span class="did-r">traffic was up within six months of it going live</span>.</li>
+      </ul>
     </div>
   </section>
 

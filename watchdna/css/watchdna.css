@@ -298,6 +298,14 @@ html.embedded .nav { padding-left: 5px; }
 .review-steps span { display: block; font-size: 16px; color: #4A463E; margin-top: 4px; max-width: 30em; }
 .review-link { margin-top: 6px; }
 
+/* ---------- What I did ---------- */
+/* The marks from /shell/did.css, in WatchDNA's gold. On paper the gold darkens to bronze. */
+:root { --did-accent: var(--gold); --did-strong: var(--text); --did-ink: var(--text-2); --did-mark: rgba(190, 168, 119, .26); --did-line: rgba(190, 168, 119, .22); }
+.s-console, .s-app { --did-accent: var(--bronze); }
+.s-did { background: radial-gradient(70vmax 50vmax at 20% 30%, rgba(190, 168, 119, .1), transparent 70%), var(--night); }
+.s-did .did-list { margin-top: clamp(32px, 5vh, 56px); }
+.lede .did-v { font-weight: 600; }
+
 /* ---------- Closing strip ---------- */
 .s-end { background: var(--night); padding: 0 0 clamp(40px, 7vh, 72px); }
 .s-end .foot { margin-top: 0; padding-top: clamp(36px, 6vh, 56px); border-top: 0; }

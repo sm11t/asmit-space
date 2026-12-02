@@ -1,0 +1,30 @@
+/* "What I did": every showcase states its work the way a strong resume line does.
+   Four parts, marked so the eye can find them:
+
+     .did-v  the action verb the line opens on        Built, Shipped, Automated
+     .did-t  the tools, named                         Mapbox, Node.js, Supabase
+     .did-m  a number, only when it is a real one     100+ customers
+     .did-r  what it achieved                         replaced a paid app
+
+   The marks also work inside any sentence on the page, not only in the list.
+   Each page sets these to its own brand; unset, the marks fall back to weight alone:
+
+     --did-accent  verb and number      --did-strong  tools
+     --did-mark    tint under a result  --did-ink     list text
+     --did-line    rules between lines */
+
+.did-v { font-weight: 700; color: var(--did-accent, inherit); }
+.did-t { font-weight: 600; color: var(--did-strong, inherit); }
+.did-m { font-weight: 700; color: var(--did-accent, inherit); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.did-r {
+  background: linear-gradient(transparent 64%, var(--did-mark, transparent) 64%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+.did-list { list-style: none; margin: 0; padding: 0; }
+.did-list li {
+  padding: 20px 0; border-top: 1px solid var(--did-line, rgba(128, 128, 128, .25));
+  font-size: clamp(16.5px, 1.35vw, 20px); line-height: 1.55; color: var(--did-ink, inherit);
+  text-wrap: pretty; max-width: 62em;
+}
+.did-list li:last-child { border-bottom: 1px solid var(--did-line, rgba(128, 128, 128, .25)); }
