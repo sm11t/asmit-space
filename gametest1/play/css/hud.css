@@ -1,0 +1,245 @@
+/*
+ * The bottom HUD: menu, sound, balance, win, spin, turbo, autoplay, bet selector.
+ * Button art comes from the hud.* slots. Positions per layout are at the bottom.
+ */
+
+.hud {
+  left: 0;
+  width: 100%;
+}
+
+.hud > * {
+  position: absolute;
+}
+
+/* ---------------------------------------------------------------- round buttons */
+
+.btn {
+  width: 68px;
+  height: 68px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  background-color: transparent;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  transition: transform 0.08s ease, filter 0.15s ease, opacity 0.15s ease;
+  --drawn: radial-gradient(circle, var(--navy-2) 0 56%, var(--brass) 58% 68%, transparent 70%);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.93);
+  filter: brightness(0.82);
+}
+
+.btn:disabled {
+  cursor: default;
+  opacity: 0.42;
+  filter: grayscale(0.7);
+}
+
+.btn:focus-visible,
+.plate-bet:focus-visible {
+  outline: 3px solid var(--emerald-light);
+  outline-offset: 3px;
+}
+
+.btn-menu { background-image: var(--slot-hud-menu-idle, var(--drawn)); }
+.btn-menu:active { background-image: var(--slot-hud-menu-pressed, var(--slot-hud-menu-idle, var(--drawn))); }
+
+.btn-sound { background-image: var(--slot-hud-sound-off, var(--drawn)); }
+.btn-sound[aria-pressed="true"] { background-image: var(--slot-hud-sound-on, var(--drawn)); }
+
+.btn-turbo { background-image: var(--slot-hud-turbo-off, var(--drawn)); }
+.btn-turbo[aria-pressed="true"] { background-image: var(--slot-hud-turbo-on, var(--drawn)); }
+
+.btn-autoplay { background-image: var(--slot-hud-autoplay-idle, var(--drawn)); }
+.btn-autoplay[aria-pressed="true"] { background-image: var(--slot-hud-autoplay-active, var(--drawn)); }
+
+.btn-bet-minus { background-image: var(--slot-hud-betMinus-idle, var(--drawn)); }
+.btn-bet-plus { background-image: var(--slot-hud-betPlus-idle, var(--drawn)); }
+:root.has-slot-hud-betMinus-disabled .btn-bet-minus:disabled { background-image: var(--slot-hud-betMinus-disabled); opacity: 1; filter: none; }
+:root.has-slot-hud-betPlus-disabled .btn-bet-plus:disabled { background-image: var(--slot-hud-betPlus-disabled); opacity: 1; filter: none; }
+
+/* The spin button has its own art for every state, so it is never dimmed by CSS. */
+.btn-spin {
+  width: 124px;
+  height: 124px;
+  background-image: var(--slot-hud-spin-idle, var(--drawn));
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+}
+
+.btn-spin:active:not(:disabled) {
+  background-image: var(--slot-hud-spin-pressed, var(--slot-hud-spin-idle, var(--drawn)));
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+}
+
+.btn-spin[data-face="stop"] { background-image: var(--slot-hud-spin-stop, var(--drawn)); }
+.btn-spin[data-face="play"] { background-image: var(--slot-hud-spin-play, var(--drawn)); }
+
+.btn-spin:disabled {
+  opacity: 1;
+  background-image: var(--slot-hud-spin-disabled, var(--drawn));
+  filter: none;
+}
+
+/* Rounds left, written over the autoplay button while autoplay runs. */
+.autoplay-count {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.8);
+}
+
+.autoplay-count:empty {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- readout plates */
+
+.plate {
+  height: 68px;
+  padding: 0 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--brass-dark);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(26, 36, 68, 0.94), rgba(11, 16, 32, 0.94));
+  box-shadow: inset 0 0 0 1px rgba(236, 208, 138, 0.16);
+  color: var(--ivory);
+  text-align: center;
+  overflow: hidden;
+}
+
+:root.has-slot-hud-plate .plate {
+  border: 0;
+  box-shadow: none;
+  background: var(--slot-hud-plate) center / 100% 100% no-repeat;
+}
+
+.plate-label {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass);
+  white-space: nowrap;
+}
+
+.plate-value {
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* An amount too long for its plate is set smaller by js/hud.js, which measures it. */
+
+.plate-win .plate-value {
+  color: var(--emerald-light);
+}
+
+.plate-win.is-counting {
+  border-color: var(--emerald);
+  box-shadow: inset 0 0 0 1px rgba(125, 240, 187, 0.3), 0 0 18px rgba(31, 191, 122, 0.45);
+}
+
+.plate-bet {
+  cursor: pointer;
+}
+
+.plate-bet:disabled {
+  cursor: default;
+}
+
+.plate-bet:not(:disabled):hover {
+  border-color: var(--brass);
+}
+
+/* Replay mode: this plate takes the place of the bet selector. */
+.plate-replay .plate-value {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+/* ================================================================ layouts */
+
+/* ---- landscape, 1280 x 720 ---- */
+:root[data-layout="landscape"] .hud { top: 588px; height: 132px; }
+:root[data-layout="landscape"] .btn { top: 32px; }
+:root[data-layout="landscape"] .plate { top: 32px; }
+:root[data-layout="landscape"] .btn-menu { left: 20px; }
+:root[data-layout="landscape"] .btn-sound { left: 96px; }
+:root[data-layout="landscape"] .plate-balance { left: 174px; width: 200px; }
+:root[data-layout="landscape"] .plate-replay { left: 892px; width: 346px; }
+:root[data-layout="landscape"] .plate-win { left: 382px; width: 178px; }
+:root[data-layout="landscape"] .btn-spin { left: 578px; top: 4px; }
+:root[data-layout="landscape"] .btn-turbo { left: 722px; }
+:root[data-layout="landscape"] .btn-autoplay { left: 798px; }
+:root[data-layout="landscape"] .btn-bet-minus { left: 892px; top: 35px; width: 62px; height: 62px; }
+:root[data-layout="landscape"] .plate-bet { left: 960px; width: 210px; }
+:root[data-layout="landscape"] .btn-bet-plus { left: 1176px; top: 35px; width: 62px; height: 62px; }
+
+/* ---- landscape in a very small window: larger controls and text ---- */
+:root[data-compact] .hud { top: 562px; height: 158px; }
+:root[data-compact] .btn { top: 38px; width: 84px; height: 84px; }
+:root[data-compact] .plate { top: 36px; height: 88px; padding: 0 6px; border-radius: 16px; }
+:root[data-compact] .plate-label { font-size: 23px; letter-spacing: 0.06em; }
+:root[data-compact] .plate-value { font-size: 35px; }
+:root[data-compact] .plate-replay .plate-value { font-size: 26px; }
+:root[data-compact] .autoplay-count { font-size: 32px; }
+:root[data-compact] .btn-menu { left: 10px; }
+:root[data-compact] .btn-sound { left: 100px; }
+:root[data-compact] .plate-balance { left: 192px; width: 200px; }
+:root[data-compact] .plate-replay { left: 902px; width: 368px; }
+:root[data-compact] .plate-win { left: 398px; width: 164px; }
+:root[data-compact] .btn-spin { left: 568px; top: 7px; width: 144px; height: 144px; }
+:root[data-compact] .btn-turbo { left: 720px; }
+:root[data-compact] .btn-autoplay { left: 810px; }
+:root[data-compact] .btn-bet-minus { left: 902px; top: 42px; width: 76px; height: 76px; }
+:root[data-compact] .plate-bet { left: 984px; width: 204px; }
+:root[data-compact] .btn-bet-plus { left: 1194px; top: 42px; width: 76px; height: 76px; }
+
+/* ---- portrait, 720 x 1280 ---- */
+:root[data-layout="portrait"] .hud { top: 1046px; height: 234px; }
+:root[data-layout="portrait"] .plate { top: 6px; height: 72px; }
+:root[data-layout="portrait"] .plate-label { font-size: 16px; }
+:root[data-layout="portrait"] .plate-value { font-size: 28px; }
+:root[data-layout="portrait"] .plate-balance { left: 14px; width: 204px; }
+:root[data-layout="portrait"] .plate-replay { left: 416px; width: 290px; }
+:root[data-layout="portrait"] .plate-replay .plate-value { font-size: 20px; }
+:root[data-layout="portrait"] .plate-win { left: 226px; width: 180px; }
+:root[data-layout="portrait"] .btn-bet-minus { left: 416px; top: 10px; width: 64px; height: 64px; }
+:root[data-layout="portrait"] .plate-bet { left: 486px; width: 150px; }
+:root[data-layout="portrait"] .btn-bet-plus { left: 642px; top: 10px; width: 64px; height: 64px; }
+:root[data-layout="portrait"] .btn { top: 120px; width: 78px; height: 78px; }
+:root[data-layout="portrait"] .btn-menu { left: 28px; }
+:root[data-layout="portrait"] .btn-autoplay { left: 178px; }
+:root[data-layout="portrait"] .btn-spin { left: 292px; top: 92px; width: 136px; height: 136px; }
+:root[data-layout="portrait"] .btn-turbo { left: 464px; }
+:root[data-layout="portrait"] .btn-sound { left: 614px; }
+:root[data-layout="portrait"] .btn-bet-minus,
+:root[data-layout="portrait"] .btn-bet-plus { top: 10px; width: 64px; height: 64px; }
+:root[data-layout="portrait"] .autoplay-count { font-size: 27px; }
+
+/* ---- replay mode: no balance, no bet controls, no autoplay ---- */
+:root[data-replay] .plate-balance,
+:root[data-replay] .btn-bet-minus,
+:root[data-replay] .plate-bet,
+:root[data-replay] .btn-bet-plus,
+:root[data-replay] .btn-autoplay,
+:root[data-replay] .mode,
+:root[data-replay] .demo-tag {
+  display: none;
+}

@@ -1,0 +1,526 @@
+{
+  "generatedAt": "2026-12-02T05:16:53Z",
+  "python": "3.12.15",
+  "modes": {
+    "base": {
+      "books": 960000,
+      "lutRows": 960000,
+      "rtpFraction": [
+        241,
+        250
+      ],
+      "rtp": 0.964,
+      "hitRate": 0.299984375,
+      "stdDev": 16.71208277464741,
+      "maxWin": 5000,
+      "maxWinBooks": 5,
+      "distinctPayouts": 106,
+      "checks": [
+        {
+          "name": "Model data matches DESIGN.md section 2",
+          "pass": true,
+          "detail": "3 reels of 40 stops, dial [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 5, 10, 25] (mean 4), 5 lines, 9-symbol paytable, 960,000 outcomes, base 1x / key 10x with reel 2 wild all agree between summary.json and DESIGN.md."
+        },
+        {
+          "name": "index.json format and file names",
+          "pass": true,
+          "detail": "index.json is {modes: [...]} with name 'base', cost 1.0, events 'books_base.jsonl.zst', weights 'lookUpTable_base_0.csv'; both files exist; publish/ holds nothing else."
+        },
+        {
+          "name": "Hand-worked cases match the Python evaluator",
+          "pass": true,
+          "detail": "8 hand-worked ids (1, 951229, 799201, 426157, 851286, 692070, 960000, 123457) give the same stops, boards, line wins and payouts in the Python evaluator."
+        },
+        {
+          "name": "Checker self-test: broken books are rejected",
+          "pass": true,
+          "detail": "113 deliberately broken books (built from ids 1, 2, 384001) were each rejected under the expected check, and the 3 unbroken ones accepted."
+        },
+        {
+          "name": "Lookup table: rows are id,weight,payout unsigned integers",
+          "pass": true,
+          "detail": "All 960,000 rows of lookUpTable_base_0.csv are three comma-separated unsigned integers (no header, no signs, no decimals, no blank lines, final newline present)."
+        },
+        {
+          "name": "Lookup table: ids 1..N in order, N = outcomes",
+          "pass": true,
+          "detail": "960,000 rows with ids 1 to 960,000 in order and none missing; outcomesPerMode is 960,000."
+        },
+        {
+          "name": "Lookup table: every weight is 1",
+          "pass": true,
+          "detail": "All 960,000 weights are 1 (total weight 960,000)."
+        },
+        {
+          "name": "Lookup table: payouts are multiples of 10, at least 10 when non-zero",
+          "pass": true,
+          "detail": "All 960,000 payouts are multiples of 10; the 287,985 non-zero ones range from 20 to 500,000 (hundredths of the base bet)."
+        },
+        {
+          "name": "Re-derived payout of every id equals the lookup payout",
+          "pass": true,
+          "detail": "For all 960,000 ids, stops and dial from the id formula, the board from the strips, five lines and the dial give exactly the lookup payout."
+        },
+        {
+          "name": "Books: structure and required keys",
+          "pass": true,
+          "detail": "books_base.jsonl.zst is one complete zstd frame of 289,243,853 bytes; all 960,000 lines parse and each book has exactly id (int), events (list), payoutMultiplier (int)."
+        },
+        {
+          "name": "Books: ids match lookup table row for row",
+          "pass": true,
+          "detail": "960,000 books and 960,000 lookup rows; book ids equal lookup ids on every row."
+        },
+        {
+          "name": "Books: payoutMultiplier equals lookup payout",
+          "pass": true,
+          "detail": "payoutMultiplier equals the lookup payout for all 960,000 ids."
+        },
+        {
+          "name": "Books: reveal event (stops, dial, board)",
+          "pass": true,
+          "detail": "reveal is event 0 of all 960,000 books with mode 'base' and the stops, dialStop, dialMultiplier and landed board re-derived from the id."
+        },
+        {
+          "name": "Books: keyUnlock event",
+          "pass": true,
+          "detail": "keyUnlock is absent from every book, as required outside key mode (960,000 books)."
+        },
+        {
+          "name": "Books: lineWins event",
+          "pass": true,
+          "detail": "lineWins is present in the 287,985 winning books only, with every line, symbol, positions, amount and lineTotal as re-derived; absent from the 672,015 losing books."
+        },
+        {
+          "name": "Books: dial event",
+          "pass": true,
+          "detail": "dial is present in the 287,985 winning books only, with multiplier, lineTotal and amount = lineTotal x multiplier as re-derived."
+        },
+        {
+          "name": "Books: finalWin event",
+          "pass": true,
+          "detail": "finalWin is the last event of all 960,000 books and its amount equals payoutMultiplier and the re-derived payout."
+        },
+        {
+          "name": "Books: event order, indexes and types",
+          "pass": true,
+          "detail": "Event indexes run 0,1,2,... in all 960,000 books; only reveal, keyUnlock, lineWins, dial, finalWin occur, in that order, with no unexpected keys."
+        },
+        {
+          "name": "Hand-worked cases match the published files",
+          "pass": true,
+          "detail": "8 books worked by hand (ids 1, 951229, 799201, 426157, 851286, 692070, 960000, 123457) match the published boards, line wins, payoutMultiplier and lookup payout."
+        },
+        {
+          "name": "Exact statistics from the lookup table",
+          "pass": true,
+          "detail": "RTP 241/250 = 96.400000%; hit rate 287,985/960,000 = 29.998438%; standard deviation 16.712083 x cost (16.712083 base bets); top win 5,000x paid by 5 book(s); 106 distinct payouts."
+        },
+        {
+          "name": "Closed-form RTP equals lookup-table RTP",
+          "pass": true,
+          "detail": "5 lines x dial mean 4 x mean line pay 241/5000 / cost 1 = 241/250, exactly the lookup-table RTP 241/250."
+        },
+        {
+          "name": "Limit: RTP (rounded to 4 dp) within 96.00% to 96.70%",
+          "pass": true,
+          "detail": "RTP 241/250 rounds to 0.9640, inside 0.9600 to 0.9670."
+        },
+        {
+          "name": "Limit: RTP spread between modes at most 0.5%",
+          "pass": true,
+          "detail": "Spread is 0.0000% (base 241/250, key 241/250); limit 0.5%."
+        },
+        {
+          "name": "Limit: cheapest mode costs exactly 1x",
+          "pass": true,
+          "detail": "Costs are base 1x, key 10x; the cheapest is 1x."
+        },
+        {
+          "name": "Limit: base game standard deviation at least 0.6",
+          "pass": true,
+          "detail": "Standard deviation of the 1x mode is 16.7121; minimum 0.6."
+        },
+        {
+          "name": "Limit: mode cost at most 50,000x and top win at most 1,000,000x",
+          "pass": true,
+          "detail": "Cost 1x (limit 50,000x); top win 5,000x (limit 1,000,000x)."
+        },
+        {
+          "name": "Limit: payouts in 0.10x steps",
+          "pass": true,
+          "detail": "All 106 distinct payouts are integer multiples of 10; smallest win 20 (= 0.2x)."
+        },
+        {
+          "name": "Limit: non-zero hit rate better than 1 in 20",
+          "pass": true,
+          "detail": "287,985 of 960,000 books win: 1 in 3.334; limit 1 in 20."
+        },
+        {
+          "name": "Limit: top win more frequent than 1 in 10,000,000",
+          "pass": true,
+          "detail": "Top win 5,000x is paid by 5 of 960,000 books: 1 in 192,000; limit 1 in 10,000,000."
+        },
+        {
+          "name": "Statistics match summary.json (JavaScript claims)",
+          "pass": true,
+          "detail": "All 12 fields agree: books 960,000, totalPayout 92,544,000, rtp 241/250, winningBooks 287,985, stdDev 16.712082774647, maxWin 5000x x 5 books, 106 distinct payouts (largest float difference 0.0e+00)."
+        },
+        {
+          "name": "Payout distribution matches summary.json",
+          "pass": true,
+          "detail": "All 106 [payout, books] pairs are identical, from [0, 672,015] to [500000, 5]."
+        },
+        {
+          "name": "Payout buckets match summary.json",
+          "pass": true,
+          "detail": "All 13 buckets (books, probability, rtpShare) agree when lo/hi are read as multiples of the mode cost (1x); they cover all 960,000 books."
+        },
+        {
+          "name": "Closed-form table matches summary.json",
+          "pass": true,
+          "detail": "Ways per symbol out of 64,000 (W 1, H1 7, H2 15, H3 26, H4 35, L1 467, L2 63, L3 769, L4 2911) and RTP 241/250 agree."
+        },
+        {
+          "name": "sha256 and size of publish files match summary.json",
+          "pass": true,
+          "detail": "sha256 and byte counts agree: index.json df071b737942 (358 bytes); lookUpTable_base_0.csv 54c961e28cd2 (10,859,975 bytes); books_base.jsonl.zst fcbb90310324 (5,912,949 bytes)."
+        },
+        {
+          "name": "Stake: vendored files are unmodified",
+          "pass": true,
+          "detail": "rgs_verification.py and distribution_functions.py have the sha256 of StakeEngine/math-sdk commit 141b4e89065a and import cleanly."
+        },
+        {
+          "name": "Stake: verify_lookup_format",
+          "pass": true,
+          "detail": "Accepted 960,000 rows: total weight 960,000, payouts 0 to 500,000, 106 distinct."
+        },
+        {
+          "name": "Stake: verify_books_and_payout_mults + compare_payout_values",
+          "pass": true,
+          "detail": "Read 960,000 books (2,495,970 events) with id, events, payoutMultiplier; the payout array hashes equal to the lookup table's."
+        },
+        {
+          "name": "Stake: get_lut_statistics agrees with the exact statistics",
+          "pass": true,
+          "detail": "Stake reports rtp 0.964000, std 16.712083, non-zero hit rate 1 in 3.3335, top win 5,000x 1 in 192,000; all 10 compared values equal the exact ones to 9 significant figures."
+        },
+        {
+          "name": "Stake: verify_submission_limits",
+          "pass": true,
+          "detail": "No submission issues: Stake's RTP band 0.960-0.967, cost, top win, 1x base mode and base standard deviation checks all pass (0 issues in total)."
+        },
+        {
+          "name": "Stake: risk checks (get_risk_failures)",
+          "pass": true,
+          "detail": "0 of 14 risk measures over their limit (6 of 6 risk checks pass); max base bet up to $1,000.00."
+        },
+        {
+          "name": "Risk table in summary.json matches Stake's values",
+          "pass": true,
+          "detail": "All 14 risk values, limits and pass flags equal what Stake's code computes."
+        }
+      ]
+    },
+    "key": {
+      "books": 960000,
+      "lutRows": 960000,
+      "rtpFraction": [
+        241,
+        250
+      ],
+      "rtp": 0.964,
+      "hitRate": 0.7675,
+      "stdDev": 9.281793630543614,
+      "maxWin": 5030,
+      "maxWinBooks": 40,
+      "distinctPayouts": 206,
+      "checks": [
+        {
+          "name": "Model data matches DESIGN.md section 2",
+          "pass": true,
+          "detail": "3 reels of 40 stops, dial [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 5, 10, 25] (mean 4), 5 lines, 9-symbol paytable, 960,000 outcomes, base 1x / key 10x with reel 2 wild all agree between summary.json and DESIGN.md."
+        },
+        {
+          "name": "index.json format and file names",
+          "pass": true,
+          "detail": "index.json is {modes: [...]} with name 'key', cost 10.0, events 'books_key.jsonl.zst', weights 'lookUpTable_key_0.csv'; both files exist; publish/ holds nothing else."
+        },
+        {
+          "name": "Hand-worked cases match the Python evaluator",
+          "pass": true,
+          "detail": "7 hand-worked ids (1, 951229, 952030, 851286, 192292, 959999, 960000) give the same stops, boards, line wins and payouts in the Python evaluator."
+        },
+        {
+          "name": "Checker self-test: broken books are rejected",
+          "pass": true,
+          "detail": "125 deliberately broken books (built from ids 1, 6, 384001) were each rejected under the expected check, and the 3 unbroken ones accepted."
+        },
+        {
+          "name": "Lookup table: rows are id,weight,payout unsigned integers",
+          "pass": true,
+          "detail": "All 960,000 rows of lookUpTable_key_0.csv are three comma-separated unsigned integers (no header, no signs, no decimals, no blank lines, final newline present)."
+        },
+        {
+          "name": "Lookup table: ids 1..N in order, N = outcomes",
+          "pass": true,
+          "detail": "960,000 rows with ids 1 to 960,000 in order and none missing; outcomesPerMode is 960,000."
+        },
+        {
+          "name": "Lookup table: every weight is 1",
+          "pass": true,
+          "detail": "All 960,000 weights are 1 (total weight 960,000)."
+        },
+        {
+          "name": "Lookup table: payouts are multiples of 10, at least 10 when non-zero",
+          "pass": true,
+          "detail": "All 960,000 payouts are multiples of 10; the 736,800 non-zero ones range from 20 to 503,000 (hundredths of the base bet)."
+        },
+        {
+          "name": "Re-derived payout of every id equals the lookup payout",
+          "pass": true,
+          "detail": "For all 960,000 ids, stops and dial from the id formula, the board from the strips, reel 2 turned wild, five lines and the dial give exactly the lookup payout."
+        },
+        {
+          "name": "Books: structure and required keys",
+          "pass": true,
+          "detail": "books_key.jsonl.zst is one complete zstd frame of 505,773,255 bytes; all 960,000 lines parse and each book has exactly id (int), events (list), payoutMultiplier (int)."
+        },
+        {
+          "name": "Books: ids match lookup table row for row",
+          "pass": true,
+          "detail": "960,000 books and 960,000 lookup rows; book ids equal lookup ids on every row."
+        },
+        {
+          "name": "Books: payoutMultiplier equals lookup payout",
+          "pass": true,
+          "detail": "payoutMultiplier equals the lookup payout for all 960,000 ids."
+        },
+        {
+          "name": "Books: reveal event (stops, dial, board)",
+          "pass": true,
+          "detail": "reveal is event 0 of all 960,000 books with mode 'key' and the stops, dialStop, dialMultiplier and landed board re-derived from the id."
+        },
+        {
+          "name": "Books: keyUnlock event",
+          "pass": true,
+          "detail": "keyUnlock is exactly one per book, right after reveal, with reels [1] and the board after reel 2 turns wild, in all 960,000 books."
+        },
+        {
+          "name": "Books: lineWins event",
+          "pass": true,
+          "detail": "lineWins is present in the 736,800 winning books only, with every line, symbol, positions, amount and lineTotal as re-derived; absent from the 223,200 losing books."
+        },
+        {
+          "name": "Books: dial event",
+          "pass": true,
+          "detail": "dial is present in the 736,800 winning books only, with multiplier, lineTotal and amount = lineTotal x multiplier as re-derived."
+        },
+        {
+          "name": "Books: finalWin event",
+          "pass": true,
+          "detail": "finalWin is the last event of all 960,000 books and its amount equals payoutMultiplier and the re-derived payout."
+        },
+        {
+          "name": "Books: event order, indexes and types",
+          "pass": true,
+          "detail": "Event indexes run 0,1,2,... in all 960,000 books; only reveal, keyUnlock, lineWins, dial, finalWin occur, in that order, with no unexpected keys."
+        },
+        {
+          "name": "Hand-worked cases match the published files",
+          "pass": true,
+          "detail": "7 books worked by hand (ids 1, 951229, 952030, 851286, 192292, 959999, 960000) match the published boards, line wins, payoutMultiplier and lookup payout."
+        },
+        {
+          "name": "Exact statistics from the lookup table",
+          "pass": true,
+          "detail": "RTP 241/250 = 96.400000%; hit rate 736,800/960,000 = 76.750000%; standard deviation 9.281794 x cost (92.817936 base bets); top win 5,030x paid by 40 book(s); 206 distinct payouts."
+        },
+        {
+          "name": "Closed-form RTP equals lookup-table RTP",
+          "pass": true,
+          "detail": "5 lines x dial mean 4 x mean line pay 241/500 / cost 10 = 241/250, exactly the lookup-table RTP 241/250."
+        },
+        {
+          "name": "Limit: RTP (rounded to 4 dp) within 96.00% to 96.70%",
+          "pass": true,
+          "detail": "RTP 241/250 rounds to 0.9640, inside 0.9600 to 0.9670."
+        },
+        {
+          "name": "Limit: RTP spread between modes at most 0.5%",
+          "pass": true,
+          "detail": "Spread is 0.0000% (base 241/250, key 241/250); limit 0.5%."
+        },
+        {
+          "name": "Limit: cheapest mode costs exactly 1x",
+          "pass": true,
+          "detail": "Costs are base 1x, key 10x; the cheapest is 1x."
+        },
+        {
+          "name": "Limit: base game standard deviation at least 0.6",
+          "pass": true,
+          "detail": "Standard deviation of the 1x mode is 16.7121; minimum 0.6."
+        },
+        {
+          "name": "Limit: mode cost at most 50,000x and top win at most 1,000,000x",
+          "pass": true,
+          "detail": "Cost 10x (limit 50,000x); top win 5,030x (limit 1,000,000x)."
+        },
+        {
+          "name": "Limit: payouts in 0.10x steps",
+          "pass": true,
+          "detail": "All 206 distinct payouts are integer multiples of 10; smallest win 20 (= 0.2x)."
+        },
+        {
+          "name": "Limit: non-zero hit rate better than 1 in 20",
+          "pass": true,
+          "detail": "736,800 of 960,000 books win: 1 in 1.303; limit 1 in 20."
+        },
+        {
+          "name": "Limit: top win more frequent than 1 in 10,000,000",
+          "pass": true,
+          "detail": "Top win 5,030x is paid by 40 of 960,000 books: 1 in 24,000; limit 1 in 10,000,000."
+        },
+        {
+          "name": "Statistics match summary.json (JavaScript claims)",
+          "pass": true,
+          "detail": "All 12 fields agree: books 960,000, totalPayout 925,440,000, rtp 241/250, winningBooks 736,800, stdDev 9.281793630544, maxWin 5030x x 40 books, 206 distinct payouts (largest float difference 0.0e+00)."
+        },
+        {
+          "name": "Payout distribution matches summary.json",
+          "pass": true,
+          "detail": "All 206 [payout, books] pairs are identical, from [0, 223,200] to [503000, 40]."
+        },
+        {
+          "name": "Payout buckets match summary.json",
+          "pass": true,
+          "detail": "All 13 buckets (books, probability, rtpShare) agree when lo/hi are read as multiples of the mode cost (10x); they cover all 960,000 books."
+        },
+        {
+          "name": "Closed-form table matches summary.json",
+          "pass": true,
+          "detail": "Ways per symbol out of 64,000 (W 40, H1 120, H2 280, H3 320, H4 440, L1 1400, L2 600, L3 4360, L4 8920) and RTP 241/250 agree."
+        },
+        {
+          "name": "sha256 and size of publish files match summary.json",
+          "pass": true,
+          "detail": "sha256 and byte counts agree: index.json df071b737942 (358 bytes); lookUpTable_key_0.csv b4f192d242d4 (11,713,135 bytes); books_key.jsonl.zst e82c3344aa06 (7,299,255 bytes)."
+        },
+        {
+          "name": "Stake: vendored files are unmodified",
+          "pass": true,
+          "detail": "rgs_verification.py and distribution_functions.py have the sha256 of StakeEngine/math-sdk commit 141b4e89065a and import cleanly."
+        },
+        {
+          "name": "Stake: verify_lookup_format",
+          "pass": true,
+          "detail": "Accepted 960,000 rows: total weight 960,000, payouts 0 to 503,000, 206 distinct."
+        },
+        {
+          "name": "Stake: verify_books_and_payout_mults + compare_payout_values",
+          "pass": true,
+          "detail": "Read 960,000 books (4,353,600 events) with id, events, payoutMultiplier; the payout array hashes equal to the lookup table's."
+        },
+        {
+          "name": "Stake: get_lut_statistics agrees with the exact statistics",
+          "pass": true,
+          "detail": "Stake reports rtp 0.964000, std 9.281794, non-zero hit rate 1 in 1.3029, top win 5,030x 1 in 24,000; all 10 compared values equal the exact ones to 9 significant figures."
+        },
+        {
+          "name": "Stake: verify_submission_limits",
+          "pass": true,
+          "detail": "No submission issues: Stake's RTP band 0.960-0.967, cost, top win, 1x base mode and base standard deviation checks all pass (0 issues in total)."
+        },
+        {
+          "name": "Stake: risk checks (get_risk_failures)",
+          "pass": true,
+          "detail": "0 of 14 risk measures over their limit (6 of 6 risk checks pass); max base bet up to $1,000.00."
+        },
+        {
+          "name": "Risk table in summary.json matches Stake's values",
+          "pass": true,
+          "detail": "All 14 risk values, limits and pass flags equal what Stake's code computes."
+        }
+      ]
+    }
+  },
+  "stake": {
+    "script": "utils/rgs_verification.py",
+    "commit": "141b4e89065ac4400769709a919259a923430c4d",
+    "submissionIssues": [],
+    "riskFailures": [],
+    "maxBaseBet": 1000,
+    "stats": {
+      "base": {
+        "num_events": 960000,
+        "weight_range": 960000.0,
+        "min_win": 0.0,
+        "max_win": 500000.0,
+        "min_diff": 20,
+        "average_win": 0.964,
+        "cost": 1.0,
+        "rtp": 0.964,
+        "std": 16.712,
+        "var": 279.294,
+        "m2m": 0,
+        "hr_max": 192000.0,
+        "non_zero_hr": 3.334,
+        "prob_nil": 0.7,
+        "num_non_zero_payouts": 287985,
+        "prob_less_bet": 0.8894,
+        "skew": 169.26,
+        "excess_kurtosis": 44089.349,
+        "prob5k": 5.208e-06,
+        "prob10k": 0,
+        "prob25k": 0.0,
+        "prob50k": 0.0,
+        "prob100k": 0.0,
+        "etl40b": 0.4506,
+        "etl10k": 0,
+        "norm_etl40": 0.4506,
+        "norm_etl10k": 0.0,
+        "sum_etl": 0.4506,
+        "sum_etl_abs": 0.4506,
+        "cvar": 256.197,
+        "cvar_abs": 256.197,
+        "name": "base"
+      },
+      "key": {
+        "num_events": 960000,
+        "weight_range": 960000.0,
+        "min_win": 0.0,
+        "max_win": 503000.0,
+        "min_diff": 20,
+        "average_win": 9.64,
+        "cost": 10.0,
+        "rtp": 0.964,
+        "std": 9.282,
+        "var": 8615.169,
+        "m2m": 16.067,
+        "hr_max": 24000.0,
+        "non_zero_hr": 1.303,
+        "prob_nil": 0.2325,
+        "num_non_zero_payouts": 736800,
+        "prob_less_bet": 0.8937,
+        "skew": 37391.344,
+        "excess_kurtosis": 18368523.101,
+        "prob5k": 0.0002083,
+        "prob10k": 0,
+        "prob25k": 0.0,
+        "prob50k": 0.0,
+        "prob100k": 0.0,
+        "etl40b": 4.212,
+        "etl10k": 0,
+        "norm_etl40": 0.4212,
+        "norm_etl10k": 0.0,
+        "sum_etl": 0.4212,
+        "sum_etl_abs": 4.212,
+        "cvar": 217.44,
+        "cvar_abs": 2174.4,
+        "name": "key"
+      }
+    }
+  },
+  "pass": true
+}

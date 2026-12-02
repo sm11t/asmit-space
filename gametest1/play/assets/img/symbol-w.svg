@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<defs>
+  <radialGradient id="g" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#1fbf7a"/><stop offset="1" stop-color="#07492d"/></radialGradient>
+</defs>
+<circle cx="100" cy="100" r="86" fill="#8a6a26" stroke="#070a14" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="100" cy="100" r="80" fill="#ecd08a"/>
+<circle cx="100" cy="100" r="70" fill="url(#g)"/>
+<circle cx="100" cy="100" r="70" fill="none" stroke="#7df0bb" stroke-opacity=".35" stroke-width="2" stroke-dasharray="2 9"/>
+<g transform="rotate(-38 100 100)">
+  <g fill="#5c4416" stroke="#5c4416" stroke-width="10" stroke-linejoin="round">
+    <circle cx="100" cy="58" r="26"/>
+    <rect x="93" y="80" width="14" height="82"/>
+    <rect x="107" y="124" width="24" height="13"/>
+    <rect x="107" y="146" width="17" height="12"/>
+  </g>
+  <circle cx="100" cy="58" r="26" fill="#ecd08a"/>
+  <circle cx="100" cy="58" r="11" fill="#07492d"/>
+  <rect x="93" y="80" width="14" height="82" fill="#ecd08a"/>
+  <rect x="100" y="80" width="7" height="82" fill="#c9a24b"/>
+  <rect x="89" y="84" width="22" height="8" rx="3" fill="#f7e7b4"/>
+  <rect x="107" y="124" width="24" height="13" fill="#c9a24b"/>
+  <rect x="107" y="146" width="17" height="12" fill="#c9a24b"/>
+  <path d="M82 50a20 20 0 0 1 22-11" fill="none" stroke="#f7e7b4" stroke-width="5" stroke-linecap="round"/>
+</g>
+</svg>

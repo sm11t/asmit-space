@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<circle cx="100" cy="26" r="13" fill="none" stroke="#070a14" stroke-width="15"/>
+<circle cx="100" cy="26" r="13" fill="none" stroke="#9aa5b8" stroke-width="7"/>
+<rect x="88" y="36" width="24" height="22" rx="4" fill="#6b768a" stroke="#070a14" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="88" y="36" width="24" height="22" rx="4" fill="#9aa5b8"/>
+<circle cx="100" cy="114" r="68" fill="#6b768a" stroke="#070a14" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="100" cy="114" r="68" fill="#9aa5b8"/>
+<circle cx="100" cy="114" r="60" fill="#c9d1de"/>
+<circle cx="100" cy="114" r="52" fill="#f4ecd8"/>
+<circle cx="100" cy="114" r="52" fill="none" stroke="#6b768a" stroke-width="3"/>
+<path d="M100 76L100 67M121 77.63L123.5 73.3M136.37 93L140.7 90.5M138 114L147 114M136.37 135L140.7 137.5M121 150.37L123.5 154.7M100 152L100 161M79 150.37L76.5 154.7M63.63 135L59.3 137.5M62 114L53 114M63.63 93L59.3 90.5M79 77.63L76.5 73.3" stroke="#1a2444" stroke-width="4" stroke-linecap="round"/>
+<path d="M100 114V80M100 114l24 14" stroke="#111936" stroke-width="7" stroke-linecap="round"/>
+<circle cx="100" cy="114" r="6" fill="#e0364f"/>
+<path d="M48 92a56 56 0 0 1 30-32" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
+</svg>

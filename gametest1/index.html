@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Vault Tumblers: math inspector</title>
+<meta name="description" content="Inspect and re-check the math of the slot game Vault Tumblers in the browser: the model, the RTP three independent ways, the win distribution, Stake Engine's checks and every book.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./inspector/inspector.css">
+<script type="module" src="./inspector/inspector.js"></script>
+</head>
+<body>
+
+<header class="top wrap" id="top">
+  <p class="eyebrow">Math inspector <span id="math-version"></span></p>
+  <h1 id="game-name">Vault Tumblers</h1>
+  <p class="lede" id="game-description">Every outcome of every mode is published in advance. This page re-derives the published numbers in your browser.</p>
+  <div class="top-actions">
+    <div class="mode-switch" data-mode-switch aria-label="Bet mode"></div>
+    <a class="btn" href="./play/">Play the game</a>
+  </div>
+  <p class="note">Demo. No real money is involved on this page or in the game it links to.</p>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <div class="wrap toc-inner">
+    <ol class="toc-links" id="toc-links">
+      <li><a href="#numbers">Numbers</a></li>
+      <li><a href="#model">Model</a></li>
+      <li><a href="#rtp">RTP, three ways</a></li>
+      <li><a href="#distribution">Distribution</a></li>
+      <li><a href="#checks">Stake checks</a></li>
+      <li><a href="#explorer">Book explorer</a></li>
+      <li><a href="#files">Files</a></li>
+      <li><a href="#verification">Verification</a></li>
+    </ol>
+    <div class="mode-switch compact" data-mode-switch aria-label="Bet mode"></div>
+  </div>
+</nav>
+
+<noscript><p class="wrap note">This page computes everything with JavaScript. Turn it on to see the numbers.</p></noscript>
+
+<main class="wrap">
+
+  <section id="numbers">
+    <h2><span class="num">1</span>Headline numbers <span class="mode-tag" data-mode-tag></span></h2>
+    <p class="intro">Computed in this browser from the full enumeration of the selected mode (section 3b). Nothing here is read from a file.</p>
+    <div id="numbers-body"></div>
+  </section>
+
+  <section id="model">
+    <h2><span class="num">2</span>The model <span class="mode-tag" data-mode-tag></span></h2>
+    <p class="intro" id="model-intro"></p>
+    <div id="model-body"></div>
+  </section>
+
+  <section id="rtp">
+    <h2><span class="num">3</span>Three ways to the same number <span class="mode-tag" data-mode-tag></span></h2>
+    <p class="intro">RTP is reached three independent ways and compared as fractions, not as rounded decimals. A fourth panel samples the game the way a player would, to show what sampling looks like next to the exact value.</p>
+    <div id="rtp-result"></div>
+    <div class="panels">
+      <article class="card" id="rtp-a"></article>
+      <div class="panel-pair">
+        <article class="card" id="rtp-b"></article>
+        <article class="card" id="rtp-c"></article>
+      </div>
+      <article class="card" id="rtp-d"></article>
+    </div>
+  </section>
+
+  <section id="distribution">
+    <h2><span class="num">4</span>Win distribution <span class="mode-tag" data-mode-tag></span></h2>
+    <p class="intro">From the live enumeration. Bands are relative to the cost of a round in this mode.</p>
+    <div id="distribution-body"></div>
+  </section>
+
+  <section id="checks">
+    <h2><span class="num">5</span>Stake Engine checks</h2>
+    <p class="intro" id="checks-intro"></p>
+    <div id="checks-body"></div>
+  </section>
+
+  <section id="explorer">
+    <h2><span class="num">6</span>Book explorer <span class="mode-tag" data-mode-tag></span></h2>
+    <p class="intro" id="explorer-intro"></p>
+    <div id="explorer-controls"></div>
+    <div id="explorer-body"></div>
+  </section>
+
+  <section id="files">
+    <h2><span class="num">7</span>Published files</h2>
+    <div id="files-body"></div>
+  </section>
+
+  <section id="verification">
+    <h2><span class="num">8</span>Verification report</h2>
+    <p class="intro">Written by the Python verifier, which re-reads the published files and runs Stake's own script. Read from <code>math/verification.json</code>.</p>
+    <div id="verification-body"></div>
+  </section>
+
+</main>
+
+<footer class="wrap foot">
+  <p id="foot-note"></p>
+</footer>
+
+</body>
+</html>

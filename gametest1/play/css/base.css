@@ -1,0 +1,150 @@
+/*
+ * Base: colours, type, the app shell, the backdrop and the loading screen.
+ * Art arrives as CSS variables named --slot-<slot id> (see js/assets.js).
+ * Every use of one has a plain CSS fallback, so a missing file never breaks layout.
+ */
+
+:root {
+  --ink: #05070f;
+  --navy-0: #0b1020;
+  --navy-1: #111936;
+  --navy-2: #1a2444;
+  --navy-3: #26335c;
+  --navy-4: #34447a;
+  --brass: #c9a24b;
+  --brass-light: #ecd08a;
+  --brass-high: #f7e7b4;
+  --brass-dark: #8a6a26;
+  --brass-deep: #5c4416;
+  --steel: #9aa5b8;
+  --steel-light: #c9d1de;
+  --steel-dark: #3d4558;
+  --emerald: #1fbf7a;
+  --emerald-light: #7df0bb;
+  --emerald-dark: #0e7a4c;
+  --ruby: #e0364f;
+  --ruby-light: #ff8b9b;
+  --ivory: #f4ecd8;
+
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: Didot, "Bodoni MT", "Playfair Display", Georgia, "Times New Roman", serif;
+
+  --stage-scale: 1;
+  --stage-inv: 1;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--navy-0);
+  color: var(--ivory);
+  font-family: var(--font-ui);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.app {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The backdrop covers the whole window, whatever its shape. */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: var(--navy-0);
+  background-image: var(--slot-bg-landscape, radial-gradient(circle at 50% 44%, #1d2a58, var(--navy-1) 45%, var(--ink)));
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+:root[data-layout="portrait"] .backdrop {
+  background-image: var(--slot-bg-portrait, radial-gradient(circle at 50% 44%, #1d2a58, var(--navy-1) 45%, var(--ink)));
+}
+
+/* The stage has a fixed logical size and is scaled as one piece by js/stage.js. */
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 720px;
+  transform-origin: 0 0;
+}
+
+.stage > * {
+  position: absolute;
+}
+
+/* Loading screen */
+.loading {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--navy-0);
+  color: var(--brass-light);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: opacity 0.35s ease;
+}
+
+.loading.is-done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading p {
+  margin: 0;
+}
+
+.loading-bar {
+  width: min(52vw, 260px);
+  height: 6px;
+  border-radius: 3px;
+  background: var(--navy-2);
+  overflow: hidden;
+}
+
+.loading-bar i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--brass-dark), var(--brass-light));
+  transition: width 0.15s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading {
+    transition: none;
+  }
+}

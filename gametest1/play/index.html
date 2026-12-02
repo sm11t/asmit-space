@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b1020">
+  <title>Vault Tumblers</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/symbol-w.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/stage.css">
+  <link rel="stylesheet" href="css/hud.css">
+  <link rel="stylesheet" href="css/panels.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <!--
+    All visible text is filled in by js/i18n.js (data-t / data-t-label), so the
+    wording lives in one table. All art comes from assets/manifest.json.
+  -->
+  <div class="app" id="app">
+    <div class="backdrop" aria-hidden="true"></div>
+
+    <main class="stage" id="stage">
+      <div class="logo" id="logo" role="img"></div>
+
+      <section class="mode" id="mode" hidden>
+        <div class="mode-icon" id="modeIcon" aria-hidden="true"></div>
+        <div class="mode-title" id="modeTitle"></div>
+        <button class="mode-switch" id="modeSwitch" type="button" role="switch" aria-checked="false"></button>
+        <div class="mode-cost" id="modeCost"></div>
+        <div class="mode-hint" id="modeHint"></div>
+      </section>
+
+      <section class="board" id="board">
+        <div class="reels" id="reels"></div>
+        <div class="frame" aria-hidden="true"></div>
+        <div class="line-markers" id="lineMarkers" aria-hidden="true"></div>
+        <div class="key-fx" id="keyFx" aria-hidden="true" hidden><div class="key-fx-key" id="keyFxKey"></div></div>
+        <div class="message" id="message" role="status"></div>
+      </section>
+
+      <section class="dial-unit" id="dialUnit">
+        <div class="dial" id="dial"></div>
+        <div class="dial-readout">
+          <span class="plate-label" data-t="hud.multiplier"></span>
+          <span class="dial-value" id="dialValue"></span>
+        </div>
+      </section>
+
+      <div class="banner" id="banner" hidden>
+        <div class="banner-title" id="bannerTitle"></div>
+        <div class="banner-amount" id="bannerAmount"></div>
+      </div>
+
+      <section class="replay-card" id="replayCard" hidden>
+        <div class="replay-badge" data-t="replay.badge"></div>
+        <div class="replay-info" id="replayInfo"></div>
+        <div class="replay-result" id="replayResult"></div>
+        <button class="pill pill-primary" id="replayPlay" type="button"></button>
+      </section>
+
+      <section class="hud" id="hud">
+        <button class="btn btn-menu" id="btnMenu" type="button" data-t-label="hud.menu"></button>
+        <button class="btn btn-sound" id="btnSound" type="button" aria-pressed="true"></button>
+        <div class="plate plate-balance" id="plateBalance">
+          <span class="plate-label" data-t="hud.balance"></span>
+          <span class="plate-value" id="balance"></span>
+        </div>
+        <div class="plate plate-replay" id="plateReplay" hidden>
+          <span class="plate-label" data-t="replay.badge"></span>
+          <span class="plate-value" id="replayLine"></span>
+        </div>
+        <div class="plate plate-win" id="plateWin">
+          <span class="plate-label" data-t="hud.win"></span>
+          <span class="plate-value" id="win"></span>
+        </div>
+        <button class="btn btn-spin" id="btnSpin" type="button" disabled></button>
+        <button class="btn btn-turbo" id="btnTurbo" type="button" aria-pressed="false"></button>
+        <button class="btn btn-autoplay" id="btnAutoplay" type="button" aria-pressed="false"><span class="autoplay-count" id="autoplayCount"></span></button>
+        <button class="btn btn-bet-minus" id="btnBetMinus" type="button" data-t-label="hud.betMinus"></button>
+        <button class="plate plate-bet" id="btnBet" type="button" data-t-label="hud.betPick">
+          <span class="plate-label" data-t="hud.bet"></span>
+          <span class="plate-value" id="bet"></span>
+        </button>
+        <button class="btn btn-bet-plus" id="btnBetPlus" type="button" data-t-label="hud.betPlus"></button>
+      </section>
+
+      <div class="demo-tag" id="demoTag" hidden>
+        <span data-t="demo.tag"></span>
+        <button class="demo-reset" id="demoReset" type="button" data-t="demo.reset"></button>
+      </div>
+    </main>
+
+    <div class="overlays" id="overlays"></div>
+
+    <div class="loading" id="loading">
+      <div class="loading-bar"><i id="loadingBar"></i></div>
+      <p data-t="app.loading"></p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,500 @@
+/*
+ * Dialogs and panels: menu / rules, bet picker, autoplay, confirmations, errors.
+ * These are not on the scaled stage. They are laid out against the real window
+ * so their text stays readable at any size, down to a 400 x 225 pop-out.
+ */
+
+.overlays {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  font-size: clamp(11px, calc(2.6vmin + 4px), 16px);
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(6px, 2.5vmin, 20px);
+  background: rgba(5, 7, 15, 0.74);
+  pointer-events: auto;
+  user-select: text;
+  -webkit-user-select: text;
+  animation: fade-in 0.14s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+.modal {
+  width: min(100%, 30em);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--brass);
+  border-radius: 1em;
+  background: linear-gradient(180deg, var(--navy-2), var(--navy-0));
+  box-shadow: 0 1em 3em rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(236, 208, 138, 0.15);
+  color: var(--ivory);
+  line-height: 1.45;
+  overflow: hidden;
+}
+
+.modal-wide {
+  width: min(100%, 48em);
+  height: min(100%, 44em);
+}
+
+.modal-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.7em 0.8em 0.7em 1.1em;
+  border-bottom: 1px solid rgba(201, 162, 75, 0.35);
+}
+
+.modal-title {
+  flex: 1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--brass-light);
+}
+
+.modal-close {
+  flex: none;
+  width: 2.2em;
+  height: 2.2em;
+  padding: 0;
+  border: 1px solid var(--brass-dark);
+  border-radius: 50%;
+  background: var(--navy-1);
+  color: var(--brass-light);
+  font-size: 1em;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-close::before {
+  content: "\2715";
+}
+
+.modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0.9em 1.1em;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal-body:focus-visible {
+  outline: 2px solid rgba(125, 240, 187, 0.45);
+  outline-offset: -2px;
+}
+
+.modal-body > :first-child { margin-top: 0; }
+.modal-body > :last-child { margin-bottom: 0; }
+
+.modal-body p {
+  margin: 0 0 0.7em;
+}
+
+.modal-foot {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6em;
+  padding: 0.7em 1.1em 0.9em;
+}
+
+.modal-code {
+  margin: 0.4em 0 0;
+  color: var(--steel);
+  font-size: 0.82em;
+  letter-spacing: 0.06em;
+}
+
+.action {
+  min-height: 2.5em;
+  padding: 0.5em 1.3em;
+  border: 2px solid var(--brass-dark);
+  border-radius: 999px;
+  background: var(--navy-1);
+  color: var(--ivory);
+  font-size: 1em;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.action-primary {
+  border-color: var(--emerald-light);
+  background: linear-gradient(180deg, var(--emerald), var(--emerald-dark));
+  color: #fff;
+}
+
+.action:hover { filter: brightness(1.12); }
+.action:active { filter: brightness(0.85); }
+
+.action:focus-visible,
+.modal-close:focus-visible,
+.chip:focus-visible,
+.tab:focus-visible,
+.toggle-row button:focus-visible {
+  outline: 2px solid var(--emerald-light);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- chips (bet levels, autoplay choices) */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45em;
+}
+
+/* Chips are as wide as their text needs, so long amounts are never clipped. */
+.chip {
+  flex: 0 0 auto;
+  min-width: 5.4em;
+  min-height: 2.4em;
+  padding: 0.35em 0.7em;
+  border: 1px solid var(--brass-dark);
+  border-radius: 0.6em;
+  background: var(--navy-1);
+  color: var(--ivory);
+  font-size: 1em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.chips-tight .chip {
+  min-width: 4em;
+}
+
+.chip:hover { border-color: var(--brass-light); }
+
+.chip[aria-checked="true"],
+.chip[aria-pressed="true"] {
+  border-color: var(--emerald-light);
+  background: linear-gradient(180deg, var(--emerald), var(--emerald-dark));
+  color: #fff;
+}
+
+.field {
+  margin: 0 0 0.9em;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.field legend,
+.field-label {
+  display: block;
+  margin: 0 0 0.4em;
+  padding: 0;
+  color: var(--brass-light);
+  font-size: 0.86em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.note {
+  color: var(--steel-light);
+  font-size: 0.9em;
+}
+
+/* ---------------------------------------------------------------- menu: tabs and rules */
+
+.tabs {
+  flex: none;
+  display: flex;
+  gap: 0.3em;
+  padding: 0.5em 0.8em 0;
+  overflow-x: auto;
+  border-bottom: 1px solid rgba(201, 162, 75, 0.35);
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  flex: 1 0 auto;
+  padding: 0.5em 0.9em;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 0.6em 0.6em 0 0;
+  background: transparent;
+  color: var(--steel-light);
+  font-size: 0.95em;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tab[aria-selected="true"] {
+  border-color: rgba(201, 162, 75, 0.5);
+  background: var(--navy-1);
+  color: var(--brass-light);
+}
+
+.rules h3 {
+  margin: 1.2em 0 0.45em;
+  font-family: var(--font-display);
+  font-size: 1.2em;
+  letter-spacing: 0.03em;
+  color: var(--brass-light);
+}
+
+.rules h3:first-child { margin-top: 0; }
+
+.rules ul {
+  margin: 0 0 0.7em;
+  padding-left: 1.2em;
+}
+
+.rules li { margin-bottom: 0.35em; }
+
+/* The five lines as small diagrams */
+.line-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.4em, 1fr));
+  gap: 0.7em;
+  margin: 0.5em 0 0.2em;
+}
+
+.line-card {
+  margin: 0;
+  text-align: center;
+  font-size: 0.86em;
+  color: var(--steel-light);
+}
+
+.line-card svg {
+  display: block;
+  width: 100%;
+  max-width: 6em;
+  height: auto;
+  margin: 0 auto 0.25em;
+}
+
+.line-card .cell-off { fill: var(--navy-1); stroke: var(--navy-4); }
+.line-card .cell-on { fill: var(--emerald-dark); stroke: var(--emerald-light); }
+.line-card .path { fill: none; stroke: var(--brass-high); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Paytable */
+.pay-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.pay-table td {
+  padding: 0.3em 0.4em;
+  border-bottom: 1px solid rgba(154, 165, 184, 0.16);
+  vertical-align: middle;
+}
+
+.pay-table tr:last-child td { border-bottom: 0; }
+
+.pay-table .pay-art {
+  width: 3em;
+  padding-left: 0;
+}
+
+.pay-art i {
+  display: block;
+  width: 2.6em;
+  height: 2.6em;
+  background: center / contain no-repeat;
+}
+
+.pay-table .pay-triple {
+  white-space: nowrap;
+}
+
+.pay-triple i {
+  display: inline-block;
+  width: 1.5em;
+  height: 1.5em;
+  margin-right: 0.1em;
+  vertical-align: middle;
+  background: center / contain no-repeat;
+}
+
+.pay-name { font-weight: 700; }
+
+.pay-tag {
+  display: inline-block;
+  margin-left: 0.5em;
+  padding: 0 0.5em;
+  border-radius: 999px;
+  background: var(--emerald-dark);
+  color: #fff;
+  font-size: 0.76em;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: 0.1em;
+}
+
+.pay-amount {
+  text-align: right;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--brass-high);
+  white-space: nowrap;
+}
+
+.pay-times {
+  display: block;
+  color: var(--steel);
+  font-size: 0.82em;
+  font-weight: 600;
+}
+
+/* Dial stops */
+.dial-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em;
+  margin: 0.4em 0 0.7em;
+}
+
+.dial-strip span {
+  min-width: 2.7em;
+  padding: 0.2em 0.3em;
+  border: 1px solid var(--brass-dark);
+  border-radius: 0.45em;
+  background: var(--navy-1);
+  text-align: center;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25em 1em;
+  margin: 0.3em 0 0.8em;
+}
+
+.kv dt { color: var(--steel-light); }
+.kv dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.mode-card {
+  margin: 0 0 0.8em;
+  padding: 0.7em 0.9em;
+  border: 1px solid rgba(201, 162, 75, 0.4);
+  border-radius: 0.7em;
+  background: rgba(11, 16, 32, 0.55);
+}
+
+.mode-card h4 {
+  margin: 0 0 0.3em;
+  font-size: 1.05em;
+  color: var(--brass-light);
+}
+
+.mode-card p { margin: 0 0 0.4em; }
+.mode-card .kv { margin-bottom: 0; }
+
+/* Button guide */
+.guide {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide li {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  margin: 0 0 0.6em;
+}
+
+.guide-icons {
+  flex: none;
+  display: flex;
+  gap: 0.2em;
+  width: 4.6em;
+  justify-content: center;
+}
+
+.guide-icons i {
+  display: block;
+  width: 2.2em;
+  height: 2.2em;
+  background: center / contain no-repeat;
+}
+
+.guide-icons .wide { width: 4.2em; }
+
+.guide-icons .word {
+  width: auto;
+  height: auto;
+  padding: 0.2em 0.5em;
+  border: 1px solid var(--brass-dark);
+  border-radius: 0.5em;
+  color: var(--brass);
+  font-size: 0.72em;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.disclaimer {
+  color: var(--steel-light);
+  font-size: 0.92em;
+}
+
+.version {
+  color: var(--steel);
+  font-size: 0.82em;
+}
+
+/* Settings rows */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.55em 0;
+  border-bottom: 1px solid rgba(154, 165, 184, 0.16);
+}
+
+.toggle-row:last-child { border-bottom: 0; }
+
+.toggle-row .label { font-weight: 700; }
+.toggle-row .sub { display: block; color: var(--steel); font-size: 0.86em; font-weight: 400; }
+
+.toggle-row button {
+  flex: none;
+  min-width: 4.6em;
+  min-height: 2.2em;
+  padding: 0.3em 0.9em;
+  border: 2px solid var(--brass-dark);
+  border-radius: 999px;
+  background: var(--navy-1);
+  color: var(--ivory);
+  font-size: 0.95em;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.toggle-row button[aria-pressed="true"] {
+  border-color: var(--emerald-light);
+  background: linear-gradient(180deg, var(--emerald), var(--emerald-dark));
+  color: #fff;
+}

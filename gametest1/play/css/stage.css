@@ -1,0 +1,717 @@
+/*
+ * The stage: logo, Master Key panel, vault door with the reels, the dial,
+ * win banner, replay card and demo tag.
+ *
+ * Sizes here are logical pixels on a 1280 x 720 (landscape) or 720 x 1280
+ * (portrait) stage. Where each block sits in each layout is at the bottom.
+ */
+
+/* ---------------------------------------------------------------- logo */
+
+.logo {
+  width: 300px;
+  height: 120px;
+  background: var(--slot-logo, none) center / contain no-repeat;
+}
+
+/* ---------------------------------------------------------------- Master Key panel */
+
+.mode {
+  width: 300px;
+  height: 236px;
+  padding: 18px 20px 16px;
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  grid-template-rows: auto auto 1fr auto;
+  column-gap: 14px;
+  align-items: center;
+  border: 2px solid var(--brass-dark);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(26, 36, 68, 0.92), rgba(11, 16, 32, 0.92));
+  box-shadow: inset 0 0 0 1px rgba(236, 208, 138, 0.18), 0 6px 18px rgba(0, 0, 0, 0.4);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+:root.has-slot-mode-plate .mode {
+  border: 0;
+  box-shadow: none;
+  background: var(--slot-mode-plate) center / 100% 100% no-repeat;
+}
+
+.mode.is-on {
+  border-color: var(--emerald);
+  box-shadow: inset 0 0 0 1px rgba(125, 240, 187, 0.3), 0 0 22px rgba(31, 191, 122, 0.35);
+}
+
+.mode-icon {
+  grid-row: 1 / span 2;
+  width: 76px;
+  height: 76px;
+  background: var(--slot-symbol-W, none) center / contain no-repeat;
+}
+
+.mode-title {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+  color: var(--brass-light);
+  text-transform: uppercase;
+}
+
+.mode-switch {
+  justify-self: start;
+  margin-top: 8px;
+  width: 112px;
+  height: 54px;
+  padding: 0;
+  border: 0;
+  border-radius: 27px;
+  cursor: pointer;
+  background: var(--slot-mode-switch-off, linear-gradient(var(--navy-2), var(--navy-0))) center / contain no-repeat;
+  transition: filter 0.15s;
+}
+
+.mode-switch[aria-checked="true"] {
+  background-image: var(--slot-mode-switch-on, linear-gradient(var(--emerald), var(--emerald-dark)));
+}
+
+.mode-switch:disabled {
+  cursor: default;
+  filter: grayscale(0.7) brightness(0.75);
+}
+
+.mode-switch:focus-visible {
+  outline: 3px solid var(--emerald-light);
+  outline-offset: 3px;
+}
+
+.mode-cost,
+.mode-hint {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+.mode-cost {
+  align-self: end;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ivory);
+  font-variant-numeric: tabular-nums;
+}
+
+.mode-hint {
+  margin-top: 4px;
+  font-size: 16px;
+  color: var(--steel);
+  letter-spacing: 0.04em;
+}
+
+/* ---------------------------------------------------------------- board */
+
+.board {
+  width: 560px;
+  height: 560px;
+  transform-origin: 50% 0;
+}
+
+.board > * {
+  position: absolute;
+}
+
+.frame {
+  inset: 0;
+  pointer-events: none;
+  background: var(--slot-frame-vault, none) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.55));
+}
+
+/* The reel window. js/reels.js builds its contents and sets --cell and --reel-gap. */
+.reels {
+  --cell: 144px;
+  --reel-gap: 10px;
+  left: 54px;
+  top: 44px;
+  width: 452px;
+  height: 432px;
+  overflow: hidden;
+  background: var(--ink);
+  contain: layout paint;
+}
+
+.reel {
+  position: absolute;
+  top: 0;
+  width: var(--cell);
+  height: 100%;
+  overflow: hidden;
+  background: var(--slot-reel-backing, linear-gradient(180deg, #080c1a, #222d54 50%, #080c1a)) center / 100% 100% no-repeat;
+}
+
+.cell {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--cell);
+  height: var(--cell);
+  will-change: transform;
+}
+
+.sym {
+  position: absolute;
+  inset: 9px;
+  display: grid;
+  place-items: center;
+  background: center / contain no-repeat;
+  color: var(--brass-light);
+  font-size: 44px;
+  font-weight: 800;
+  transition: opacity 0.18s, filter 0.18s;
+}
+
+/* Streaks over a reel at speed. A slot "symbol.X.blur" replaces the symbol art itself. */
+.reel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(180deg, rgba(5, 7, 15, 0.55), rgba(5, 7, 15, 0) 22%, rgba(5, 7, 15, 0) 78%, rgba(5, 7, 15, 0.55));
+  transition: opacity 0.12s;
+}
+
+.reel.is-fast::after {
+  opacity: 1;
+}
+
+.reel.is-fast .sym {
+  opacity: 0.86;
+  transition: none;
+}
+
+/* Winning positions */
+.reels.has-win .cell:not(.is-win) .sym {
+  opacity: 0.32;
+  filter: saturate(0.5);
+}
+
+.cell.is-win::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 3px solid var(--emerald-light);
+  border-radius: 16px;
+  background: radial-gradient(circle, rgba(31, 191, 122, 0.28), rgba(31, 191, 122, 0) 72%);
+  box-shadow: 0 0 16px rgba(31, 191, 122, 0.7), inset 0 0 14px rgba(31, 191, 122, 0.45);
+}
+
+/* The line is drawn over the dimmed symbols and behind the winning ones. */
+.cell.is-win {
+  z-index: 2;
+}
+
+.cell.is-win .sym {
+  animation: win-pulse 0.7s ease-in-out infinite;
+}
+
+@keyframes win-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.reels-lines {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.line-glow,
+.line-core {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.line-glow {
+  stroke: var(--emerald);
+  stroke-width: 16;
+  opacity: 0.35;
+}
+
+.line-core {
+  stroke: #eafff5;
+  stroke-width: 4;
+  opacity: 0.9;
+}
+
+.win-tag {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  margin-top: 54px;
+  padding: 4px 16px 5px;
+  border: 2px solid var(--emerald-light);
+  border-radius: 999px;
+  background: rgba(7, 10, 20, 0.92);
+  color: #fff;
+  font-size: 27px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+  animation: tag-in 0.18s ease-out;
+}
+
+@keyframes tag-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+}
+
+/* Line number badges on the left edge of the door. js/main.js places them. */
+.line-markers {
+  left: 0;
+  top: 44px;
+  width: 54px;
+  height: 432px;
+  pointer-events: none;
+}
+
+.line-marker {
+  position: absolute;
+  left: 10px;
+  width: 34px;
+  height: 34px;
+  margin-top: -17px;
+  display: grid;
+  place-items: center;
+  background: var(--slot-line-marker, radial-gradient(circle, var(--navy-1) 62%, var(--brass) 66%)) center / contain no-repeat;
+  color: var(--brass-light);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.line-marker.is-active {
+  background-image: var(--slot-line-marker-active, radial-gradient(circle, var(--emerald-dark) 62%, var(--brass-high) 66%));
+  color: #fff;
+  transform: scale(1.18);
+}
+
+/* Message plate at the foot of the door */
+.message {
+  left: 70px;
+  top: 492px;
+  width: 420px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  color: var(--brass-light);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.message.is-win {
+  color: var(--emerald-light);
+}
+
+/* Master Key unlock: the key drops over a reel and turns. js/presenter.js animates it. */
+.key-fx {
+  top: 44px;
+  width: 144px;
+  height: 432px;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+
+.key-fx-key {
+  width: 110px;
+  height: 275px;
+  background: var(--slot-fx-key, none) center / contain no-repeat;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.7));
+  will-change: transform, opacity;
+}
+
+/* ---------------------------------------------------------------- dial */
+
+.dial-unit {
+  width: 300px;
+  height: 400px;
+  transform-origin: 50% 0;
+}
+
+.dial {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 300px;
+  height: 300px;
+}
+
+.dial-bezel {
+  position: absolute;
+  inset: 0;
+  background: var(--slot-dial-bezel, radial-gradient(circle, var(--ink) 88%, var(--brass) 89%, var(--brass-deep) 99%, transparent 100%)) center / contain no-repeat;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+}
+
+.dial-rotor {
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  width: 260px;
+  height: 260px;
+  will-change: transform;
+}
+
+.dial-face {
+  position: absolute;
+  inset: 0;
+  background: var(--slot-dial-face, radial-gradient(circle, var(--brass) 0 60%, var(--navy-1) 61% 98%, var(--brass) 99%)) center / contain no-repeat;
+}
+
+.dial-stops {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.dial-divider {
+  stroke: var(--brass);
+  stroke-opacity: 0.45;
+  stroke-width: 1.5;
+}
+
+.dial-label {
+  font-family: var(--font-ui);
+  font-size: 19px;
+  font-weight: 800;
+  fill: var(--steel-light);
+}
+
+.dial-tier-1 .dial-label { fill: var(--brass-light); }
+.dial-tier-2 .dial-label { fill: #ffd76a; }
+.dial-tier-3 .dial-label { fill: var(--emerald-light); }
+.dial-tier-4 .dial-label { fill: var(--ruby-light); }
+.dial-tier-5 .dial-label { fill: #ffffff; }
+
+.dial-stop.is-under .dial-label {
+  font-size: 23px;
+  paint-order: stroke;
+  stroke: rgba(31, 191, 122, 0.55);
+  stroke-width: 5px;
+}
+
+.dial-pointer {
+  position: absolute;
+  left: 50%;
+  top: -24px;
+  width: 40px;
+  height: 50px;
+  margin-left: -20px;
+  transform-origin: 50% 12%;
+  background: var(--slot-dial-pointer, linear-gradient(var(--emerald), var(--emerald-dark))) center / contain no-repeat;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
+}
+
+.dial-pointer.is-ticking {
+  animation: pointer-flick 0.09s ease-out;
+}
+
+@keyframes pointer-flick {
+  0% { transform: rotate(0deg); }
+  40% { transform: rotate(-13deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.dial.is-applied .dial-rotor {
+  animation: dial-pop 0.5s ease-out;
+}
+
+@keyframes dial-pop {
+  0% { filter: brightness(1); }
+  30% { filter: brightness(1.6) drop-shadow(0 0 18px rgba(125, 240, 187, 0.9)); }
+  100% { filter: brightness(1); }
+}
+
+.dial-readout {
+  position: absolute;
+  left: 50px;
+  top: 314px;
+  width: 200px;
+  height: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--brass-dark);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(26, 36, 68, 0.94), rgba(11, 16, 32, 0.94));
+  box-shadow: inset 0 0 0 1px rgba(236, 208, 138, 0.16);
+}
+
+:root.has-slot-hud-plate .dial-readout {
+  border: 0;
+  box-shadow: none;
+  background: var(--slot-hud-plate) center / 100% 100% no-repeat;
+}
+
+.dial-value {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--brass-high);
+  font-variant-numeric: tabular-nums;
+  transition: opacity 0.15s;
+}
+
+.dial-unit.is-spinning .dial-value {
+  opacity: 0.45;
+}
+
+.dial-unit.is-applied .dial-value {
+  animation: value-pop 0.5s ease-out;
+  color: var(--emerald-light);
+}
+
+@keyframes value-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.45); }
+  100% { transform: scale(1); }
+}
+
+/* ---------------------------------------------------------------- win banner */
+
+.banner {
+  z-index: 6;
+  width: 640px;
+  height: 228px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  pointer-events: none;
+  background: var(--slot-banner-big, linear-gradient(var(--navy-3), var(--navy-1))) center / contain no-repeat;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.7));
+  animation: banner-in 0.38s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.banner[data-tier="mega"] {
+  background-image: var(--slot-banner-mega, linear-gradient(var(--emerald), var(--emerald-dark)));
+}
+
+.banner[data-tier="top"] {
+  background-image: var(--slot-banner-top, linear-gradient(var(--ruby), #5e0d1b));
+}
+
+@keyframes banner-in {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+}
+
+.banner-title {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: var(--brass-high);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.55);
+}
+
+.banner-amount {
+  font-size: 44px;
+  font-weight: 800;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.55);
+}
+
+/* ---------------------------------------------------------------- replay card */
+
+.replay-card {
+  z-index: 7;
+  width: 400px;
+  padding: 22px 26px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  border: 2px solid var(--brass);
+  border-radius: 18px;
+  background: rgba(11, 16, 32, 0.95);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.7);
+}
+
+.replay-badge {
+  padding: 3px 16px;
+  border-radius: 999px;
+  background: var(--brass);
+  color: var(--navy-0);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.replay-info {
+  font-size: 22px;
+  color: var(--steel-light);
+}
+
+.replay-result {
+  min-height: 40px;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--emerald-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.replay-result.is-error {
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ivory);
+}
+
+.replay-result:empty {
+  display: none;
+}
+
+.pill {
+  min-width: 190px;
+  padding: 12px 28px;
+  border: 2px solid var(--brass);
+  border-radius: 999px;
+  background: var(--navy-2);
+  color: var(--ivory);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.pill-primary {
+  border-color: var(--emerald-light);
+  background: linear-gradient(180deg, var(--emerald), var(--emerald-dark));
+  color: #fff;
+}
+
+.pill:focus-visible {
+  outline: 3px solid var(--brass-high);
+  outline-offset: 3px;
+}
+
+.pill:active {
+  filter: brightness(0.85);
+}
+
+/* ---------------------------------------------------------------- demo tag */
+
+/* Small and out of the way, but its text never falls below about 9 real pixels. */
+.demo-tag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em 0.7em;
+  color: var(--steel);
+  font-size: max(15px, calc(9.5px * var(--stage-inv)));
+  line-height: 1.2;
+  text-align: center;
+}
+
+.demo-reset {
+  padding: 0.2em 0.8em;
+  border: 1px solid var(--steel-dark);
+  border-radius: 999px;
+  background: rgba(11, 16, 32, 0.7);
+  color: var(--steel-light);
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.demo-reset:hover {
+  border-color: var(--brass);
+  color: var(--brass-light);
+}
+
+.demo-reset:focus-visible {
+  outline: 2px solid var(--emerald-light);
+  outline-offset: 2px;
+}
+
+.demo-reset:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ================================================================ layouts */
+
+/* ---- landscape, 1280 x 720 ---- */
+:root[data-layout="landscape"] .logo { left: 30px; top: 22px; }
+:root[data-layout="landscape"] .mode { left: 30px; top: 168px; }
+:root[data-layout="landscape"] .demo-tag { left: 30px; top: 426px; width: 300px; }
+:root[data-layout="landscape"] .board { left: 360px; top: 14px; }
+:root[data-layout="landscape"] .dial-unit { left: 950px; top: 60px; }
+:root[data-layout="landscape"] .banner { left: 320px; top: 170px; }
+:root[data-layout="landscape"] .replay-card { left: 440px; top: 170px; }
+:root[data-layout="landscape"] .replay-card.is-docked { left: 24px; top: 176px; width: 306px; padding: 18px 16px 20px; }
+
+/* ---- landscape in a very small window: everything on the door a touch smaller, bigger controls ---- */
+:root[data-compact] .board { top: 4px; transform: scale(0.975); }
+:root[data-compact] .logo { top: 10px; }
+:root[data-compact] .mode { top: 144px; }
+:root[data-compact] .demo-tag { top: 396px; }
+:root[data-compact] .dial-unit { top: 40px; }
+:root[data-compact] .message { font-size: 30px; }
+:root[data-compact] .mode-cost { font-size: 24px; }
+:root[data-compact] .mode-hint { font-size: 23px; }
+:root[data-compact] .line-marker { font-size: 23px; }
+:root[data-compact] .dial-label { font-size: 23px; }
+:root[data-compact] .dial-stop.is-under .dial-label { font-size: 26px; }
+
+/* ---- portrait, 720 x 1280 ---- */
+:root[data-layout="portrait"] .demo-tag { left: 0; top: 6px; width: 720px; }
+:root[data-layout="portrait"] .logo { left: 275px; top: 34px; width: 170px; height: 68px; }
+:root[data-layout="portrait"] .board { left: 80px; top: 106px; transform: scale(1.232); }
+:root[data-layout="portrait"] .mode {
+  left: 14px;
+  top: 814px;
+  width: 322px;
+  height: 222px;
+  padding: 16px 16px 14px;
+  grid-template-columns: 66px 1fr;
+  column-gap: 12px;
+}
+:root[data-layout="portrait"] .mode-icon { width: 66px; height: 66px; }
+:root[data-layout="portrait"] .mode-cost { font-size: 19px; }
+:root[data-layout="portrait"] .dial-unit { left: 348px; top: 812px; width: 480px; height: 300px; transform: scale(0.75); transform-origin: 0 0; }
+:root[data-layout="portrait"] .dial-readout { left: 314px; top: 106px; width: 164px; height: 88px; }
+:root[data-layout="portrait"] .dial-label { font-size: 21px; }
+:root[data-layout="portrait"] .dial-stop.is-under .dial-label { font-size: 24px; }
+:root[data-layout="portrait"] .banner { left: 40px; top: 300px; }
+:root[data-layout="portrait"] .replay-card { left: 160px; top: 300px; }
+:root[data-layout="portrait"] .replay-card.is-docked { left: 14px; top: 788px; width: 322px; padding: 16px 14px 18px; }

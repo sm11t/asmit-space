@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<polygon points="68,22 132,22 158,48 158,152 132,178 68,178 42,152 42,48" fill="#0e7a4c" stroke="#070a14" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="68,22 132,22 123,42 77,42" fill="#7df0bb"/>
+<polygon points="132,22 158,48 140,59 123,42" fill="#1fbf7a"/>
+<polygon points="158,48 158,152 140,141 140,59" fill="#0e7a4c"/>
+<polygon points="158,152 132,178 123,158 140,141" fill="#07492d"/>
+<polygon points="132,178 68,178 77,158 123,158" fill="#07492d"/>
+<polygon points="68,178 42,152 60,141 77,158" fill="#07492d"/>
+<polygon points="42,152 42,48 60,59 60,141" fill="#0e7a4c"/>
+<polygon points="42,48 68,22 77,42 60,59" fill="#1fbf7a"/>
+<polygon points="77,42 123,42 115,60 85,60" fill="#a8f7d2"/>
+<polygon points="123,42 140,59 124,69 115,60" fill="#7df0bb"/>
+<polygon points="140,59 140,141 124,131 124,69" fill="#1fbf7a"/>
+<polygon points="140,141 123,158 115,140 124,131" fill="#0e7a4c"/>
+<polygon points="123,158 77,158 85,140 115,140" fill="#0e7a4c"/>
+<polygon points="77,158 60,141 76,131 85,140" fill="#0e7a4c"/>
+<polygon points="60,141 60,59 76,69 76,131" fill="#1fbf7a"/>
+<polygon points="60,59 77,42 85,60 76,69" fill="#7df0bb"/>
+<polygon points="85,60 115,60 124,69 124,131 115,140 85,140 76,131 76,69" fill="#1fbf7a"/>
+<polygon points="85,60 115,60 124,69 100,100 76,69" fill="#7df0bb" fill-opacity=".8"/>
+<path d="M84 74l14-8" stroke="#ffffff" stroke-opacity=".85" stroke-width="5" stroke-linecap="round"/>
+</svg>

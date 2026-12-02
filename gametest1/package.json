@@ -1,0 +1,10 @@
+{
+  "name": "vault-tumblers",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test math/test/ play/test/",
+    "build:math": "node math/build.mjs",
+    "package": "node math/package.mjs"
+  }
+}
