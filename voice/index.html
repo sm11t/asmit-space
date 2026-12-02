@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shell/did.css">
 <link rel="stylesheet" href="/voice/css/voice.css">
 </head>
 <body>
@@ -39,6 +40,7 @@
     <a href="#before" data-go="before">Before</a>
     <a href="#ask" data-go="ask">Ask</a>
     <a href="#pipeline" data-go="pipeline">Pipeline</a>
+    <a href="#did" data-go="did">What I did</a>
   </nav>
 </header>
 
@@ -49,7 +51,7 @@
     <div class="hero-inner">
       <img class="hero-logo" src="/myt/assets/myt-logo.svg" alt="MyYogaTeacher" width="214" height="23">
       <h1 id="h-hero" class="display">Say the <em>report.</em></h1>
-      <p class="lede">I replaced the admin team’s Ctrl+F-and-edit workflow with a pipeline that turns a spoken question into SQL and hands back the rows.</p>
+      <p class="lede"><b class="did-v">Replaced</b> the admin team’s Ctrl+F-and-edit workflow with a pipeline that turns a spoken question into SQL and hands back the rows.</p>
       <p class="role">Software Engineer Intern <span aria-hidden="true">·</span> May 2025 – Jan 2026 <span aria-hidden="true">·</span> San Diego, CA (Remote)</p>
     </div>
     <figure class="hero-wave" aria-label="A waveform of a spoken question, with its transcript appearing word by word.">
@@ -295,7 +297,21 @@ if qt == "trial_expiring":
     </div>
   </section>
 
-  <!-- 5. Beyond the repo, and the footer -->
+  <!-- 5. What I did -->
+  <section class="did" id="did" aria-labelledby="h-did">
+    <div class="did-inner">
+      <p class="eyebrow">In short</p>
+      <h2 id="h-did" class="headline small">What I did.</h2>
+      <ul class="did-list">
+        <li><b class="did-v">Shipped</b> a voice-to-SQL pipeline on <span class="did-t">Whisper</span> that <span class="did-r">replaced the admin team’s Ctrl+F-and-edit workflow</span>.</li>
+        <li><b class="did-v">Built</b> it as three services: a <span class="did-t">React</span> front end, a <span class="did-t">Go</span> API, and a <span class="did-t">Python FastAPI</span> service that turns the transcript into a query on <span class="did-t">PostgreSQL</span>.</li>
+        <li><b class="did-v">Kept</b> every value out of the SQL text with named placeholders, so <span class="did-r">what someone says is passed as data, never run as SQL</span>.</li>
+        <li><b class="did-v">Gave</b> the admin team <span class="did-r">back the hours the Ctrl+F-and-edit workflow had taken</span>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Beyond the repo, and the footer -->
   <section class="later" aria-labelledby="h-later">
     <div class="later-inner">
       <p class="eyebrow">Also</p>

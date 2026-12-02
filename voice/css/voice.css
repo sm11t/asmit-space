@@ -250,6 +250,15 @@ html.js:not(.static) .stop.on { opacity: 1; }
 .code .ph { color: #fff; background: rgba(238, 115, 27, .35); border-radius: 4px; padding: 0 2px; }
 .pipe-note { padding: 10px 0 40px; font-size: 13px; color: var(--ink-3); }
 
+/* ---------- What I did ---------- */
+/* The marks from /shell/did.css, in the page's ember and aubergine. */
+:root { --did-accent: var(--ember-ink); --did-strong: var(--ink); --did-ink: var(--ink-2); --did-mark: rgba(238, 115, 27, .2); --did-line: rgba(28, 2, 33, .14); }
+.did { padding: clamp(48px, 8vh, 96px) var(--gutter) clamp(96px, 14vh, 140px); background: var(--sand); }
+.did-inner { max-width: 1240px; margin: 0 auto; }
+.did .did-list { margin-top: clamp(28px, 5vh, 52px); }
+.hero .lede .did-v { font-weight: 600; }
+.nav-links a[data-go="did"] { white-space: nowrap; }
+
 /* ---------- Later and footer ---------- */
 .later { color: var(--cream); background: radial-gradient(70% 60% at 50% 0%, #3A1A55 0%, transparent 70%), var(--aubergine); padding: clamp(96px, 14vh, 140px) var(--gutter) 40px; }
 .later-inner { max-width: 760px; margin: 0 auto; text-align: center; }

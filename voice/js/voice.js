@@ -473,7 +473,7 @@
 
     // The pinned scene lives inside its spacer, so the spacer measures it.
     const boxOf = (id) => { const el = $('#' + id); return el.parentElement.classList.contains('pin-spacer') ? el.parentElement : el; };
-    ['before', 'ask', 'pipeline'].forEach((id) => ScrollTrigger.create({
+    ['before', 'ask', 'pipeline', 'did'].forEach((id) => ScrollTrigger.create({
       trigger: boxOf(id), start: 'top 50%', end: 'bottom 50%',
       onToggle: (st) => { if (st.isActive) setNav(id); else if ($('.nav-links a.on[data-go="' + id + '"]')) setNav(null); }
     }));

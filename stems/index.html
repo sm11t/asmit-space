@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shell/did.css">
 <link rel="stylesheet" href="/stems/css/stems.css">
 </head>
 <body>
@@ -40,6 +41,7 @@
     <a href="#mixer" data-go="mixer">Mixer</a>
     <a href="#architecture" data-go="architecture">Code</a>
     <a href="#why" data-go="why">Why</a>
+    <a href="#did" data-go="did">What I did</a>
   </nav>
 </header>
 
@@ -50,7 +52,7 @@
     <div class="hero-copy">
       <p class="wordmark">Pash</p>
       <h1 id="h-hero" class="display">One song in.<br><span>Four stems out.</span></h1>
-      <p class="lede">I built Pash to pull a song apart into vocals, drums, bass and everything else. Demucs v4 does the separation on a CUDA GPU, and a queue keeps that work off the request path.</p>
+      <p class="lede"><b class="did-v">Built</b> Pash to pull a song apart into vocals, drums, bass and everything else. Demucs v4 does the separation on a CUDA GPU, and a queue keeps that work off the request path.</p>
       <div class="hero-actions">
         <a class="btn btn-go" href="/pash/">Open the app</a>
         <a class="btn btn-quiet" href="#mixer" data-go="mixer">Hear the mixer</a>
@@ -279,7 +281,21 @@ stem.gainNode.gain.value = (hasSolo ? stem.solo : !stem.muted) ? stem.volume : 0
     </div>
   </section>
 
-  <!-- 6. Try it. -->
+  <!-- 6. What I did. -->
+  <section class="sec did" id="did" aria-labelledby="h-did">
+    <header class="d-head">
+      <p class="eyebrow">In short</p>
+      <h2 id="h-did" class="headline">What I did.</h2>
+    </header>
+    <ul class="did-list">
+      <li><b class="did-v">Split</b> songs into vocals, drums, bass and instrumentals with <span class="did-t">Demucs v4</span>.</li>
+      <li><b class="did-v">Moved</b> the separation off the request path: uploads land in <span class="did-t">S3</span>, jobs queue through <span class="did-t">SQS</span>, and a remote <span class="did-t">CUDA</span> worker runs them <span class="did-m">5-10x</span> faster than on CPU.</li>
+      <li><b class="did-v">Built</b> the app in <span class="did-t">React</span> over a <span class="did-t">FastAPI</span> backend, with a four-stem mixer on the <span class="did-t">Web Audio API</span>: mute, solo and a fader for each stem.</li>
+      <li><b class="did-v">Kept</b> the API and the GPU worker apart, meeting only in S3, SQS and DynamoDB, so <span class="did-r">the worker can run on any machine with a GPU and an internet connection</span>.</li>
+    </ul>
+  </section>
+
+  <!-- 7. Try it. -->
   <section class="sec cta" aria-labelledby="h-cta">
     <h2 id="h-cta" class="headline">Try it on a song of your own.</h2>
     <p class="lede">Sign in with email or Google. Each account holds three songs.</p>

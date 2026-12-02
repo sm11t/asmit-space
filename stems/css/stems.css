@@ -282,7 +282,16 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .stat-n { font-size: clamp(88px, 17vw, 240px); font-weight: 800; letter-spacing: -.06em; line-height: .9; padding-bottom: .04em; }
 .stat-l { font-size: clamp(18px, 1.8vw, 24px); color: var(--ink-2); margin-top: 10px; }
 
-/* ---------- 6. Try it ---------- */
+/* ---------- 6. What I did ---------- */
+/* The marks from /shell/did.css, in Pash's green. */
+:root { --did-accent: var(--g400); --did-strong: var(--ink); --did-ink: var(--ink-2); --did-mark: rgba(34, 197, 94, .26); --did-line: var(--line); }
+.did { padding-top: clamp(80px, 12vh, 140px); padding-bottom: clamp(20px, 4vh, 40px); max-width: 1440px; margin: 0 auto; }
+.d-head { margin-bottom: clamp(28px, 5vh, 52px); }
+.hero .lede .did-v { font-weight: 600; }
+/* On a phone the nav has no room for a fifth link; the section is the next thing below Why. */
+@media (max-width: 440px) { .nav-links a[data-go="did"] { display: none; } }
+
+/* ---------- 7. Try it ---------- */
 .cta { text-align: center; padding-top: clamp(80px, 14vh, 160px); padding-bottom: 40px; }
 .cta .lede { margin-top: 16px; }
 .foot { max-width: 760px; margin: clamp(70px, 12vh, 130px) auto 0; padding-top: 22px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); line-height: 1.55; }

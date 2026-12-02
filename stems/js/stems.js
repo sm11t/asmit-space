@@ -393,7 +393,7 @@
 
   let navCur = null;
   function updateNav() {
-    const ids = ['journey', 'mixer', 'architecture', 'why'];
+    const ids = ['journey', 'mixer', 'architecture', 'why', 'did'];
     let cur = null;
     ids.forEach((id) => { const s = document.getElementById(id); if (boxOf(s).getBoundingClientRect().top <= innerHeight * .45) cur = id; });
     if (cur === navCur) return;
@@ -431,7 +431,7 @@
     });
 
     // Sections after the journey rise in once, the first time they are reached.
-    $$('.m-copy, .mixer, .a-head, .a-body, .w-head, .lanes, .point, .stat, .cta > *:not(.foot)').forEach((e) => {
+    $$('.m-copy, .mixer, .a-head, .a-body, .w-head, .lanes, .point, .stat, .d-head, .did-list, .cta > *:not(.foot)').forEach((e) => {
       e.classList.add('reveal');
       gsap.to(e, { opacity: 1, y: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: e, start: 'top 88%', once: true } });
     });
