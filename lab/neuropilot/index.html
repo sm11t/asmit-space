@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shell/did.css">
 <link rel="stylesheet" href="/lab/lab.css">
 </head>
 <body data-entry="neuropilot">
@@ -83,6 +84,15 @@
       </div>
       <figcaption><b>Fig. 1</b> The summarizer view, recreated in HTML. Press S, then Summarize. The summary here is sample text; the app's came from gpt-3.5-turbo.</figcaption>
     </figure>
+  </section>
+
+  <section class="sec s-did" aria-labelledby="h-did">
+    <h2 class="label" id="h-did"><b>01</b> What I did</h2>
+    <ul class="did-list">
+      <li><b class="did-v">Started</b> the repository with the <span class="did-t">Electron</span> shell, working with two collaborators over two days.</li>
+      <li><b class="did-v">Built</b> the IPC bridge that carries the page's text between the window and the main process.</li>
+      <li><b class="did-v">Wrote</b> the first summarizer on the <span class="did-t">OpenAI API</span>, so <span class="did-r">one button summarizes the page you are reading</span>.</li>
+    </ul>
   </section>
 
   <section class="sec" aria-labelledby="h-how">

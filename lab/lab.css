@@ -350,6 +350,17 @@ html.js:not(.static) .d .edge.dash[pathLength] { stroke-dasharray: none; stroke-
   border-radius: 4px;
 }
 
+/* ---------- What I did ---------- */
+/* The marks from /shell/did.css, in each entry's own accent: the dark shade for the verb,
+   the highlighter wash under a result. Inter is loaded up to 600, so the verb stays at 600. */
+
+[data-entry] { --did-accent: var(--accent-ink); --did-strong: var(--ink); --did-mark: var(--mark); --did-ink: var(--ink-2); --did-line: var(--rule); }
+.s-did { padding-top: clamp(48px, 6vw, 80px); }
+.s-did .did-list { max-width: 48em; }
+.s-did .did-list li { padding: 13px 0; font-size: 17px; line-height: 1.55; }
+.s-did .did-list li:first-child { border-top: 0; }
+.s-did .did-v, .s-did .did-m { font-weight: 600; }
+
 /* ---------- Footer ---------- */
 
 .foot {

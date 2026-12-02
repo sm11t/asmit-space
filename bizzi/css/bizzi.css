@@ -123,6 +123,13 @@ kbd {
 .lede { margin: 10px 0 0; font-size: 16.5px; line-height: 1.45; font-weight: 700; max-width: 860px; text-wrap: pretty; }
 .meta { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
 
+/* "What I did": the marks from /shell/did.css, in Bizzi's pink. The lede carries them,
+   since the fixed layout has no room for a section. */
+:root { --did-accent: var(--pink); --did-strong: var(--ink); --did-mark: var(--blush); --did-ink: var(--ink); --did-line: var(--line); }
+.lede .did-v, .lede .did-m { font-weight: 900; }
+.lede .did-m { white-space: normal; }
+.lede .did-t { font-weight: 800; }
+
 .controls { flex: none; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-top: 14px; flex-wrap: wrap; }
 .clock { display: grid; grid-template-columns: auto auto; grid-template-areas: "label out" "range range"; align-items: baseline; column-gap: 10px; width: min(420px, 100%); }
 .clock label { grid-area: label; font-size: 13px; color: var(--muted); font-weight: 800; }
