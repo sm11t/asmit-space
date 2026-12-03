@@ -67,7 +67,7 @@ svg { flex: none; }
 
 /* Waking the screen, as if the click on the monitor just turned it on. */
 .os { animation: wake 1s var(--ease) both; }
-@keyframes wake { from { opacity: 0; transform: scale(1.02); filter: brightness(1.8); } }
+@keyframes wake { from { opacity: 0; } }
 
 /* ---------- Top bar ---------- */
 .topbar {

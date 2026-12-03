@@ -63,7 +63,6 @@ html.embedded .back { display: none; }
 .hint-touch { display: none; }
 @media (hover: none) { .hint-fine { display: none; } .hint-touch { display: inline; } }
 
-.room.leaving .back, .room.leaving .hint, .room.leaving .hs { opacity: 0; transition: opacity .3s; }
 
 @media (prefers-reduced-motion: reduce) {
   .hs-ring::after { animation: none; }

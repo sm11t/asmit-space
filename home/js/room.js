@@ -1,11 +1,9 @@
-/* The room: wait for the render, bring it into focus, then hand the screens to the camera. */
+/* The room: wait for the render, bring it into focus, and show the first-visit hint. */
 (function () {
   'use strict';
 
   const body = document.body;
   const img = document.querySelector('#cam > img');
-  const cam = document.getElementById('cam');
-  const veil = document.getElementById('veil');
   const hint = document.getElementById('hint');
   const SEEN = 'asmit.room.seen';
 
@@ -39,22 +37,7 @@
   document.querySelectorAll('.hs').forEach((hs) => {
     hs.addEventListener('pointerenter', hideHint);
     hs.addEventListener('focus', hideHint);
-    hs.addEventListener('click', (e) => {
-      if (!window.roomCamera.plainClick(e)) return;
-      e.preventDefault();
-      hideHint();
-      body.classList.add('leaving');
-      window.roomCamera.push({
-        cam, veil,
-        point: hs.dataset.point.split(',').map(Number),
-        scale: Number(hs.dataset.scale),
-        duration: 1100,
-        href: hs.getAttribute('href')
-      });
-    });
+    hs.addEventListener('click', hideHint);
   });
 
-  window.addEventListener('pageshow', (e) => { if (e.persisted) body.classList.remove('leaving'); });
-
-  window.roomCamera.parallax(document.getElementById('frame'));
 })();

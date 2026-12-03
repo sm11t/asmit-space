@@ -45,7 +45,7 @@
 </header>
 
 <main>
-  <!-- The room. Scrolling pushes the camera into the monitor, and the work is on the other side. -->
+  <!-- The room, still. The work is below it. -->
   <section class="hero" id="top" aria-labelledby="h-name">
     <div class="hero-stage stage" id="heroStage">
       <div class="frame" id="heroFrame">
@@ -69,9 +69,10 @@
           </div>
         </div>
       </div>
-      <div class="scroll-hint" aria-hidden="true"><span>Scroll</span><i></i></div>
-      <div class="hero-fade" id="heroFade" aria-hidden="true"></div>
-      <i class="hero-caret" id="heroCaret" aria-hidden="true"></i>
+      <a class="scroll-cue glass" href="#work">
+        <span>Scroll</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
     </div>
   </section>
 
@@ -115,8 +116,6 @@
   </section>
 </main>
 
-<div class="veil" id="veil"></div>
-
 <noscript>
   <div class="noscript">
     <p>The full index needs JavaScript. The main pages:</p>
@@ -139,10 +138,6 @@
 </noscript>
 
 <script src="/js/portfolio-data.js"></script>
-<script src="/myt/vendor/gsap.min.js" defer></script>
-<script src="/myt/vendor/ScrollTrigger.min.js" defer></script>
-<script src="/myt/vendor/lenis.min.js" defer></script>
-<script src="/home/js/camera.js" defer></script>
 <script src="/home/js/home.js" defer></script>
 </body>
 </html>

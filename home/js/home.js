@@ -1,6 +1,5 @@
 /* The landing page. Draws the index from window.PORTFOLIO, so it never drifts from the
-   desktop, then runs the one piece of motion that matters: scrolling pushes the camera
-   into the monitor, and the work is on the other side of the screen. */
+   desktop. The first screen is still: the room, the name, and a cue to scroll. */
 (function () {
   'use strict';
 
@@ -9,8 +8,6 @@
   const P = window.PORTFOLIO;
   const $ = (s, el) => (el || document).querySelector(s);
   const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
-  // The middle of the monitor's screen, as a fraction of the render.
-  const MONITOR = [0.4875, 0.3563];
 
   /* ---------- Index ---------- */
   const ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -154,8 +151,7 @@
     else ind.style.opacity = 0;
   }
   function navState() {
-    const isStatic = root.classList.contains('static');
-    nav.classList.toggle('on', scrollY > innerHeight * (isStatic ? 0.6 : 0.9));
+    nav.classList.toggle('on', scrollY > innerHeight * 0.6);
     // The section whose heading has passed the upper part of the screen is the current one.
     let current = null;
     ['work', 'projects', 'writing', 'elsewhere'].forEach((id) => {
@@ -168,77 +164,19 @@
   window.addEventListener('scroll', () => { if (!navRaf) navRaf = requestAnimationFrame(() => { navRaf = 0; navState(); }); }, { passive: true });
   window.addEventListener('resize', navState);
 
-  /* ---------- Motion ---------- */
-  let lenis = null;
-  const cam = $('#heroCam');
-  const frame = $('#heroFrame');
-  const stage = $('#heroStage');
-
-  function towardCentre(axis) {
-    const s = stage.getBoundingClientRect();
-    const f = frame.getBoundingClientRect();
-    return axis === 'x'
-      ? s.width / 2 - (f.left - s.left + MONITOR[0] * f.width)
-      : s.height / 2 - (f.top - s.top + MONITOR[1] * f.height);
-  }
-
-  function motion() {
-    if (root.classList.contains('static')) return;
-    if (!window.gsap || !window.ScrollTrigger) { root.classList.add('static'); return; }
-    gsap.registerPlugin(ScrollTrigger);
-    if (window.Lenis) {
-      lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.95, smoothWheel: true, anchors: false });
-      lenis.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add((t) => lenis.raf(t * 1000));
-      gsap.ticker.lagSmoothing(0);
-    }
-    // Scale grows exponentially, so the push feels like a steady walk toward the desk
-    // rather than a slow start and a lurch. By three quarters, the monitor's black screen fills the view.
-    const ZOOM = 12;
-    const steady = (p) => (Math.pow(ZOOM, p) - 1) / (ZOOM - 1);
-    gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: 0.5, invalidateOnRefresh: true }
-    })
-      .to(cam, { scale: ZOOM, ease: steady, duration: 1 }, 0)
-      .to(cam, { x: () => towardCentre('x'), y: () => towardCentre('y'), ease: 'sine.inOut', duration: 0.8 }, 0)
-      .to('#heroCopy', { autoAlpha: 0, y: -48, duration: 0.24 }, 0)
-      .to('.scroll-hint', { autoAlpha: 0, duration: 0.12 }, 0)
-      .to('.scrim', { opacity: 0, duration: 0.4 }, 0)
-      .to('#heroFade', { opacity: 1, duration: 0.2 }, 0.72)
-      .to('#heroCaret', { autoAlpha: 1, duration: 0.12 }, 0.82);
-    if (document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh());
-    window.roomCamera.parallax(frame);
-  }
-
+  /* ---------- Moving to a section ---------- */
   function scrollToId(id) {
     const el = id === 'top' ? 0 : document.getElementById(id);
     if (el === null) return;
-    if (lenis) lenis.scrollTo(el, { duration: 1.4 });
-    else if (el === 0) scrollTo({ top: 0, behavior: root.classList.contains('static') ? 'auto' : 'smooth' });
+    if (el === 0) scrollTo({ top: 0, behavior: root.classList.contains('static') ? 'auto' : 'smooth' });
     else el.scrollIntoView({ behavior: root.classList.contains('static') ? 'auto' : 'smooth' });
   }
-  $$('.nav a, .hero-actions a[href^="#"]').forEach((a) => {
+  $$('.nav a, .hero-actions a[href^="#"], .scroll-cue').forEach((a) => {
     a.addEventListener('click', (e) => {
       const id = a.getAttribute('href').slice(1);
       e.preventDefault();
       scrollToId(id);
-      history.replaceState(null, '', id === 'top' ? location.pathname : '#' + id);
     });
-  });
-
-  /* ---------- Entering the room ---------- */
-  $('#enter').addEventListener('click', (e) => {
-    if (!window.roomCamera.plainClick(e)) return;
-    e.preventDefault();
-    body.classList.add('leaving');
-    if (lenis) lenis.stop();
-    window.roomCamera.push({ cam, veil: $('#veil'), point: MONITOR, scale: 1.8, duration: 950, href: e.currentTarget.getAttribute('href') });
-  });
-  window.addEventListener('pageshow', (e) => {
-    if (!e.persisted) return;
-    body.classList.remove('leaving');
-    if (lenis) lenis.start();
   });
 
   /* ---------- Coming back ---------- */
@@ -261,11 +199,7 @@
     let fromThisSite = false;
     try { fromThisSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) { /* no referrer */ }
     if (!(fromThisSite || (nav && nav.type !== 'navigate'))) return;
-    const go = () => {
-      if (window.ScrollTrigger) ScrollTrigger.refresh();
-      if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
-      else scrollTo(0, y);
-    };
+    const go = () => scrollTo(0, y);
     go();
     // Fonts and pictures can still change the page's height; settle once more unless the visitor has moved.
     let moved = false;
@@ -274,13 +208,12 @@
   }
 
   /* ---------- Start ---------- */
-  motion();
   restorePosition();
   reveal();
   navState();
   // The copy shows at once; the room fades in when its picture has arrived.
   requestAnimationFrame(() => body.classList.add('ready'));
-  const img = $('img', cam);
+  const img = $('#heroCam img');
   const lit = () => body.classList.add('lit');
   if (img.complete) lit();
   else { img.addEventListener('load', lit, { once: true }); img.addEventListener('error', lit, { once: true }); }

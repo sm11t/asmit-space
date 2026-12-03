@@ -59,11 +59,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 /* Portrait screens see a slice of the picture; this slice holds both the monitor and the laptop. */
 @media (max-aspect-ratio: 1/1) { .frame { --px: .415; } }
-.cam { position: absolute; inset: 0; transform-origin: 48.75% 35.63%; will-change: transform; }
+.cam { position: absolute; inset: 0; }
 .cam > img { width: 100%; height: 100%; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
 
 /* A full-screen fade used when the camera moves into the room. */
-.veil { position: fixed; inset: 0; z-index: 90; background: var(--night); opacity: 0; pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .btn, .btn svg, .frame { transition: none; }
