@@ -36,6 +36,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .defs { position: absolute; }
 .noscript { padding: 40px var(--gutter); }
 
+/* The marks from /shell/did.css: verb in the glow orange, tools in white, a soft orange under an outcome. */
+:root { --did-accent: var(--glow); --did-strong: #fff; --did-mark: rgba(238, 115, 27, .34); }
+
 /* ---------- Type ---------- */
 .display, .headline {
   font-weight: 600; letter-spacing: -.028em; text-wrap: balance;
@@ -280,8 +283,8 @@ html.embedded .nav { padding-left: 5px; }
 .car-foot { flex: none; display: flex; flex-direction: column; align-items: center; gap: clamp(6px, 1.2vh, 12px); margin-top: clamp(8px, 1.4vh, 14px); width: 100%; position: relative; z-index: 3; }
 .captions { position: relative; width: min(780px, 100%); height: clamp(52px, 7.4vh, 66px); text-align: center; }
 .cap { position: absolute; inset: 0; opacity: 0; will-change: transform, opacity; }
-.cap b { display: block; font-size: clamp(16px, 1.45vw, 20px); font-weight: 600; letter-spacing: -.015em; color: #fff; }
-.cap span { display: block; font-size: clamp(13px, 1.1vw, 15.5px); line-height: 1.35; color: var(--ink-2); }
+.cap > b { display: block; font-size: clamp(16px, 1.45vw, 20px); font-weight: 600; letter-spacing: -.015em; color: #fff; }
+.cap > span { display: block; font-size: clamp(13px, 1.1vw, 15.5px); line-height: 1.35; color: var(--ink-2); }
 .pill { display: inline-flex; align-items: center; gap: 2px; height: 44px; padding: 0 5px; border-radius: 22px; }
 .pill-btn { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #fff; transition: background .2s, opacity .2s; }
 .pill-btn:hover { background: rgba(255,255,255,.14); }

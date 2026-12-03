@@ -1,0 +1,315 @@
+/* The resume: a typeset sheet of paper on the site's dark shell.
+   Type is set in points so the sheet on screen is the printed page, one to one.
+   Shell colours come from /shell/tokens.css; the sheet has its own paper and ink. */
+
+:root {
+  --paper: #FBFAF7;
+  --paper-ink: #17171A;
+  --paper-ink-2: #45454B;
+  --paper-ink-3: #6E6E74;
+  --paper-rule: #17171A;
+  --paper-hair: rgba(23, 23, 26, .14);
+  /* The keyboard's mint, darkened until it reads as ink on paper. */
+  --paper-accent: #13804A;
+  --serif: "Crimson Pro", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sheet-w: 8.5in;
+  --zoom: 1;
+}
+
+/* On a large screen the sheet is drawn a little larger than life, so 10pt type reads at desk distance. */
+@media screen and (min-width: 1200px) and (min-height: 760px) {
+  :root { --zoom: 1.14; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 520px at 50% -120px, rgba(157, 255, 192, .07), transparent 70%),
+    var(--night);
+  color: var(--ink);
+  font-family: var(--sans);
+  overflow-x: hidden;
+}
+
+.skip {
+  position: absolute; left: 16px; top: -60px; z-index: 10;
+  padding: 10px 14px; border-radius: 10px;
+  background: var(--bone); color: var(--night);
+  font: 600 14px/1 var(--sans); text-decoration: none;
+}
+.skip:focus { top: 16px; }
+
+:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; border-radius: 4px; }
+
+/* ---- bar ---------------------------------------------------------------- */
+
+.bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  max-width: calc(var(--sheet-w) * var(--zoom) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 18px var(--gutter) 14px;
+}
+
+.bar-home, .bar-print {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 38px; padding: 0 16px;
+  border-radius: 999px;
+  font: 500 14px/1 var(--sans);
+  text-decoration: none;
+  transition: background .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease);
+}
+.bar-home {
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: rgba(242, 240, 235, .04);
+}
+.bar-home:hover { background: rgba(242, 240, 235, .09); border-color: rgba(242, 240, 235, .22); }
+
+.bar-title {
+  margin: 0; flex: 1;
+  font: 600 14px/1 var(--sans); letter-spacing: .01em;
+  color: var(--ink);
+}
+.bar-meta { margin-left: 10px; font-weight: 400; color: var(--ink-3); }
+
+.bar-print {
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: var(--mint); color: var(--night);
+  font-weight: 600;
+}
+.bar-print:hover { background: #B8FFD2; transform: translateY(-1px); }
+.bar-print:active { transform: translateY(0); }
+
+.embedded .bar-home { display: none; }
+
+/* ---- the desk and the sheet --------------------------------------------- */
+
+.desk {
+  padding: 8px var(--gutter) 56px;
+}
+
+.sheet {
+  width: var(--sheet-w);
+  max-width: 100%;
+  min-height: 11in;
+  margin: 0 auto;
+  padding: .5in .55in;
+  background: var(--paper);
+  color: var(--paper-ink);
+  border-radius: 3px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, .5) inset,
+    0 2px 6px rgba(0, 0, 0, .35),
+    0 30px 80px -20px rgba(0, 0, 0, .7);
+  outline: none;
+  zoom: var(--zoom);
+
+  font-family: var(--serif);
+  font-size: 9.9pt;
+  line-height: 1.2;
+  font-variant-numeric: lining-nums;
+  font-kerning: normal;
+  hyphens: manual;
+  animation: lift .9s var(--ease) both;
+}
+
+@keyframes lift {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet { animation: none; }
+  .bar-home, .bar-print { transition: none; }
+}
+
+.sheet a { color: inherit; text-decoration: none; }
+.sheet :focus-visible { outline-color: var(--paper-accent); }
+
+/* ---- header ------------------------------------------------------------- */
+
+.head { margin-bottom: 9pt; }
+
+.head h1 {
+  margin: 0;
+  font-size: 25pt;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.005em;
+}
+
+.contact {
+  margin: 5pt 0 0;
+  font-family: var(--sans);
+  font-size: 8pt;
+  letter-spacing: .01em;
+  color: var(--paper-ink-2);
+}
+.contact a { border-bottom: 1px solid var(--paper-hair); transition: border-color .2s, color .2s; }
+.contact a:hover { color: var(--paper-accent); border-color: currentColor; }
+.sep { padding: 0 3.5pt; color: var(--paper-ink-3); }
+
+/* ---- sections ----------------------------------------------------------- */
+
+h2 {
+  display: flex; align-items: center; gap: 8pt;
+  margin: 9pt 0 3pt;
+  font-family: var(--sans);
+  font-size: 7.6pt;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--paper-ink);
+  break-after: avoid;
+}
+h2::after { content: ""; flex: 1; height: 0; border-top: .75pt solid var(--paper-rule); }
+
+.entry { margin-top: 4.5pt; }
+.entry:first-of-type { margin-top: 0; }
+
+.row {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12pt;
+  margin: 0;
+  font-size: inherit; font-weight: 400;
+  break-after: avoid;
+}
+.row .l { min-width: 0; }
+.row b { font-weight: 700; font-size: 10.4pt; }
+.role { font-style: italic; color: var(--paper-ink-2); }
+.role::before, .stack::before { content: ""; display: inline-block; width: 7pt; }
+.stack {
+  font-family: var(--sans);
+  font-size: 7.4pt;
+  letter-spacing: .02em;
+  color: var(--paper-ink-3);
+}
+.row .r {
+  flex: none;
+  font-family: var(--sans);
+  font-size: 7.8pt;
+  letter-spacing: .01em;
+  color: var(--paper-ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dot {
+  display: inline-block; width: 2pt; height: 2pt; margin: 0 6pt 1.6pt;
+  border-radius: 50%; background: var(--paper-ink-3); vertical-align: middle;
+}
+
+/* A linked title carries a small arrow on screen, so the showcase is findable without hunting. */
+a.go { border-bottom: 1px solid transparent; transition: border-color .2s, color .2s; }
+a.go::after {
+  content: "\2197";
+  margin-left: 2pt;
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  font-weight: 600;
+  color: var(--paper-accent);
+  vertical-align: 1.5pt;
+}
+a.go:hover { color: var(--paper-accent); border-color: currentColor; }
+
+ul {
+  margin: 1.5pt 0 0;
+  padding-left: 1.15em;
+  list-style: none;
+}
+li {
+  position: relative;
+  margin: .9pt 0 0;
+  break-inside: avoid;
+}
+/* A drawn bullet, not a glyph, so it sits at the same place in every font and in the PDF. */
+li::before {
+  content: "";
+  position: absolute; left: -.8em; top: .58em;
+  width: 3pt; height: 3pt; border-radius: 50%;
+  background: var(--paper-ink);
+}
+li a { border-bottom: 1px solid var(--paper-hair); }
+li a:hover { color: var(--paper-accent); border-color: currentColor; }
+
+/* ---- skills ------------------------------------------------------------- */
+
+.skills { margin: 0; }
+.skills div { display: flex; gap: 8pt; margin-top: 1.5pt; }
+.skills dt {
+  flex: none; width: 1.2in; white-space: nowrap;
+  font-weight: 700;
+}
+.skills dd { margin: 0; }
+
+/* ---- under the sheet ---------------------------------------------------- */
+
+.foot {
+  max-width: calc(var(--sheet-w) * var(--zoom));
+  margin: 18px auto 0;
+  font: 400 13px/1.5 var(--sans);
+  color: var(--ink-3);
+  text-align: center;
+}
+
+/* ---- narrower windows ---------------------------------------------------
+   Below the width of a sheet the page stops pretending to be paper size:
+   type grows to a phone reading size and the right-hand dates drop under the title. */
+
+@media (max-width: 860px) {
+  .sheet { min-height: 0; padding: 36px 32px; }
+}
+
+@media (max-width: 640px) {
+  .bar { padding-top: 12px; gap: 10px; }
+  .bar-meta { display: none; }
+  .bar-home, .bar-print { height: 36px; padding: 0 14px; }
+  .desk { padding: 4px 0 40px; }
+  .sheet { padding: 28px 20px 32px; border-radius: 0; font-size: 15px; line-height: 1.42; }
+  .head h1 { font-size: 32px; }
+  .contact { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 13px; }
+  .sep { display: none; }
+  h2 { font-size: 11px; margin: 26px 0 8px; }
+  .entry { margin-top: 16px; }
+  .row { flex-direction: column; gap: 2px; }
+  .row b { font-size: 17px; }
+  .role, .stack { display: block; }
+  .role::before, .stack::before { display: none; }
+  .stack { font-size: 12px; margin-top: 2px; }
+  .row .r { font-size: 12px; white-space: normal; }
+  a.go::after { font-size: 11px; }
+  ul { margin-top: 6px; }
+  li { margin-top: 5px; }
+  li::before { width: 4px; height: 4px; }
+  .skills div { flex-direction: column; gap: 0; margin-top: 8px; }
+  .skills dt { width: auto; }
+  .foot { padding: 0 16px; }
+}
+
+/* ---- print: black on white, one US Letter page -------------------------- */
+
+@page { size: letter; margin: .4in .45in; }
+
+@media print {
+  html, body { background: #fff !important; }
+  body { min-height: 0; color: #000; }
+  .skip, .bar, .foot { display: none !important; }
+  .desk { padding: 0; }
+  .sheet {
+    width: auto; max-width: none; min-height: 0;
+    padding: 0; margin: 0;
+    background: #fff; color: #000;
+    box-shadow: none; border-radius: 0;
+    animation: none;
+  }
+  .role, .row .r, .contact, .stack { color: #222; }
+  .sep { color: #555; }
+  .dot { background: #555; }
+  li::before { background: #000; }
+  h2::after { border-color: #000; }
+  .contact a, li a, a.go { border: 0; color: inherit; }
+  a.go::after { content: none; }
+}

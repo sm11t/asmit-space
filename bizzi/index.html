@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bizzi · Asmit Datta</title>
+<meta name="description" content="Bizzi, a live map of New York nightlife. Use the real app, then watch its agents search, plan a night for a group, and keep the venue data current.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:title" content="Bizzi · Asmit Datta">
+<meta property="og:description" content="The Bizzi app, live, next to the agents that work on its data.">
+<meta property="og:type" content="website">
+<script>
+  // Decide the mode before first paint.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('static');
+    // Opened from the portfolio's desktop, the window already has its own way back.
+    if (window.self !== window.top) root.classList.add('embedded');
+  })();
+</script>
+<link rel="icon" href="/bizzi/assets/bizzi-bolt.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shell/did.css">
+<link rel="stylesheet" href="/bizzi/css/bizzi.css">
+</head>
+<body data-view="app">
+
+<a class="skip" href="#ask-q">Skip to the agents</a>
+<a class="skip" href="#app-frame">Skip to the app</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bolt" viewBox="205 91 717 904"><path d="M 777 104 L 764 101 L 736 103 L 715 112 L 697 125 L 256 508 L 232 532 L 221 550 L 215 571 L 215 588 L 219 604 L 230 623 L 244 636 L 259 644 L 275 648 L 505 649 L 346 892 L 339 906 L 335 926 L 339 950 L 348 965 L 360 976 L 370 981 L 385 985 L 404 984 L 423 978 L 439 968 L 876 617 L 895 598 L 907 578 L 912 559 L 912 542 L 907 525 L 898 510 L 888 500 L 869 489 L 854 485 L 634 484 L 802 207 L 814 184 L 818 158 L 813 138 L 807 127 L 796 115 Z"/></symbol>
+</svg>
+
+<nav class="switch" aria-label="View">
+  <button type="button" data-view="app" aria-pressed="true">App</button>
+  <button type="button" data-view="agents" aria-pressed="false">Agents</button>
+</nav>
+
+<div class="shell">
+
+  <!-- The console comes first in the source so Tab reaches the agents before
+       the app's own controls; the grid puts the phone on the left. -->
+  <main class="console" id="console">
+    <header class="head">
+      <div class="brand-row">
+        <h1 class="brand"><svg class="brand-bolt" aria-hidden="true"><use href="#bolt"/></svg><img src="/bizzi/assets/bizzi-caps.svg" alt="Bizzi" width="96" height="27"></h1>
+        <p class="role"><span>Co-Founder</span><span class="pill">Pre-launch</span></p>
+        <p class="links">
+          <a href="https://bizzi.nyc" target="_blank" rel="noopener">bizzi.nyc<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
+          <a class="home" href="/"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Asmit</a>
+        </p>
+      </div>
+      <p class="lede"><b class="did-v">Co-founded</b> Bizzi, a live map that tells you whether a bar or club on the Lower East Side or in the East Village is worth going to right now. <b class="did-v">Built</b> the app in <span class="did-t">Expo and React Native</span>, its <span class="did-t">Supabase</span> backend, and the agents on <span class="did-t">LangGraph</span> and the <span class="did-t">Claude API</span> that keep its venues current. <b class="did-v">Validated</b> it with a public preview that drew <span class="did-m">about 100 early-access signups</span>.</p>
+    </header>
+
+    <div class="controls">
+      <div class="clock">
+        <label for="hour">Time of night</label>
+        <output id="hour-out" for="hour" aria-hidden="true">10 PM</output>
+        <div class="range-wrap">
+          <input id="hour" type="range" min="20" max="27" step="1" value="22" aria-valuetext="10 PM" aria-describedby="hour-help" disabled>
+          <ol class="ticks" aria-hidden="true"><li>8p</li><li>9</li><li>10</li><li>11</li><li>12a</li><li>1</li><li>2</li><li>3</li></ol>
+        </div>
+        <p id="hour-help" class="sr">Moves the app's night clock. The map, the specials and the agents' answers follow it.</p>
+      </div>
+      <p class="keys" aria-label="Keyboard shortcuts"><kbd>/</kbd> ask <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> agents <kbd>↑</kbd><kbd>↓</kbd><kbd>↵</kbd> pick a result</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Agents">
+      <span class="lens" aria-hidden="true"></span>
+      <button type="button" role="tab" id="tab-ask" aria-controls="panel-ask" aria-selected="true" tabindex="0"><b>Ask</b><small>Search in plain words</small></button>
+      <button type="button" role="tab" id="tab-plan" aria-controls="panel-plan" aria-selected="false" tabindex="-1"><b>Plan</b><small>A night for a group</small></button>
+      <button type="button" role="tab" id="tab-pipe" aria-controls="panel-pipe" aria-selected="false" tabindex="-1"><b>Pipeline</b><small>The agents behind the data</small></button>
+    </div>
+
+    <div class="panels">
+
+      <!-- Ask -->
+      <section class="panel ask" id="panel-ask" role="tabpanel" aria-labelledby="tab-ask">
+        <form class="ask-form" id="ask-form" role="search">
+          <label class="sr" for="ask-q">Ask Bizzi</label>
+          <svg class="ask-bolt" aria-hidden="true"><use href="#bolt"/></svg>
+          <input id="ask-q" type="text" autocomplete="off" spellcheck="false" placeholder="rooftop with a deal after 10" aria-describedby="ask-honest">
+          <kbd class="slash" aria-hidden="true">/</kbd>
+          <button type="submit" class="btn primary">Ask</button>
+        </form>
+        <div class="chips" role="group" aria-label="Sample requests"></div>
+        <p class="honest" id="ask-honest"><span class="tag">Planned feature · scripted demo</span> A script in your browser stands in for the Claude agent. The tools it calls run on the app’s live data.</p>
+        <div class="out">
+          <div class="trace-pane" role="region" aria-label="Agent trace">
+            <ol class="trace" id="ask-trace" aria-live="polite"></ol>
+          </div>
+          <div class="answer-pane">
+            <p class="answer" id="ask-answer" aria-live="polite"></p>
+            <ol class="results" id="ask-results" aria-label="Results"></ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Plan -->
+      <section class="panel plan" id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
+        <form class="group" id="plan-form">
+          <ul class="friends" id="friends" aria-label="The group"></ul>
+          <div class="group-bar">
+            <button type="button" class="btn ghost" id="add-friend">Add a friend</button>
+            <label class="start">Start at
+              <select id="plan-start"></select>
+            </label>
+            <button type="submit" class="btn primary" id="plan-go">Plan the night</button>
+          </div>
+        </form>
+        <p class="honest"><span class="tag">Planned feature · scripted demo</span> A script in your browser stands in for the group-planning agent. It plans on the app’s live data: crowd forecasts, deals and real walking distances.</p>
+        <div class="out">
+          <div class="trace-pane" role="region" aria-label="Agent trace">
+            <ol class="trace" id="plan-trace" aria-live="polite"></ol>
+          </div>
+          <div class="answer-pane">
+            <p class="answer" id="plan-answer" aria-live="polite"></p>
+            <ol class="stops" id="plan-stops" aria-label="The plan"></ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pipeline -->
+      <section class="panel pipe" id="panel-pipe" role="tabpanel" aria-labelledby="tab-pipe" hidden>
+        <div class="pipe-top">
+          <div class="flow" id="flow" role="img" aria-label="A scheduled run: the scout agent reads the Google Places API, the deals agent reads venue websites and Instagram, the verifier agent checks each record against Pinecone, and the results are written to Supabase.">
+            <div class="node sched" data-node="sched"><span class="n-k">Schedule</span><b>Run</b><small>on a timer</small></div>
+            <i class="wire" aria-hidden="true"></i>
+            <div class="node agent" data-node="scout"><span class="n-k">Agent</span><b>Scout</b><small>Google Places API</small></div>
+            <i class="wire" aria-hidden="true"></i>
+            <div class="node agent" data-node="deals"><span class="n-k">Agent</span><b>Deals</b><small>Websites · Instagram</small></div>
+            <i class="wire" aria-hidden="true"></i>
+            <div class="node agent verifier" data-node="verify"><span class="n-k">Agent</span><b>Verifier</b><small>dedupe · check</small>
+              <div class="side" data-node="pinecone"><b>Pinecone</b><small>vector search</small></div>
+            </div>
+            <i class="wire" aria-hidden="true"></i>
+            <div class="node store" data-node="db"><span class="n-k">Database</span><b>Supabase</b><small>venues · deals</small></div>
+          </div>
+          <p class="flow-note">LangGraph runs the three agents in order. Each one calls Claude through the Vercel AI SDK.</p>
+        </div>
+        <div class="pipe-bar">
+          <button type="button" class="btn primary" id="pipe-run">Run it</button>
+          <p class="honest"><span class="tag">Replay</span> One scheduled run, replayed. Venue names come from the app; the queries, scores and row counts are sample data.</p>
+        </div>
+        <div class="out pipe-out">
+          <div class="trace-pane log-pane" role="region" aria-label="Run log">
+            <ol class="trace log" id="pipe-log" aria-live="polite"></ol>
+          </div>
+          <div class="answer-pane">
+            <dl class="tally" id="pipe-tally"></dl>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="foot">
+      <p>Venues are real places. Crowd levels, deals and menus are sample data. The Bizzi name and bolt belong to Bizzi.</p>
+    </footer>
+  </main>
+
+  <section class="stage" id="stage" aria-label="The Bizzi app">
+    <p class="stage-label"><span class="dot" aria-hidden="true"></span>The real app, built for the web</p>
+    <div class="device" id="device">
+      <div class="phone" id="phone">
+        <!-- A status bar and a home strip keep the app's corners clear of the bezel. -->
+        <div class="screen" id="screen">
+          <div class="statusbar" aria-hidden="true"><span id="status-time">11:00</span><i class="island"></i><span class="status-icons"><i class="sig"></i><i class="batt"></i></span></div>
+          <iframe id="app-frame" src="/bizzi/app/" title="Bizzi app" width="390" height="784"></iframe>
+          <div class="homebar" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="boot" id="boot" role="status">
+          <svg class="boot-bolt" aria-hidden="true"><use href="#bolt"/></svg>
+          <p class="boot-title">Loading the app</p>
+          <p class="boot-sub" id="boot-sub">The agents start when the app sends its live data.</p>
+        </div>
+      </div>
+    </div>
+    <p class="stage-hint">Click a pin. Two-finger scroll zooms the map.</p>
+  </section>
+
+</div>
+
+<script src="/bizzi/js/core.js"></script>
+<script src="/bizzi/js/ask.js"></script>
+<script src="/bizzi/js/page.js"></script>
+<script src="/bizzi/js/plan.js"></script>
+<script src="/bizzi/js/pipeline.js"></script>
+</body>
+</html>

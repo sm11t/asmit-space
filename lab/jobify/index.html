@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JobifyASU · Asmit Datta</title>
+<meta name="description" content="A Python desktop tool for ASU's student job board: it opened every new listing, drafted a cover letter for each with gpt-3.5-turbo, and applied only when I pressed Apply.">
+<meta name="theme-color" content="#09090A">
+<meta property="og:title" content="JobifyASU · Asmit Datta">
+<meta property="og:description" content="A cover letter for every listing. Nothing goes out until I press Apply.">
+<meta property="og:type" content="article">
+<script>
+  // Set the mode before first paint, the same way the showcases do.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('static');
+    // Opened from the portfolio's desktop, the window already has its own way back.
+    if (window.self !== window.top) root.classList.add('embedded');
+  })();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='5' fill='%231F538D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shell/did.css">
+<link rel="stylesheet" href="/lab/lab.css">
+</head>
+<body data-entry="jobify">
+
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="desk">
+  <div class="desk-bar">
+    <a class="home" href="/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>asmit.space</a>
+    <span class="desk-title">Lab notebook</span>
+  </div>
+  <nav class="tabs" aria-label="Lab notebook entries">
+    <a href="/lab/jobify/" aria-current="page" style="--c:#3A7EBF"><span class="no">01</span><span class="dot"></span><span class="tab-name">JobifyASU</span></a>
+    <a href="/lab/lynti/" style="--c:#00FF00"><span class="no">02</span><span class="dot"></span><span class="tab-name">Lynti</span></a>
+    <a href="/lab/neuropilot/" style="--c:#FFA500"><span class="no">03</span><span class="dot"></span><span class="tab-name">NeuroPilot</span></a>
+    <a href="/lab/sentinalai/" style="--c:#FF4F3F"><span class="no">04</span><span class="dot"></span><span class="tab-name">SentinalAI</span></a>
+  </nav>
+</header>
+
+<main class="sheet" id="main">
+<article class="paper">
+
+  <div class="sheet-head"><span><b>No. 01</b> · 2024</span><span>Python desktop tool</span></div>
+
+  <section class="cover" aria-labelledby="h-name">
+    <div>
+      <h1 class="name" id="h-name">JobifyASU</h1>
+      <p class="claim">A cover letter for every listing. <mark>Nothing goes out until I press Apply.</mark></p>
+      <p class="lede">A desktop tool for ASU's student job board. It signs in through ASU's login and Duo, opens every listing posted since a date I pick, and writes a cover letter for each one from my resume and the job description. Then it waits for me.</p>
+      <dl class="spec">
+        <div><dt>Year</dt><dd>2024</dd></div>
+        <div><dt>Stack</dt><dd>Python, Selenium, CustomTkinter, OpenAI API (gpt-3.5-turbo), PyPDF2, FPDF</dd></div>
+      </dl>
+    </div>
+
+    <figure class="specimen">
+      <div class="specimen-card">
+        <div class="ctk" data-ctk role="group" aria-label="Recreation of the tool's window with sample listings. Each listing has Open Cover Letter, Cancel and Apply buttons.">
+          <div class="ctk-title" aria-hidden="true"><i></i><i></i><i></i>ASU JOB APPLICATION TOOL</div>
+          <div class="ctk-body">
+            <div class="ctk-left">
+              <p class="ctk-status">STATUS</p>
+              <div class="ctk-job" data-job="Library Student Assistant">
+                <span class="jt">Job: Library Student Assistant</span>
+                <button type="button" class="ctk-link" data-act="open">Open Cover Letter</button>
+                <button type="button" class="ctk-btn red" data-act="cancel">Cancel</button>
+                <button type="button" class="ctk-btn" data-act="apply">Apply</button>
+              </div>
+              <div class="ctk-job" data-job="Research Lab Assistant">
+                <span class="jt">Job: Research Lab Assistant</span>
+                <button type="button" class="ctk-link" data-act="open">Open Cover Letter</button>
+                <button type="button" class="ctk-btn red" data-act="cancel">Cancel</button>
+                <button type="button" class="ctk-btn" data-act="apply">Apply</button>
+              </div>
+            </div>
+            <div class="ctk-console" aria-live="polite">Resume Selected: ~/resume.pdf
+Saving Cover Letters to: ~/Jobs
+Searching for jobs posted since: 06/01/2024
+Verify Duo Push
+Found 2 job listings.
+ Job: Library Student Assistant
+ Job: Research Lab Assistant
+</div>
+          </div>
+        </div>
+      </div>
+      <figcaption><b>Fig. 1</b> The tool's window, recreated in HTML with sample listings. Press Apply or Cancel.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec s-did" aria-labelledby="h-did">
+    <h2 class="label" id="h-did"><b>01</b> What I did</h2>
+    <ul class="did-list">
+      <li><b class="did-v">Built</b> a desktop tool in <span class="did-t">Python</span> with <span class="did-t">CustomTkinter</span> that signs in to ASU's student job board and opens every listing posted since a date I pick.</li>
+      <li><b class="did-v">Automated</b> the browser with <span class="did-t">Selenium</span>, through ASU's login and Duo.</li>
+      <li><b class="did-v">Drafted</b> a cover letter for each listing with the <span class="did-t">OpenAI API</span>, from my resume and the job description, and saved it as a PDF.</li>
+      <li><b class="did-v">Kept</b> a person in the loop: <span class="did-r">nothing is sent until I press Apply</span>.</li>
+    </ul>
+  </section>
+
+  <section class="sec" aria-labelledby="h-how">
+    <p class="label"><b>02</b> How it works</p>
+    <h2 class="h2" id="h-how">The browser waits for a button.</h2>
+    <p class="intro">Chrome runs headless on a worker thread. The window stays on the main thread. A <code>threading.Event</code> joins them: the worker blocks on it until I press Apply or Cancel.</p>
+
+    <div class="mech" data-mech>
+      <figure class="diagram">
+        <svg class="d" viewBox="0 0 520 612" role="img" aria-labelledby="d-title">
+          <title id="d-title">Seven boxes on a worker thread, from signing in to applying, with a loop back for the next listing. Side boxes show my phone for the Duo push, the OpenAI API, and the window on the main thread.</title>
+          <defs>
+            <marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="head" d="M0,0 L8,4 L0,8 z"/></marker>
+          </defs>
+
+          <rect class="zone" x="12" y="12" width="320" height="588" rx="14"/>
+          <text class="tl" x="44" y="36">Worker thread · headless Chrome</text>
+
+          <g data-s="1"><rect class="box" x="44" y="48" width="262" height="58" rx="8"/><text class="t1" x="60" y="73">Sign in to ASU</text><text class="t2" x="60" y="93">CAS login, then Duo push</text></g>
+          <g data-s="2"><rect class="box" x="44" y="128" width="262" height="58" rx="8"/><text class="t1" x="60" y="153">Open the job board</text><text class="t2" x="60" y="173">SSO, posted since a date</text></g>
+          <g data-s="3"><rect class="box" x="44" y="208" width="262" height="58" rx="8"/><text class="t1" x="60" y="233">Open each listing</text><text class="t2" x="60" y="253">new tab, skip if applied</text></g>
+          <g data-s="4"><rect class="box" x="44" y="288" width="262" height="58" rx="8"/><text class="t1" x="60" y="313">Read the posting</text><text class="t2" x="60" y="333">duties, qualifications, resume</text></g>
+          <g data-s="5"><rect class="box" x="44" y="368" width="262" height="58" rx="8"/><text class="t1" x="60" y="393">Draft a cover letter</text><text class="t2" x="60" y="413">OpenAI, then FPDF to a PDF</text></g>
+          <g data-s="6"><rect class="box" x="44" y="448" width="262" height="58" rx="8"/><text class="t1" x="60" y="473">Wait for me</text><text class="t2" x="60" y="493">continue_event.wait()</text></g>
+          <g data-s="7"><rect class="box" x="44" y="528" width="262" height="58" rx="8"/><text class="t1" x="60" y="553">Apply</text><text class="t2" x="60" y="573">fill the form, upload both</text></g>
+
+          <path class="edge" data-s="2" pathLength="1" d="M175,106 V126" marker-end="url(#ah)"/>
+          <path class="edge" data-s="3" pathLength="1" d="M175,186 V206" marker-end="url(#ah)"/>
+          <path class="edge" data-s="4" pathLength="1" d="M175,266 V286" marker-end="url(#ah)"/>
+          <path class="edge" data-s="5" pathLength="1" d="M175,346 V366" marker-end="url(#ah)"/>
+          <path class="edge" data-s="6" pathLength="1" d="M175,426 V446" marker-end="url(#ah)"/>
+          <path class="edge" data-s="7" pathLength="1" d="M175,506 V526" marker-end="url(#ah)"/>
+          <path class="edge" data-s="3 7" pathLength="1" d="M44,557 H30 V237 H42" marker-end="url(#ah)"/>
+          <text class="te" data-s="3 7" transform="translate(24 420) rotate(-90)" text-anchor="middle">next listing</text>
+
+          <g data-s="1"><rect class="box" x="366" y="48" width="144" height="58" rx="8"/><text class="t1" x="380" y="73">My phone</text><text class="t2" x="380" y="93">approve Duo</text></g>
+          <path class="edge" data-s="1" pathLength="1" d="M306,68 H364" marker-end="url(#ah)"/>
+          <path class="edge" data-s="1" pathLength="1" d="M366,86 H308" marker-end="url(#ah)"/>
+
+          <g data-s="5"><rect class="box" x="366" y="368" width="144" height="58" rx="8"/><text class="t1" x="380" y="393">OpenAI API</text><text class="t2" x="380" y="413">gpt-3.5-turbo</text></g>
+          <path class="edge" data-s="5" pathLength="1" d="M306,388 H364" marker-end="url(#ah)"/>
+          <path class="edge" data-s="5" pathLength="1" d="M366,406 H308" marker-end="url(#ah)"/>
+
+          <g data-s="6">
+            <rect class="zone" x="352" y="440" width="166" height="96" rx="12"/>
+            <text class="tl" x="366" y="458">Main thread</text>
+            <rect class="box" x="366" y="466" width="144" height="58" rx="8"/><text class="t1" x="380" y="491">Window</text><text class="t2" x="380" y="511">Apply or Cancel</text>
+          </g>
+          <path class="edge" data-s="6" pathLength="1" d="M306,474 H350" marker-end="url(#ah)"/>
+          <path class="edge" data-s="6" pathLength="1" d="M352,498 H308" marker-end="url(#ah)"/>
+        </svg>
+        <p class="swipe" aria-hidden="true">Swipe the diagram sideways to see all of it.</p>
+      </figure>
+
+      <div>
+        <ol class="steps">
+          <li><button type="button" class="step" data-step="1" aria-pressed="false"><span class="n">1</span><span><strong>Sign in</strong><span class="t">Selenium types my ASU username and password, then waits for me to approve the Duo push on my phone.</span></span></button></li>
+          <li><button type="button" class="step" data-step="2" aria-pressed="false"><span class="n">2</span><span><strong>Find the listings</strong><span class="t">It opens the student job board through ASU's single sign-on and filters by the date I entered.</span></span></button></li>
+          <li><button type="button" class="step" data-step="3" aria-pressed="false"><span class="n">3</span><span><strong>Open each one</strong><span class="t">Every listing opens in its own tab. Ones I already applied to are skipped.</span></span></button></li>
+          <li><button type="button" class="step" data-step="4" aria-pressed="false"><span class="n">4</span><span><strong>Read</strong><span class="t">It scrapes the description, duties and qualifications, and reads my resume PDF with PyPDF2.</span></span></button></li>
+          <li><button type="button" class="step" data-step="5" aria-pressed="false"><span class="n">5</span><span><strong>Draft</strong><span class="t">gpt-3.5-turbo writes the letter. FPDF saves it as a PDF in a folder named for the day.</span></span></button></li>
+          <li><button type="button" class="step" data-step="6" aria-pressed="false"><span class="n">6</span><span><strong>Wait</strong><span class="t">The window shows Open Cover Letter, Apply and Cancel. The worker thread blocks until I choose.</span></span></button></li>
+          <li><button type="button" class="step" data-step="7" aria-pressed="false"><span class="n">7</span><span><strong>Apply</strong><span class="t">On Apply it clicks through the form, answers the screening questions, and uploads the resume and the letter.</span></span></button></li>
+        </ol>
+        <p class="steps-hint">Select a step to light up its part of the diagram.</p>
+      </div>
+    </div>
+
+    <div class="bench">
+      <figure class="code">
+        <pre aria-label="Python excerpt from Automatic.py"><code><span class="ln">351</span>app.<span class="f">after</span>(<span class="k">0</span>, update_gui)
+<span class="hl"><span class="ln">352</span>continue_event.<span class="f">wait</span>()  <span class="c"># Wait for user action before proceeding</span></span>
+<span class="ln">353</span><span class="k">if</span> user_action == <span class="s">"apply"</span>:
+<span class="ln">354</span>    <span class="f">apply_to_job</span>(driver, jobName, folder_path, resume_path)
+<span class="ln">355</span>    console_output.<span class="f">insert</span>(<span class="s">"end"</span>, <span class="s">f"\nSuccesfully applied to job: {jobName}\n"</span>)
+<span class="ln">356</span><span class="k">elif</span> user_action == <span class="s">"cancel"</span>:
+<span class="ln">357</span>    console_output.<span class="f">insert</span>(<span class="s">"end"</span>, <span class="s">f"Moving to next job.\n"</span>)</code></pre>
+        <figcaption><b>Automatic.py</b>, lines 351 to 357, as committed. <code>update_gui</code> runs on the Tk main loop; the worker sleeps on the Event until a button sets it.</figcaption>
+      </figure>
+
+      <div class="notes">
+        <h3>On the bench</h3>
+        <ul>
+          <li>Each letter is saved as <code>&lt;job&gt;_CL.pdf</code> in a folder named for the day, so I could read it before applying.</li>
+          <li>Chrome runs headless through webdriver-manager.</li>
+          <li>A py2app setup script wraps <code>Automatic.py</code> as a macOS app.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <nav class="pager" aria-label="Next entry">
+      <a href="/lab/lynti/"><small>Next · No. 02</small><span>Lynti</span></a>
+    </nav>
+    <p class="fine"><a class="back" href="/">Back to asmit.space.</a> The window above is a recreation in HTML with sample listings, not a screenshot. The code excerpt is copied from the repository as committed. ASU and its job board belong to Arizona State University.</p>
+  </footer>
+
+</article>
+</main>
+
+<script src="/lab/lab.js" defer></script>
+</body>
+</html>

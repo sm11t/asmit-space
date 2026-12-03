@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Resume · Asmit Datta</title>
+<meta name="description" content="Asmit Datta's resume: M.S. Computer Science at New York University. WatchDNA, MyYogaTeacher, Bizzi, Torii, Lead Engine and Pash.">
+<meta name="theme-color" content="#09090A">
+<meta property="og:title" content="Resume · Asmit Datta">
+<meta property="og:description" content="One page, the same one I send with applications.">
+<meta property="og:type" content="profile">
+<script>
+  // Decide the mode before first paint, so the page never flashes the wrong layout.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    // Opened from the portfolio's desktop, the window already has its own way back.
+    if (window.self !== window.top) root.classList.add('embedded');
+  })();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='4' width='18' height='24' rx='2' fill='%23F2F0EB'/%3E%3Crect x='11' y='10' width='10' height='1.6' fill='%2309090A'/%3E%3Crect x='11' y='14' width='10' height='1.6' fill='%2309090A'/%3E%3Crect x='11' y='18' width='7' height='1.6' fill='%2309090A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shell/tokens.css">
+<link rel="stylesheet" href="/resume/resume.css">
+</head>
+<body>
+
+<a class="skip" href="#sheet">Skip to the resume</a>
+
+<header class="bar" aria-label="Page">
+  <a class="bar-home" href="/" aria-label="Back to asmit.space">
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Asmit</span>
+  </a>
+  <p class="bar-title">Resume <span class="bar-meta">One page, US Letter</span></p>
+  <button class="bar-print" type="button" id="print">
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2.5v8m0 0L4.8 7.3M8 10.5l3.2-3.2M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Save as PDF</span>
+  </button>
+</header>
+
+<main class="desk">
+  <article class="sheet" id="sheet" tabindex="-1" aria-label="Resume of Asmit Datta">
+
+    <header class="head">
+      <h1>Asmit Datta</h1>
+      <p class="contact">
+        <span>New York, NY</span>
+        <span class="sep" aria-hidden="true">·</span> <a href="mailto:asmit77@icloud.com">asmit77@icloud.com</a>
+        <span class="sep" aria-hidden="true">·</span> <a href="https://www.asmit.space">asmit.space</a>
+        <span class="sep" aria-hidden="true">·</span> <a href="https://linkedin.com/in/asmitrajeet" rel="noopener">linkedin.com/in/asmitrajeet</a>
+        <span class="sep" aria-hidden="true">·</span> <a href="https://github.com/sm11t" rel="noopener">github.com/sm11t</a>
+      </p>
+    </header>
+
+    <section aria-labelledby="h-edu">
+      <h2 id="h-edu">Education</h2>
+      <div class="entry">
+        <h3 class="row"><span class="l"><b>New York University</b><span class="role">M.S. in Computer Science</span></span><span class="r">New York, NY<i class="dot" aria-hidden="true"></i>Expected May 2028</span></h3>
+      </div>
+      <div class="entry">
+        <h3 class="row"><span class="l"><b>Arizona State University</b><span class="role">B.S. in Computer Science, Minor in Business</span></span><span class="r">Tempe, AZ<i class="dot" aria-hidden="true"></i>May 2026</span></h3>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-exp">
+      <h2 id="h-exp">Experience</h2>
+
+      <div class="entry">
+        <h3 class="row"><span class="l"><b>Bizzi</b><span class="role">Co-Founder</span></span><span class="r">New York, NY</span></h3>
+        <ul>
+          <li>Co-founded Bizzi, a real-time New York nightlife app that shows people where the night is happening and which bars have live deals, and built its consumer app and backend</li>
+          <li>Built an AI workflow that gathers data on bars and venues across New York to feed the app's live picture of the city's nightlife</li>
+          <li>Validated the concept before launch with a public preview at <a href="https://bizzi.nyc" rel="noopener">bizzi.nyc</a> that drew about 100 early-access signups</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <h3 class="row"><span class="l"><a class="go" href="/watchdna/"><b>WatchDNA</b></a><span class="role">Lead Engineer (Capstone)</span></span><span class="r">Ontario, Canada (Remote)<i class="dot" aria-hidden="true"></i>Aug 2025 – Jul 2026</span></h3>
+        <ul>
+          <li>Built the public store locator on watchdna.com, the directory of watch brands and their authorized dealers: an interactive Mapbox map with real-time filtering, an admin console for data operations, and an automated Python pipeline that discovers retailer endpoints</li>
+          <li>Automated and maintained every data pipeline behind WatchDNA's platform and ran routine bug fixes, keeping it reliable as it became a core part of the business serving 100+ customers</li>
+          <li>Shipped WatchDNA's iOS and Android app in React Native on Expo and Supabase, reusing the same auth, security and data layers, and took it through iOS App Store review</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <h3 class="row"><span class="l"><a class="go" href="/myt/"><b>MyYogaTeacher</b></a><span class="role">Software Engineer Intern</span></span><span class="r">San Diego, CA (Remote)<i class="dot" aria-hidden="true"></i>May 2025 – Jan 2026</span></h3>
+        <ul>
+          <li>Turned a high-level feature idea into diagrams, wireframes and user journeys for the development team, then built against them</li>
+          <li>Shipped a voice-to-SQL pipeline on Whisper with streaming LLM responses that replaced the admin team's Ctrl+F-and-edit workflow</li>
+          <li>Wrote the React Native client, in an app used by 240,000+ students, that streams smartwatch biometrics - heart rate, HRV, SpO2, sleep quality, steps - in real time, with offline-first sync and time-series deduplication so nothing is lost when the network drops</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <h3 class="row"><span class="l"><b>The AI Society at ASU</b><span class="role">Technical Officer</span></span><span class="r">Tempe, AZ<i class="dot" aria-hidden="true"></i>Aug 2025 – Jan 2026</span></h3>
+        <ul>
+          <li>Mentored four freshmen through their first ML project, an emotion detection system reading facial expressions and audio cues</li>
+          <li>Ran workshops and study sessions that made machine learning approachable to students with no technical background, and wrote the materials for them</li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-proj">
+      <h2 id="h-proj">Projects</h2>
+
+      <div class="entry">
+        <h3 class="row"><span class="l"><a class="go" href="/kya/"><b>Torii</b></a><span class="stack">TypeScript, Bun, Hono, SQLite</span></span><span class="r">2026</span></h3>
+        <ul>
+          <li>Put an MCP proxy between AI agents and the paid tools they call, enforcing identity, policy and budget on every request: JWT agent identity, a JSON policy engine, and a SQLite ledger recording every call and every reason one was blocked</li>
+          <li>Handled the x402 payment flow end to end - intercept the HTTP 402, check the wallet, pay, retry - with a budget tracker that reserves funds before the upstream call so two agents cannot overspend at once; the whole thing ships on two production dependencies</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <h3 class="row"><span class="l"><a class="go" href="/lead-engine/"><b>Lead Engine</b></a><span class="stack">Python, LangGraph, LangChain, FastAPI, React</span></span><span class="r">2026</span></h3>
+        <ul>
+          <li>Tracked real estate prices across Arizona from five sources - Zillow, Redfin, FSBO, expired listings and the Maricopa County Assessor - over the life of the project, ran tests on the data as it grew, and took the analysis into a machine learning project - 2,129 leads sourced</li>
+          <li>Wired the rest together as a multi-agent system on LangChain and LangGraph: five scouts running constantly, deduplication by address, lead scoring on motivation, ability and timeline with the reasoning written out, an AI voice that calls homeowners, and an observability dashboard drawn as a live pipeline graph</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <h3 class="row"><span class="l"><a class="go" href="/stems/"><b>Pash</b></a><span class="stack">AWS S3/SQS, Demucs v4, CUDA</span></span><span class="r">2026</span></h3>
+        <ul>
+          <li>Split songs into vocals, drums, bass and instrumentals with Demucs v4: uploads land in S3, jobs queue through SQS, and separation runs on a remote CUDA worker, 5-10x faster than on CPU</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <h3 class="row"><span class="l"><a class="go" href="/" data-top><b>Portfolio</b></a><span class="stack">Three.js, Blender, React</span></span></h3>
+        <ul>
+          <li>Modeled my own room in Blender and put it in the browser with Three.js: you walk up to the desk, click the machine, and every project opens as its own artifact instead of a list of links</li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-skills">
+      <h2 id="h-skills">Skills</h2>
+      <dl class="skills">
+        <div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, SQL, HTML/CSS, Go, Java, Ruby, C++, C, Functional programming</dd></div>
+        <div><dt>AI &amp; Agents</dt><dd>MCP, x402, LangChain, LangGraph, Multi-agent systems, Vercel AI SDK, Langfuse</dd></div>
+        <div><dt>Backend &amp; APIs</dt><dd>Node.js, Express.js, FastAPI, Flask, Bun, Hono, REST, GraphQL, WebSocket, JWT</dd></div>
+        <div><dt>Frontend &amp; Mobile</dt><dd>React, Next.js, Vue, React Native, Expo, Tailwind, NativeWind, Material-UI, Three.js</dd></div>
+        <div><dt>Data &amp; Cloud</dt><dd>PostgreSQL, pgvector, Drizzle ORM, Data pipelines, Supabase, MongoDB, SQLite, Firebase, AWS</dd></div>
+      </dl>
+    </section>
+
+  </article>
+
+  <p class="foot">A title with an arrow opens its own page on this site.</p>
+</main>
+
+<script>
+  document.getElementById('print').addEventListener('click', function () { window.print(); });
+  // Inside the desktop window, the portfolio link would load the whole site into a small frame.
+  if (document.documentElement.classList.contains('embedded')) {
+    document.querySelectorAll('a[data-top]').forEach(function (a) { a.target = '_top'; });
+  }
+</script>
+</body>
+</html>

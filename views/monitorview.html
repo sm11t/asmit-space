@@ -1,94 +1,186 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Monitor View - asmit.space</title>
-    <!-- CSS links -->
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/taskbar.css">
-    <link rel="stylesheet" href="../css/screen.css">
-    <link rel="stylesheet" href="../css/openfilefolder.css">
-    <link rel="stylesheet" href="../css/openwebwindow.css">
-
-
-    <!-- JS scripts -->
-    <script src="../js/taskbar.js" defer></script>
-    <script src="../js/openfilefolder.js" defer></script>
-    <script src="../js/openwebwindow.js" defer></script>
-
-</head>
-<body class="monitorview">
-<!-- Desktop items (folders) -->
-<div class="desktop-items">
-    <div id="work-folder" class="folder">
-        <img src="../assets/icons/folder-icons/folder.svg" alt="Work Experience">
-        <span>Work Experience</span>
-    </div>
-    <div id="projects-folder" class="folder">
-        <img src="../assets/icons/folder-icons/folder.svg" alt="Projects">
-        <span>Projects</span>
-    </div>
-    <div id="research-folder" class="folder">
-        <img src="../assets/icons/folder-icons/folder.svg" alt="Research">
-        <span>Research</span>
-    </div>
-</div>
-
-<!-- Resume File -->
-<div id="resume-file" class="file">
-    <img src="../assets/icons/pdf.svg" alt="Resume">
-    <span>Resume</span>
-</div>
-
-<!-- Interactive Space App -->
-<div id="interactive-space" class="app">
-    <img src="../assets/icons/interactive-space.svg" alt="Interactive Space">
-    <span>Space</span>
-</div>
-
-<!-- Back Button -->
-<a href="theroom.html" class="back-button">
-    <img src="../assets/arrow_back.svg" class="back-icon" alt="Back">
-    <span class="back-text">The Room</span>
-</a>
-
-<!-- Taskbar Container -->
-<div id="taskbar-container"></div>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Desktop · Asmit Datta</title>
+<meta name="description" content="The desktop on Asmit Datta's monitor. His work, projects and writing, each one a folder or a page you can open.">
+<meta name="theme-color" content="#09090A">
 <script>
-    // Load taskbar dynamically
-    fetch("../common/taskbar.html")
-        .then(response => response.text())
-        .then(data => {
-            document.getElementById("taskbar-container").innerHTML = data;
-            let script = document.createElement("script");
-            document.body.appendChild(script);
-        });
-
-    // Interactive Space app click handler
-    document.addEventListener('DOMContentLoaded', function() {
-        const interactiveSpaceIcon = document.getElementById('interactive-space');
-        if (interactiveSpaceIcon) {
-            interactiveSpaceIcon.addEventListener('click', () => {
-                // Create a web window for the interactive space
-                const spaceWindow = createWebWindow(
-                    'Interactive Space',
-                    '../assets/icons/interactive-space.svg',
-                    '../space/index.html'
-                );
-
-                // Position and size the window
-                spaceWindow.style.position = 'absolute';
-                spaceWindow.style.left = '10%';
-                spaceWindow.style.top = '10%';
-                spaceWindow.style.width = '80%';
-                spaceWindow.style.height = '80%';
-                spaceWindow.style.display = 'block';
-            });
-        }
-    });
+  // Decide the motion mode before first paint.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('static');
+  })();
 </script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='5' width='26' height='19' rx='4' fill='%231C1C20' stroke='%239DFFC0' stroke-width='2'/%3E%3Cpath d='M12 28h8' stroke='%239DFFC0' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shell/tokens.css">
+<link rel="stylesheet" href="/desktop/desktop.css">
+<script src="/js/portfolio-data.js" defer></script>
+<script src="/desktop/model.js" defer></script>
+<script src="/desktop/wm.js" defer></script>
+<script src="/desktop/desktop.js" defer></script>
+</head>
+<body>
+
+<a class="skip skip-desk" href="#desk-icons">Skip to the desktop</a>
+<a class="skip skip-phone" href="#ph-list">Skip to the list</a>
+
+<!-- Icons. Kept inline (not display:none) so their gradients render everywhere. -->
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <linearGradient id="fold-back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9C9CA0"/><stop offset="1" stop-color="#5A5A5F"/></linearGradient>
+    <linearGradient id="fold-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F5F0"/><stop offset="1" stop-color="#C8C4BB"/></linearGradient>
+    <linearGradient id="doc-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DEDAD2"/></linearGradient>
+    <radialGradient id="orb-g" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#E4FFEE"/><stop offset=".42" stop-color="#9DFFC0"/><stop offset="1" stop-color="#17583A"/></radialGradient>
+  </defs>
+
+  <symbol id="i-folder" viewBox="0 0 64 64">
+    <path d="M6 15.5A3.5 3.5 0 0 1 9.5 12h13.6c1 0 1.9.4 2.6 1.1l3.2 3.2h25.6A3.5 3.5 0 0 1 58 19.8V27H6z" fill="url(#fold-back)"/>
+    <rect x="10" y="17.5" width="44" height="14" rx="2" fill="#9DFFC0"/>
+    <rect x="12" y="15.5" width="40" height="12" rx="2" fill="#F2F0EB" opacity=".55"/>
+    <path d="M4.5 25A3.5 3.5 0 0 1 8 21.5h48a3.5 3.5 0 0 1 3.5 3.5v23.5A4.5 4.5 0 0 1 55 53H9a4.5 4.5 0 0 1-4.5-4.5z" fill="url(#fold-front)"/>
+    <path d="M8 22h48a3 3 0 0 1 3 3" fill="none" stroke="#fff" stroke-width="1.2"/>
+  </symbol>
+  <symbol id="g-work" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 9.5A1.5 1.5 0 0 1 5.5 8h13A1.5 1.5 0 0 1 20 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5zM9 8V6.5A1.5 1.5 0 0 1 10.5 5h3A1.5 1.5 0 0 1 15 6.5V8M4 13h16"/>
+  </symbol>
+  <symbol id="g-projects" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/>
+  </symbol>
+  <symbol id="g-writing" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+    <path d="M5 7h14M5 11.5h14M5 16h9"/>
+  </symbol>
+  <symbol id="i-doc" viewBox="0 0 64 64">
+    <path d="M16 5h22l13 13v38a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z" fill="url(#doc-g)"/>
+    <path d="M38 5v10a3 3 0 0 0 3 3h10z" fill="#BDB9B0"/>
+    <rect x="19" y="13" width="11" height="4" rx="2" fill="#3FD98A"/>
+    <rect x="19" y="23" width="18" height="3.2" rx="1.6" fill="#1C1C20"/>
+    <rect x="19" y="31" width="26" height="2" rx="1" fill="#8B8B8E"/>
+    <rect x="19" y="36" width="22" height="2" rx="1" fill="#8B8B8E"/>
+    <rect x="19" y="43" width="26" height="2" rx="1" fill="#8B8B8E"/>
+    <rect x="19" y="48" width="17" height="2" rx="1" fill="#8B8B8E"/>
+  </symbol>
+  <symbol id="i-bizzi" viewBox="0 0 64 64">
+    <rect x="8" y="8" width="48" height="48" rx="13" fill="#FF0F6B"/>
+    <path transform="translate(20.6 17.6) scale(.0318) translate(-205 -91)" fill="#fff" fill-rule="evenodd" d="M 777 104 L 764 101 L 736 103 L 715 112 L 697 125 L 256 508 L 232 532 L 221 550 L 215 571 L 215 588 L 219 604 L 230 623 L 244 636 L 259 644 L 275 648 L 505 649 L 346 892 L 339 906 L 335 926 L 339 950 L 348 965 L 360 976 L 370 981 L 385 985 L 404 984 L 423 978 L 439 968 L 876 617 L 895 598 L 907 578 L 912 559 L 912 542 L 907 525 L 898 510 L 888 500 L 869 489 L 854 485 L 634 484 L 802 207 L 814 184 L 818 158 L 813 138 L 807 127 L 796 115 Z"/>
+  </symbol>
+  <symbol id="i-orb" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="34" rx="28" ry="8" fill="none" stroke="#F2F0EB" stroke-opacity=".35" stroke-width="2" transform="rotate(-16 32 34)"/>
+    <circle cx="32" cy="32" r="17" fill="url(#orb-g)"/>
+    <path d="M4 34a28 8 0 0 0 56 0" fill="none" stroke="#F2F0EB" stroke-width="2.4" stroke-linecap="round" transform="rotate(-16 32 34)"/>
+    <circle cx="51" cy="13" r="2.2" fill="#F2F0EB"/>
+  </symbol>
+
+  <symbol id="u-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+    <path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.2l2 2H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/>
+  </symbol>
+  <symbol id="u-page" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9h17"/><path d="M6.5 7h.01M9 7h.01"/>
+  </symbol>
+  <symbol id="u-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/>
+  </symbol>
+  <symbol id="u-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>
+  </symbol>
+  <symbol id="u-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M7 3.5h7l4.5 4.5v11.5a1 1 0 0 1-1 1h-10.5a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M14 3.5V8h4.5M9 12.5h6M9 16h6"/>
+  </symbol>
+  <symbol id="u-bizzi" viewBox="0 0 24 24">
+    <path transform="translate(5.1 2.5) scale(.021) translate(-205 -91)" fill="#FF0F6B" fill-rule="evenodd" d="M 777 104 L 764 101 L 736 103 L 715 112 L 697 125 L 256 508 L 232 532 L 221 550 L 215 571 L 215 588 L 219 604 L 230 623 L 244 636 L 259 644 L 275 648 L 505 649 L 346 892 L 339 906 L 335 926 L 339 950 L 348 965 L 360 976 L 370 981 L 385 985 L 404 984 L 423 978 L 439 968 L 876 617 L 895 598 L 907 578 L 912 559 L 912 542 L 907 525 L 898 510 L 888 500 L 869 489 L 854 485 L 634 484 L 802 207 L 814 184 L 818 158 L 813 138 L 807 127 L 796 115 Z"/>
+  </symbol>
+  <symbol id="u-orb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+    <circle cx="12" cy="12" r="6"/><ellipse cx="12" cy="12.5" rx="10" ry="3" transform="rotate(-16 12 12.5)"/>
+  </symbol>
+  <symbol id="u-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="u-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></symbol>
+  <symbol id="u-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+  <symbol id="u-max" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+  <symbol id="u-restore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="5.5" y="9" width="9.5" height="9.5" rx="1.8"/><path d="M9 6.5A1.5 1.5 0 0 1 10.5 5h7A1.5 1.5 0 0 1 19 6.5v7a1.5 1.5 0 0 1-1.5 1.5"/></symbol>
+  <symbol id="u-min" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6.5 12h11"/></symbol>
+  <symbol id="u-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4.5h6v6M19.5 4.5L11 13M17.5 14v4a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V8A1.5 1.5 0 0 1 6 6.5h4"/></symbol>
+  <symbol id="u-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.2"/><path d="M15.6 15.6L20 20"/></symbol>
+  <symbol id="u-grid" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="3.5"/></symbol>
+  <symbol id="u-github" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="u-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+</svg>
+
+<div class="os" id="os">
+  <div class="wall" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <nav class="tb-nav" aria-label="Leave the desktop">
+      <a class="tb-link" href="/views/theroom.html"><svg aria-hidden="true" width="14" height="14"><use href="#u-back"/></svg>The room</a>
+      <a class="tb-link" href="/">asmit.space</a>
+    </nav>
+    <p class="tb-active" id="tb-active" aria-live="polite">Desktop</p>
+  </header>
+
+  <main class="desk" id="desk">
+    <h1 class="sr-only">Asmit Datta’s desktop</h1>
+    <ul class="icons" id="desk-icons" aria-label="Desktop"></ul>
+
+    <aside class="widgets" aria-label="Featured work">
+      <section class="wg wg-pins" aria-labelledby="wg-pins-h">
+        <h2 class="wg-k" id="wg-pins-h">Featured</h2>
+        <ul id="wg-pins"></ul>
+      </section>
+    </aside>
+
+    <div class="windows" id="windows"></div>
+  </main>
+
+  <div class="launcher" id="launcher" hidden role="region" aria-label="Launcher">
+    <p class="ln-head" id="ln-count"></p>
+    <div class="ln-list" id="ln-list"></div>
+  </div>
+
+  <footer class="dock" id="dock" aria-label="Dock">
+    <button type="button" class="dk-launch" id="launch" aria-expanded="false" aria-controls="launcher" aria-label="Launcher: everything on this machine" title="Everything (/)">
+      <svg aria-hidden="true" width="20" height="20"><use href="#u-grid"/></svg>
+    </button>
+    <label class="dk-search">
+      <svg aria-hidden="true" width="16" height="16"><use href="#u-search"/></svg>
+      <span class="sr-only">Search work, projects and writing</span>
+      <input id="q" type="search" placeholder="Search work, projects, writing" autocomplete="off" spellcheck="false" aria-controls="launcher">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+    <ul class="dk-tasks" id="tasks" aria-label="Open windows"></ul>
+    <div class="dk-ext" id="dk-ext"></div>
+    <time class="dk-clock" id="clock"></time>
+  </footer>
+</div>
+
+<div class="phone" id="phone">
+  <nav class="ph-top" aria-label="Leave the desktop">
+    <a href="/views/theroom.html"><svg aria-hidden="true" width="14" height="14"><use href="#u-back"/></svg>The room</a>
+    <a href="/">asmit.space</a>
+  </nav>
+  <header class="ph-hero">
+    <h1 class="ph-name" id="ph-name"></h1>
+    <p class="ph-line" id="ph-line"></p>
+    <p class="wg-loc"><span class="dot" aria-hidden="true"></span><span id="ph-loc"></span></p>
+  </header>
+  <label class="ph-search">
+    <svg aria-hidden="true" width="16" height="16"><use href="#u-search"/></svg>
+    <span class="sr-only">Search work, projects and writing</span>
+    <input id="pq" type="search" placeholder="Search work, projects, writing" autocomplete="off" spellcheck="false">
+  </label>
+  <div class="ph-list" id="ph-list"></div>
+  <footer class="ph-foot">
+    <div class="ph-ext" id="ph-ext"></div>
+    <p>On a wider screen this is a desktop with windows.</p>
+  </footer>
+</div>
+
+<noscript>
+  <p class="noscript">This desktop needs JavaScript. Everything on it is also listed at <a href="/">asmit.space</a>.</p>
+</noscript>
 
 </body>
 </html>

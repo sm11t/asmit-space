@@ -13,18 +13,18 @@
 
   /* ---------- Content ---------- */
   const APP_ITEMS = [
-    { screen: 'home', title: 'Connect once.', text: 'One card starts the sync. Permission comes through HealthKit, and the rest happens on its own.', alt: 'Home screen with a card to connect a wearable.' },
-    { screen: 'activity', title: 'A week at a glance.', text: 'Classes, goals and streaks together, in one UIKit compositional layout.', alt: 'My Activity screen with a weekly calendar and goal.' },
-    { screen: 'trends', title: 'Health trends.', text: 'Steps, heart rate, SpO₂, calories and HRV, drawn with Core Animation layers.', alt: 'Health Trends screen with calories and heart rate variability charts.' },
-    { screen: 'sleep', title: 'Last night, clearly.', text: 'Sleep stages from HealthKit, with overlapping watch and phone data merged into one night.', alt: 'Screen showing sleep stages, resting heart rate and stress.' },
-    { screen: 'session', title: 'Yoga, isolated.', text: 'Calories burned during class, next to the rest of your day.', alt: 'Session details comparing calories during yoga with the rest of the day.' }
+    { screen: 'home', title: 'Connect once.', text: '<b class="did-v">Built</b> one card that starts the sync. Permission comes through <span class="did-t">HealthKit</span>, and the rest happens on its own.', alt: 'Home screen with a card to connect a wearable.' },
+    { screen: 'activity', title: 'A week at a glance.', text: '<b class="did-v">Laid out</b> classes, goals and streaks together, in one <span class="did-t">UIKit compositional layout</span>.', alt: 'My Activity screen with a weekly calendar and goal.' },
+    { screen: 'trends', title: 'Health trends.', text: '<b class="did-v">Drew</b> steps, heart rate, SpO₂, calories and HRV with <span class="did-t">Core Animation</span> layers.', alt: 'Health Trends screen with calories and heart rate variability charts.' },
+    { screen: 'sleep', title: 'Last night, clearly.', text: '<b class="did-v">Merged</b> overlapping watch and phone sleep stages from <span class="did-t">HealthKit</span> into <span class="did-r">one night</span>.', alt: 'Screen showing sleep stages, resting heart rate and stress.' },
+    { screen: 'session', title: 'Yoga, isolated.', text: '<b class="did-v">Isolated</b> the calories burned during class from the rest of your day.', alt: 'Session details comparing calories during yoga with the rest of the day.' }
   ];
   // The architecture section. Order runs top to bottom on the stack; scroll walks it from the bottom up.
   // Every code sample is type-checked in ~/work/myt-showcase/swift-reference/iOS/PageSnippets.swift.
   const LAYERS = [
     {
       name: 'UIKit', job: 'draws it', title: 'Only what changed moves.',
-      text: 'MVVM with Combine. A compositional layout and a diffable data source update just the cells that changed. Charts are CAShapeLayers, because the app supports iOS 15 and Swift Charts starts at iOS 16.',
+      text: '<b class="did-v">Built</b> the screens as <span class="did-t">MVVM</span> with <span class="did-t">Combine</span>. A compositional layout and a diffable data source <span class="did-r">update just the cells that changed</span>. <b class="did-v">Drew</b> the charts as <span class="did-t">CAShapeLayers</span>, because the app supports iOS 15 and Swift Charts starts at iOS 16.',
       chips: ['MVVM', 'Combine', 'Compositional layout', 'Diffable data source', 'Core Animation', '@MainActor'],
       code: `viewModel.$state
     .receive(on: DispatchQueue.main)
@@ -36,7 +36,7 @@ dataSource.apply(snapshot, animatingDifferences: true)`
     },
     {
       name: 'Logic', job: 'makes sense of it', title: 'The math knows nothing about the phone.',
-      text: 'Baselines, readiness and sleep merging are plain Swift functions. Protocols keep the layers apart, so a test can hand any of them a fake.',
+      text: '<b class="did-v">Wrote</b> baselines, readiness and sleep merging as plain <span class="did-t">Swift</span> functions. Protocols keep the layers apart, so <span class="did-r">a test can hand any of them a fake</span>.',
       chips: ['Pure functions', 'Protocols', 'Dependency injection', 'Unit tests'],
       code: `// No HealthKit. No UIKit. Input in, answer out.
 func baseline28(_ days: [DayValue]) -> [BaselinePoint]
@@ -49,7 +49,7 @@ protocol MetricSender: Sendable {
     },
     {
       name: 'Sync engine', job: 'sends it', title: 'One uploader. Safe retries.',
-      text: 'A Swift actor owns the queue, so two wake-ups can\u2019t send the same batch. A row leaves only after the server confirms it, and failures back off with jitter.',
+      text: '<b class="did-v">Gave</b> the queue to one <span class="did-t">Swift actor</span>, so <span class="did-r">two wake-ups can\u2019t send the same batch</span>. A row leaves only after the server confirms it, and failures back off with jitter.',
       chips: ['Swift actor', 'Reentrancy', 'Exponential backoff', 'NWPathMonitor', 'BGTaskScheduler', 'Keychain'],
       code: `actor SyncEngine {
     private var isDraining = false
@@ -68,7 +68,7 @@ protocol MetricSender: Sendable {
     },
     {
       name: 'Core Data', job: 'keeps it', title: 'Saved before it is sent.',
-      text: 'On a flaky network, readings could vanish or count twice. So I redesigned the flow around offline first. Readings and the query anchor commit in one transaction, and a crash can\u2019t leave a gap.',
+      text: '<b class="did-v">Redesigned</b> the flow around offline first, after a flaky network made readings vanish or count twice. Readings and the query anchor commit in one <span class="did-t">Core Data</span> transaction, so <span class="did-r">a crash can\u2019t leave a gap</span>.',
       chips: ['NSPersistentContainer', 'Background contexts', 'Uniqueness constraints', 'Merge policies', 'File protection'],
       code: `try await context.perform {
     rows.forEach { insert($0, into: context) }
@@ -79,7 +79,7 @@ protocol MetricSender: Sendable {
     },
     {
       name: 'HealthKit', job: 'reads it', title: 'Read only what changed.',
-      text: 'An observer query wakes the app when new data lands. An anchored query then returns just the new samples and deletions, never the whole history.',
+      text: '<b class="did-v">Registered</b> an <span class="did-t">observer query</span> that wakes the app when new data lands. An <span class="did-t">anchored query</span> then returns <span class="did-r">just the new samples and deletions, never the whole history</span>.',
       chips: ['HKObserverQuery', 'HKAnchoredObjectQuery', 'Background delivery', 'Async continuations'],
       code: `let query = HKObserverQuery(sampleType: metric.type,
                             predicate: nil) { _, done, error in
