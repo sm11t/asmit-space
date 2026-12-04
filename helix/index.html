@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Helix · Asmit Datta</title>
+<meta name="description" content="Helix, a decision tool for commercial real estate built at HackPrinceton Fall 2026 for CoStar's challenge: three layers of building evidence, 26 businesses through three gates, a 12-month cash runway and a memo with a verdict.">
+<meta name="theme-color" content="#0a0b0d">
+<meta property="og:title" content="Helix · Asmit Datta">
+<meta property="og:description" content="Find the place. Imagine what's next. A B2B decision tool for commercial real estate.">
+<meta property="og:type" content="article">
+<script>
+  // Decide the mode before first paint, so the page never flashes the wrong layout.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('static');
+    // Opened from the portfolio's desktop, the window already has its own way back.
+    if (window.self !== window.top) root.classList.add('embedded');
+  })();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0b0d'/%3E%3Cpath d='M8 23V12l8-4 8 4v11M8 16h16M8 20h16' fill='none' stroke='%2392d9f0' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shell/did.css">
+<link rel="stylesheet" href="/helix/css/helix.css">
+</head>
+<body>
+
+<a class="skip" href="#question">Skip to the content</a>
+
+<header class="nav glass" id="nav">
+  <a class="nav-home" href="/" aria-label="Back to asmit.space">
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Asmit</span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <span class="nav-ind" id="navInd" aria-hidden="true"></span>
+    <a href="#evidence" data-go="evidence">Evidence</a>
+    <a href="#pipeline" data-go="pipeline">Pipeline</a>
+    <a href="#gates" data-go="gates">Gates</a>
+    <a href="#money" data-go="money">Money</a>
+    <a href="#did" data-go="did">What I did</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section class="s-hero" id="top" aria-labelledby="h-hero">
+    <div class="hero-field" aria-hidden="true"></div>
+    <canvas class="holo hero-holo" id="heroHolo" role="img" aria-label="A hologram of a one-storey flex building, drawn in thin cyan lines, turning slowly while a scan plane sweeps it. Three evidence layers float apart from it: an aerial roof outline above, and below it a floor plan from the interior scan and a sheet of property records."></canvas>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="wordmark"><span>HELIX</span><i aria-hidden="true"></i>Adaptive reuse intelligence</p>
+        <h1 id="h-hero" class="display">Find the place.<br>Imagine what&rsquo;s next.</h1>
+        <p class="lede">A B2B decision tool for commercial real estate. Give it a city and a budget, and it finds a space, investigates the building, screens 26 kinds of business against it and writes the memo.</p>
+        <dl class="hero-meta">
+          <div><dt>Event</dt><dd>HackPrinceton Fall 2026</dd></div>
+          <div><dt>Challenge</dt><dd>CoStar, &ldquo;Inside and Out: AI for the Built World&rdquo;</dd></div>
+          <div><dt>Team</dt><dd>Three people, 36 hours</dd></div>
+        </dl>
+      </div>
+    </div>
+    <a class="scroll-hint" href="#question"><span>Scroll</span><i aria-hidden="true"></i></a>
+  </section>
+
+  <!-- 1. The question -->
+  <section class="sec s-question" id="question" aria-labelledby="h-question">
+    <div class="wrap">
+      <header class="sec-head center">
+        <p class="eyebrow"><span>01</span>The question</p>
+        <h2 id="h-question" class="headline">A vacant space. A&nbsp;budget. No&nbsp;fast&nbsp;answer.</h2>
+        <p class="lede">Before anyone commits to a space, someone has to know which businesses the building can host, which of those the money covers with a reserve left over, and what still needs checking. That usually means records, a site visit, zoning research and a spreadsheet. Helix works it out from the building&rsquo;s own evidence.</p>
+      </header>
+      <div class="io" role="group" aria-label="What goes in and what comes out">
+        <div class="io-side glass">
+          <p class="io-k">You give it</p>
+          <ul><li>A city</li><li>A total budget</li><li>Cash or a loan</li></ul>
+        </div>
+        <div class="io-beam" aria-hidden="true"><i></i><b></b></div>
+        <div class="io-side glass io-out">
+          <p class="io-k">It returns</p>
+          <ul><li>A ranked shortlist of up to three businesses</li><li>A cited opportunity report</li><li>A 12-month cash runway</li><li>An investment memorandum with a verdict</li></ul>
+        </div>
+      </div>
+      <div class="readers">
+        <p class="readers-k">A B2B tool, built for the people who read that memo before committing to a space</p>
+        <ul>
+          <li class="glass"><b>Brokers</b><span>What a listed space could be pitched for.</span></li>
+          <li class="glass"><b>Landlords</b><span>Which tenants the building can physically host.</span></li>
+          <li class="glass"><b>Lenders</b><span>Whether the capital covers opening costs and a reserve.</span></li>
+          <li class="glass"><b>Business buyers</b><span>Whether this space fits this business, before signing.</span></li>
+        </ul>
+        <p class="readers-note">Built on CoStar&rsquo;s commercial data, for CoStar&rsquo;s challenge. A hackathon prototype.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Evidence -->
+  <section class="sec s-evidence" id="evidence" aria-labelledby="h-evidence">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow"><span>02</span>Three layers of evidence</p>
+        <h2 id="h-evidence" class="headline">Three layers. One building.</h2>
+        <p class="lede">Each layer makes its own claims about the same space. Helix lines them up, and where they disagree, the disagreement stays on the record as a condition to verify.</p>
+      </header>
+      <div class="layers">
+        <article class="layer glass">
+          <canvas class="holo layer-holo" data-layer="rec" role="img" aria-label="A hologram of a property data sheet: rows of keys and values."></canvas>
+          <p class="layer-k">Records</p>
+          <h3>CoStar data kit</h3>
+          <p>Property records and the listing: building type, size, ceiling, doors, rent.</p>
+          <ul class="claims"><li>Flex building</li><li>6,400 sq ft listed</li><li>16 ft ceiling</li><li>2 drive-in doors</li></ul>
+        </article>
+        <article class="layer glass">
+          <canvas class="holo layer-holo" data-layer="floor" role="img" aria-label="A hologram of a floor plan: front offices, a restroom block, an open shop floor, and the scan positions joined by a dotted path."></canvas>
+          <p class="layer-k">Interior</p>
+          <h3>Matterport scan</h3>
+          <p>The 3D scan, through the Matterport GraphQL API. A vision model describes what it can see, never whether it is safe or compliant.</p>
+          <ul class="claims"><li>Open shop floor</li><li>Offices across the front</li><li>One restroom block</li><li>A tenant fit-out</li></ul>
+        </article>
+        <article class="layer glass">
+          <canvas class="holo layer-holo" data-layer="air" role="img" aria-label="A hologram of an overhead outline: the roof with its units, the parcel line, parking stalls, trees and the street."></canvas>
+          <p class="layer-k">Aerial</p>
+          <h3>Vexcel imagery</h3>
+          <p>Overhead and oblique views from the Vexcel API: the roof outline, the lot, the doors seen from above.</p>
+          <ul class="claims"><li>Roof footprint near 7,100 sq ft</li><li>3 roll-up doors seen</li><li>Parking on the east side</li></ul>
+        </article>
+      </div>
+
+      <div class="recon glass">
+        <div class="recon-head">
+          <h3>Where the layers disagree</h3>
+          <p>Every claim is reconciled into one of four statuses. Nothing is averaged away.</p>
+        </div>
+        <table class="recon-table">
+          <caption class="sr">Sample claims from the three layers and how each is reconciled</caption>
+          <thead><tr><th scope="col">Claim</th><th scope="col">Records</th><th scope="col">Scan or aerial</th><th scope="col">Status</th><th scope="col">What happens</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Drive-in doors</th><td>2</td><td>3 seen from the air</td><td><span class="st st-conflict">Conflict</span></td><td>Kept as a condition: count the doors on site.</td></tr>
+            <tr><th scope="row">Layout</th><td>Flex, open floor</td><td>Offices built across the front</td><td><span class="st st-possible">Possible conflict</span></td><td>Kept as a condition: price taking them out.</td></tr>
+            <tr><th scope="row">Floor area</th><td>6,400 sq ft listed</td><td>Roof footprint near 7,100 sq ft</td><td><span class="st st-nc">Not comparable</span></td><td>Floor area and roof footprint measure different things. Both stay.</td></tr>
+            <tr><th scope="row">Occupancy</th><td>Vacant, listed</td><td>A tenant fit-out in the scan</td><td><span class="st st-time">Resolved by timeline</span></td><td>The scan is older than the listing.</td></tr>
+          </tbody>
+        </table>
+        <p class="recon-foot">A scan whose label does not match the address is quarantined, not used. Every unknown becomes a verification task.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Pipeline -->
+  <section class="sec s-pipe" id="pipeline" aria-labelledby="h-pipe">
+    <div class="pipe-pin">
+      <div class="wrap">
+        <header class="sec-head pipe-head">
+          <p class="eyebrow"><span>03</span>Pipeline</p>
+          <h2 id="h-pipe" class="headline">Six stages, 0 to 5.</h2>
+          <p class="lede">Each stage saves what it found, and the next one reads it. Later stages copy earlier results. They never recompute or rerank them.</p>
+        </header>
+        <div class="track" id="track">
+          <canvas class="track-beam" id="trackBeam" aria-hidden="true"></canvas>
+          <ol class="track-nodes" id="trackNodes">
+            <li><button type="button" data-stage="0"><i>0</i><span>Intake</span></button></li>
+            <li><button type="button" data-stage="1"><i>1</i><span>Discovery</span></button></li>
+            <li><button type="button" data-stage="2"><i>2</i><span>Building investigation</span></button></li>
+            <li><button type="button" data-stage="3"><i>3</i><span>Business options</span></button></li>
+            <li><button type="button" data-stage="4"><i>4</i><span>Finance Lab</span></button></li>
+            <li><button type="button" data-stage="5"><i>5</i><span>Investment memorandum</span></button></li>
+          </ol>
+        </div>
+        <div class="stages" id="stages">
+          <article class="stage glass" data-stage="0">
+            <p class="stage-n">Stage 0</p><h3>Intake</h3>
+            <dl>
+              <div><dt>Takes in</dt><dd>A city, Houston or Los Angeles. A total budget. Cash or a loan. Any business interests.</dd></div>
+              <div><dt>Does</dt><dd>Checks the inputs. In Los Angeles, a smaller budget means the search is for leases only.</dd></div>
+              <div><dt>Hands on</dt><dd>A validated intake.</dd></div>
+            </dl>
+            <p class="stage-calls"><span>No outside calls</span></p>
+          </article>
+          <article class="stage glass" data-stage="1">
+            <p class="stage-n">Stage 1</p><h3>Discovery</h3>
+            <dl>
+              <div><dt>Takes in</dt><dd>The intake.</dd></div>
+              <div><dt>Does</dt><dd>Searches the CoStar listings, puts every rent on a monthly basis, and sorts each space into within budget, a stretch, or over.</dd></div>
+              <div><dt>Hands on</dt><dd>Ranked listings, each with a short plain-language explanation.</dd></div>
+            </dl>
+            <p class="stage-calls"><span>CoStar data kit</span><span>Nemotron</span><span>Tavily, on click</span></p>
+          </article>
+          <article class="stage glass" data-stage="2">
+            <p class="stage-n">Stage 2</p><h3>Building investigation</h3>
+            <dl>
+              <div><dt>Takes in</dt><dd>One listing.</dd></div>
+              <div><dt>Does</dt><dd>Pulls the property record, the Matterport scan and the Vexcel images, finds the jurisdiction from the map pin, and reconciles every claim.</dd></div>
+              <div><dt>Hands on</dt><dd>An investigation dossier, with its conflicts and open questions.</dd></div>
+            </dl>
+            <p class="stage-calls"><span>CoStar</span><span>Matterport</span><span>Vexcel</span><span>Census geocoder</span><span>Qwen vision</span></p>
+          </article>
+          <article class="stage glass" data-stage="3">
+            <p class="stage-n">Stage 3</p><h3>Business options</h3>
+            <dl>
+              <div><dt>Takes in</dt><dd>The property, the space, the budget and the reserve.</dd></div>
+              <div><dt>Does</dt><dd>Runs 26 businesses through the building, affordability and compliance gates in plain code, then ranks the ones that clear all three.</dd></div>
+              <div><dt>Hands on</dt><dd>Up to three options, every gate outcome, the missing evidence, and a cited opportunity report on top.</dd></div>
+            </dl>
+            <p class="stage-calls"><span>Cached data only</span><span>GPT, for the report</span></p>
+          </article>
+          <article class="stage glass" data-stage="4">
+            <p class="stage-n">Stage 4</p><h3>Finance Lab</h3>
+            <dl>
+              <div><dt>Takes in</dt><dd>The chosen business, copied from Stage 3.</dd></div>
+              <div><dt>Does</dt><dd>Runs 12 months of cash with zero revenue, in a low, base and high cost case, with an optional proposed loan.</dd></div>
+              <div><dt>Hands on</dt><dd>A cash runway, and the funding gap if there is one.</dd></div>
+            </dl>
+            <p class="stage-calls"><span>Capital One Nessie sandbox, optional</span></p>
+          </article>
+          <article class="stage glass" data-stage="5">
+            <p class="stage-n">Stage 5</p><h3>Investment memorandum</h3>
+            <dl>
+              <div><dt>Takes in</dt><dd>The saved records from stages 1 to 4.</dd></div>
+              <div><dt>Does</dt><dd>Recalculates nothing. States the verdict by a written rule and lists the diligence still open.</dd></div>
+              <div><dt>Hands on</dt><dd>A memorandum with a verdict.</dd></div>
+            </dl>
+            <p class="stage-calls"><span>No outside calls</span></p>
+          </article>
+        </div>
+        <div class="pipe-steps" id="pipeSteps">
+          <button type="button" class="step-btn" data-step="-1" aria-label="Previous stage"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span id="pipeCount" aria-live="polite">Stage 0 of 5</span>
+          <button type="button" class="step-btn" data-step="1" aria-label="Next stage"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Gates -->
+  <section class="sec s-gates" id="gates" aria-labelledby="h-gates">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow"><span>04</span>The gates</p>
+        <h2 id="h-gates" class="headline">26 businesses. Three gates.</h2>
+        <p class="lede">Move the budget and the reserve. The gates run again on a sample space, and the shortlist changes with them.</p>
+      </header>
+      <div class="funnel-grid">
+        <div class="controls glass">
+          <p class="ctl-k">Sample space</p>
+          <p class="space-name">4410 Harbor Row</p>
+          <p class="space-facts">Los Angeles · Flex building · 6,400 sq ft on street level · 16 ft ceiling · 2 drive-in doors · $9,600 a month</p>
+          <label class="ctl" for="budget">
+            <span class="ctl-top"><span>Budget</span><output id="budgetOut" for="budget">$600,000</output></span>
+            <input type="range" id="budget" min="150000" max="1500000" step="10000" value="600000">
+          </label>
+          <label class="ctl" for="reserve">
+            <span class="ctl-top"><span>Reserve kept untouched</span><output id="reserveOut" for="reserve">$50,000</output></span>
+            <input type="range" id="reserve" min="0" max="250000" step="5000" value="50000">
+          </label>
+          <p class="ctl-read" id="ctlRead" aria-hidden="true"></p>
+          <button type="button" class="btn-line" id="replay">Run the gates again</button>
+          <p class="ctl-note">Cash to open includes the deposit and the rent paid while building. All figures are made up.</p>
+        </div>
+        <div class="funnel-stage">
+          <canvas class="holo funnel-holo" id="funnelHolo" role="img" aria-label="A hologram funnel: 26 points of light fall through three rings, building, affordability and compliance. Points that stop rest on the ring that stopped them. The ones that clear all three reach the shortlist at the bottom. The lists beside it carry the same results."></canvas>
+          <div class="funnel-tip glass" id="funnelTip" hidden></div>
+        </div>
+        <div class="results">
+          <p class="res-count" id="resCount" aria-live="polite"></p>
+          <ol class="shortlist" id="shortlist"></ol>
+          <p class="res-rule">Ranked as the app ranks: building fits before needs a check, base case before low case only, then more cash headroom.</p>
+        </div>
+      </div>
+      <div class="gate-cols" id="gateCols">
+        <section class="gate-col" data-gate="building" aria-labelledby="g-b">
+          <h3 id="g-b"><i>1</i>Building <b data-count></b></h3>
+          <p>What each business needs against the building: type, size, ceiling, street level.</p>
+          <ul class="gate-list"></ul>
+        </section>
+        <section class="gate-col" data-gate="afford" aria-labelledby="g-a">
+          <h3 id="g-a"><i>2</i>Affordability <b data-count></b></h3>
+          <p>Cash to open plus the reserve, against the budget. Passing only in the low cost case counts, and is marked.</p>
+          <ul class="gate-list"></ul>
+        </section>
+        <section class="gate-col" data-gate="compliance" aria-labelledby="g-c">
+          <h3 id="g-c"><i>3</i>Compliance <b data-count></b></h3>
+          <p>Jurisdiction from the map pin. A pass means not blocked. Nothing here is an approval.</p>
+          <ul class="gate-list"></ul>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. AI -->
+  <section class="sec s-ai" id="ai" aria-labelledby="h-ai">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow"><span>05</span>Where the AI is</p>
+        <h2 id="h-ai" class="headline">Models write. Code decides.</h2>
+        <p class="lede">Helix makes 4 kinds of model call. None of them decides the screening, the ranking, the costs, the cash or the verdict.</p>
+      </header>
+      <div class="boundary">
+        <div class="bd-side">
+          <p class="bd-k">Where a model writes</p>
+          <ol class="calls">
+            <li class="glass"><p class="call-top"><b>Listing explanations</b><span>Nemotron · Stage 1</span></p><p>Explains the top listings in plain words.</p><p class="guard">One call, no tools. Listing IDs it invents are dropped. A fixed fallback if it fails. Supplemental only.</p></li>
+            <li class="glass"><p class="call-top"><b>Reading the building</b><span>Qwen vision · Stage 2</span></p><p>Describes what is visible in the scan panoramas and the aerial views.</p><p class="guard">JSON only. Words like &ldquo;compliant&rdquo;, &ldquo;safe&rdquo; and &ldquo;structurally sound&rdquo; are stripped. Labelled a visual description, not a measurement or a compliance finding.</p></li>
+            <li class="glass"><p class="call-top"><b>Opportunity report</b><span>GPT · Stage 3</span></p><p>Writes the report, every claim tied to evidence IDs.</p><p class="guard">Stage 3&rsquo;s hash is checked before the call. The candidate order may not change. The output is schema-validated and its usage logged.</p></li>
+            <li class="glass"><p class="call-top"><b>CoStar chat agent</b><span>Nemotron · server</span></p><p>Answers questions over the CoStar kit, with CoStar and search tools.</p><p class="guard">A capped number of rounds, a forced tool call first, and one allowed model.</p></li>
+          </ol>
+        </div>
+        <div class="bd-wall" aria-hidden="true"><i></i></div>
+        <div class="bd-side bd-code">
+          <p class="bd-k">Where plain code decides</p>
+          <dl class="rules">
+            <div><dt>Screening</dt><dd>Three gates in a fixed order: building, affordability, compliance.</dd></div>
+            <div><dt>Ranking</dt><dd>A written order of tie-breaks, each one recorded with the result.</dd></div>
+            <div><dt>Costs</dt><dd>Sourced cash-to-open benchmarks, scaled to the space.</dd></div>
+            <div><dt>Cash</dt><dd>A month-by-month run with zero revenue.</dd></div>
+            <div><dt>Verdict</dt><dd>Do not proceed if the financing leaves a gap. Proceed with caution if cash falls below the reserve. Otherwise, proceed to diligence.</dd></div>
+          </dl>
+          <p class="bd-note">Upstream, an opt-in assessment adds cited constraints labelled &ldquo;AI assessment, not verified&rdquo;. It is capped and cached, and it never decides the verdict.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Money -->
+  <section class="sec s-money" id="money" aria-labelledby="h-money">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow"><span>06</span>The money</p>
+        <h2 id="h-money" class="headline">Twelve months. Zero revenue.</h2>
+        <p class="lede">The Finance Lab charges rent every month and counts no income at all. The business here is carried over from the gates above, with the same budget and reserve.</p>
+      </header>
+      <div class="lab glass">
+        <div class="lab-top">
+          <div>
+            <p class="lab-k">Finance Lab</p>
+            <p class="lab-biz" id="labBiz">Pet grooming / boarding</p>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="Cost case">
+            <button type="button" role="radio" data-case="low" aria-checked="false">Low</button>
+            <button type="button" role="radio" data-case="base" aria-checked="true">Base</button>
+            <button type="button" role="radio" data-case="high" aria-checked="false">High</button>
+          </div>
+        </div>
+        <div class="kpis" id="labKpis"></div>
+        <div class="chart">
+          <canvas id="cashChart" role="img" aria-label="Line chart of cash over 12 months with no revenue, with the reserve as a dashed line. The table below gives the same figures."></canvas>
+        </div>
+        <details class="months">
+          <summary>Month by month</summary>
+          <div class="months-wrap"><table id="monthTable"><caption class="sr">Cash at the end of each month, sample figures</caption></table></div>
+        </details>
+      </div>
+
+      <article class="memo" id="memo" aria-labelledby="memoTitle">
+        <div class="memo-sheet">
+          <p class="memo-k">Investment memorandum · Adaptive reuse</p>
+          <h3 class="memo-title" id="memoTitle">Pet grooming / boarding at 4410 Harbor Row</h3>
+          <p class="memo-sub">Los Angeles, CA · Flex · 6,400 sq ft for lease at $9,600/month</p>
+          <dl class="memo-meta" id="memoMeta"></dl>
+          <div class="verdict" id="verdict">
+            <p class="verdict-k">Verdict</p>
+            <p class="verdict-h" id="verdictH"></p>
+            <ul id="verdictR"></ul>
+            <p class="verdict-foot">A screening and cash-runway view, not a profitability forecast.</p>
+          </div>
+          <div class="memo-kpis" id="memoKpis"></div>
+          <p class="memo-note">Recreated with sample data. It updates with the gates and the cost case above.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 7. What I did -->
+  <section class="sec s-did" id="did" aria-labelledby="h-did">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow"><span>07</span>What I did</p>
+        <h2 id="h-did" class="headline">Fit checks, demand agents, and the last mile.</h2>
+      </header>
+      <ul class="did-list">
+        <li><b class="did-v">Built</b> the physical-fit engine, which checks what a business needs against the building itself, using <span class="did-t">CoStar</span> property records, <span class="did-t">Vexcel</span> aerial imagery and <span class="did-t">Matterport</span> interior scans as evidence.</li>
+        <li><b class="did-v">Trained</b> a market-rent range model on the data kit&rsquo;s signed lease deals, and showed <span class="did-r">what similar leased spaces were asking next to each asking rent</span>.</li>
+        <li><b class="did-v">Wrote</b> the neighborhood-demand agents for <span class="did-m">26 business types</span>: a residents agent on <span class="did-t">Census ACS</span> data, a site agent and a coordinator verdict, exposed as tools to a <span class="did-t">LangChain</span> agent.</li>
+        <li><b class="did-v">Sourced</b> cash-to-open benchmarks for all 26 businesses and ran a budget-first scan over every listed space and every business.</li>
+        <li><b class="did-v">Designed</b> the demo&rsquo;s enterprise dark glass interface: the scan funnel, a &ldquo;why this verdict&rdquo; view that opens each agent&rsquo;s run, and a 12-month cash view with zero revenue.</li>
+        <li><b class="did-v">Shipped</b> Helix&rsquo;s last mile on the final morning: the opportunity report screen, the investment memorandum, the Finance Lab handoff, and a replay mode so <span class="did-r">saved investigations load instantly in a demo</span>.</li>
+        <li><b class="did-v">Bounded</b> the AI: one opt-in, capped, cached model call adds cited constraints labelled &ldquo;AI assessment, not verified&rdquo;, so <span class="did-r">no model ever decides the verdict</span>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8. Stack -->
+  <section class="sec s-stack" id="stack" aria-labelledby="h-stack">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow"><span>08</span>Stack</p>
+        <h2 id="h-stack" class="headline">Everything it ran on.</h2>
+      </header>
+      <div class="stack">
+        <section class="stack-g glass" aria-labelledby="st-data">
+          <h3 id="st-data">Data</h3>
+          <dl>
+            <div><dt>CoStar hackathon data kit</dt><dd>3,339 properties and 1,022 listings in Houston and Los Angeles, with lease deals.</dd></div>
+            <div><dt>U.S. Census ACS</dt><dd>Resident data for the neighborhood-demand agents.</dd></div>
+            <div><dt>OpenStreetMap Overpass</dt><dd>Nearby places, cached for demand.</dd></div>
+          </dl>
+        </section>
+        <section class="stack-g glass" aria-labelledby="st-api">
+          <h3 id="st-api">APIs</h3>
+          <dl>
+            <div><dt>Matterport GraphQL API</dt><dd>Interior scans.</dd></div>
+            <div><dt>Vexcel API</dt><dd>Aerial and oblique imagery.</dd></div>
+            <div><dt>U.S. Census geocoder</dt><dd>Jurisdiction from the map pin.</dd></div>
+            <div><dt>Tavily</dt><dd>Search that checks a listing, on click.</dd></div>
+            <div><dt>Capital One Nessie</dt><dd>Sandbox for a proposed loan, simulated only.</dd></div>
+          </dl>
+        </section>
+        <section class="stack-g glass" aria-labelledby="st-ai">
+          <h3 id="st-ai">AI</h3>
+          <dl>
+            <div><dt>OpenRouter</dt><dd>Model access for Nemotron, Qwen and GPT.</dd></div>
+            <div><dt>Nemotron</dt><dd>Listing explanations.</dd></div>
+            <div><dt>Qwen vision</dt><dd>Reads scans and aerials.</dd></div>
+            <div><dt>GPT</dt><dd>The opportunity report.</dd></div>
+            <div><dt>LangChain, Deep Agents, Upstage Solar</dt><dd>Agents in the earlier prototypes.</dd></div>
+          </dl>
+        </section>
+        <section class="stack-g glass" aria-labelledby="st-app">
+          <h3 id="st-app">App</h3>
+          <dl>
+            <div><dt>Python 3.12</dt><dd>The server on the standard library: <code>http.server</code> and <code>urllib</code>.</dd></div>
+            <div><dt>Pillow</dt><dd>Contact sheets of scan panoramas for the vision model.</dd></div>
+            <div><dt>HTML, CSS, JavaScript</dt><dd>No front-end libraries. Charts on <code>&lt;canvas&gt;</code>.</dd></div>
+          </dl>
+        </section>
+        <section class="stack-g glass" aria-labelledby="st-tool">
+          <h3 id="st-tool">Testing and tooling</h3>
+          <dl>
+            <div><dt>unittest, pytest</dt><dd>74 tests in the Helix app.</dd></div>
+            <div><dt>uv</dt><dd>The Python environment.</dd></div>
+            <div><dt>Git, GitHub</dt><dd>28 pull requests.</dd></div>
+            <div><dt>Claude Code, Codex</dt><dd>Coding agents, working from one shared rules file.</dd></div>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="s-end" aria-label="Credits and notes">
+    <div class="wrap">
+      <div class="credits">
+        <p class="credits-k">Credits</p>
+        <p>Built at HackPrinceton Fall 2026, from 8 pm Friday 13 November to 8 am Sunday 15 November, for CoStar&rsquo;s challenge &ldquo;Inside and Out: AI for the Built World&rdquo;. A team of three. Jessenth Ebenezer built Helix&rsquo;s Stages 0 to 3, the opportunity backend and the Finance Lab engine checkpoint. Jayant Katiyar built the compliance engine and jurisdiction resolver, evidence reconciliation, market ranking and the Nessie loan. Asmit Datta&rsquo;s part is listed under What I did.</p>
+      </div>
+      <footer class="foot">
+        <a class="foot-link" href="/">Back to asmit.space</a>
+        <p>The screens, buildings, properties and figures on this page are sample data, recreated in HTML, CSS and canvas. None of it is a screenshot or real listing data. CoStar, Matterport, Vexcel and Capital One names belong to their owners.</p>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<noscript><p class="noscript">This page needs JavaScript to draw its holograms, the gates and the cash chart.</p></noscript>
+
+<script src="/myt/vendor/gsap.min.js" defer></script>
+<script src="/myt/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/myt/vendor/lenis.min.js" defer></script>
+<script src="/helix/js/data.js" defer></script>
+<script src="/helix/js/holo.js" defer></script>
+<script src="/helix/js/funnel.js" defer></script>
+<script src="/helix/js/money.js" defer></script>
+<script src="/helix/js/helix.js" defer></script>
+</body>
+</html>
