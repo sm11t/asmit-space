@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Resume · Asmit Datta</title>
-<meta name="description" content="Asmit Datta's resume: M.S. Computer Science at New York University. WatchDNA, MyYogaTeacher, Bizzi, Torii, Lead Engine and Pash.">
+<meta name="description" content="Asmit Datta's resume: M.S. Computer Science at New York University. WatchDNA, MyYogaTeacher, Bizzi, Helix, Torii, Lead Engine and Pash.">
 <meta name="theme-color" content="#09090A">
 <meta property="og:title" content="Resume · Asmit Datta">
 <meta property="og:description" content="One page, the same one I send with applications.">
@@ -82,7 +82,6 @@
         <ul>
           <li>Built the public store locator on watchdna.com, the directory of watch brands and their authorized dealers: an interactive Mapbox map with real-time filtering, an admin console for data operations, and an automated Python pipeline that discovers retailer endpoints</li>
           <li>Automated and maintained every data pipeline behind WatchDNA's platform and ran routine bug fixes, keeping it reliable as it became a core part of the business serving 100+ customers</li>
-          <li>Shipped WatchDNA's iOS and Android app in React Native on Expo and Supabase, reusing the same auth, security and data layers, and took it through iOS App Store review</li>
         </ul>
       </div>
 
@@ -108,6 +107,14 @@
       <h2 id="h-proj">Projects</h2>
 
       <div class="entry">
+        <h3 class="row"><span class="l"><a class="go" href="/helix/"><b>Helix</b></a><span class="stack">Python, LangChain, OpenRouter, Census ACS, Matterport, Vexcel</span></span><span class="r">Nov 2026</span></h3>
+        <ul>
+          <li>Engineered Helix, a B2B commercial real estate tool, with two teammates at HackPrinceton: it screens 26 business types against a listed space on CoStar data through building, affordability and compliance gates and returns a cited investment memorandum</li>
+          <li>Wrote the physical-fit engine and neighborhood-demand agents as LangChain tools over CoStar records, Matterport scans, Vexcel imagery and Census data, with one capped, cached model call that never decides the verdict</li>
+        </ul>
+      </div>
+
+      <div class="entry">
         <h3 class="row"><span class="l"><a class="go" href="/kya/"><b>Torii</b></a><span class="stack">TypeScript, Bun, Hono, SQLite</span></span><span class="r">2026</span></h3>
         <ul>
           <li>Put an MCP proxy between AI agents and the paid tools they call, enforcing identity, policy and budget on every request: JWT agent identity, a JSON policy engine, and a SQLite ledger recording every call and every reason one was blocked</li>
@@ -127,13 +134,6 @@
         <h3 class="row"><span class="l"><a class="go" href="/stems/"><b>Pash</b></a><span class="stack">AWS S3/SQS, Demucs v4, CUDA</span></span><span class="r">2026</span></h3>
         <ul>
           <li>Split songs into vocals, drums, bass and instrumentals with Demucs v4: uploads land in S3, jobs queue through SQS, and separation runs on a remote CUDA worker, 5-10x faster than on CPU</li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <h3 class="row"><span class="l"><a class="go" href="/" data-top><b>Portfolio</b></a><span class="stack">Three.js, Blender, React</span></span></h3>
-        <ul>
-          <li>Modeled my own room in Blender and put it in the browser with Three.js: you walk up to the desk, click the machine, and every project opens as its own artifact instead of a list of links</li>
         </ul>
       </div>
     </section>

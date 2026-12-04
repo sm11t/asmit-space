@@ -141,6 +141,14 @@ window.PORTFOLIO = {
 
   projects: [
     {
+      id: 'helix', title: 'Helix', dates: 'Nov 2026',
+      summary: 'A B2B commercial real estate tool, built with two teammates in 36 hours at HackPrinceton on CoStar\u2019s data. It screens 26 business types against a listed space through building, affordability and compliance gates and returns a cited investment memorandum.',
+      tech: ['Python', 'LangChain', 'OpenRouter', 'Census ACS', 'Matterport', 'Vexcel'],
+      items: [
+        { id: 'helix-page', kind: 'showcase', title: 'Helix', href: '/helix/', maximize: true }
+      ]
+    },
+    {
       id: 'sunroom', title: 'Sunroom', dates: 'Jun 2026',
       summary: 'An agent-native New York rental marketplace, built solo as a working demo. A renter agent and a landlord agent negotiate within limits each side signs, and nothing binds until a person approves it.',
       tech: ['Next.js', 'TypeScript', 'Postgres', 'pgvector', 'Vercel AI SDK', 'Claude', 'Langfuse'],

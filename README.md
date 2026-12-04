@@ -28,6 +28,7 @@ the same page in a window:
 | `/kya/` | Torii |
 | `/lead-engine/` | Lead Engine |
 | `/stems/` | Pash, explained. The app itself is `/pash/` |
+| `/helix/` | Helix: the HackPrinceton B2B real estate tool, as hologram pipelines |
 | `/bizzi/` | Bizzi: the app itself in a phone frame, beside its agents |
 | `/lab/*` | Earlier projects |
 | `/brain/`, `/airpods/` | Writing |
