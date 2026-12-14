@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WatchDNA · Asmit Datta</title>
-<meta name="description" content="The store locator on watchdna.com, its admin console, and the iOS and Android app. Lead Engineer (Capstone) at WatchDNA.">
+<meta name="description" content="The store locator on watchdna.com, its admin console, the iOS and Android app, and the self-healing pipelines behind them. Lead Engineer (Capstone) at WatchDNA.">
 <meta name="theme-color" content="#0D0C0A">
 <meta property="og:title" content="WatchDNA · Asmit Datta">
-<meta property="og:description" content="The store locator, the admin console and the app.">
+<meta property="og:description" content="The store locator, the admin console, the app and the self-healing pipelines.">
 <meta property="og:type" content="article">
 <script>
   // Decide the mode before first paint, so the page never flashes the wrong layout.
@@ -40,6 +40,7 @@
     <a href="#locator" data-go="locator">Locator</a>
     <a href="#console" data-go="console">Console</a>
     <a href="#app" data-go="app">App</a>
+    <a href="#pipelines" data-go="pipelines">Pipelines</a>
     <a href="#did" data-go="did">What I did</a>
   </nav>
 </header>
@@ -53,7 +54,7 @@
       <div class="hero-copy">
         <p class="wordmark">WatchDNA</p>
         <h1 id="h-hero" class="display">Every dealer, on&nbsp;one&nbsp;map.</h1>
-        <p class="lede"><b class="did-v">Built</b> the public store locator on watchdna.com, the directory of watch brands and their authorized dealers. <b class="did-v">Shipped</b> the admin console behind it, and the app.</p>
+        <p class="lede"><b class="did-v">Built</b> the public store locator on watchdna.com, the directory of watch brands and their authorized dealers. <b class="did-v">Shipped</b> the admin console behind it, and the app. <b class="did-v">Added</b> a self-healing layer to the pipelines that feed it.</p>
         <dl class="hero-meta">
           <div><dt>Role</dt><dd>Lead Engineer (Capstone)</dd></div>
           <div><dt>Dates</dt><dd>Aug 2025 – Jul 2026</dd></div>
@@ -187,11 +188,72 @@
     </div>
   </section>
 
-  <!-- 4. What I did -->
+  <!-- 4. Self-healing pipelines -->
+  <section class="sec s-heal" id="pipelines" aria-labelledby="h-heal">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow"><span>04</span>Self-healing pipelines</p>
+        <h2 id="h-heal" class="headline">A source breaks. The pipeline finds it again.</h2>
+        <p class="lede"><b class="did-v">Built</b> a self-healing layer on the dealer pipelines, on <span class="did-t">LangGraph</span> and the <span class="did-t">Claude API</span>. Every brand publishes its dealers through its own locator. When one breaks, an agent repairs the source.</p>
+      </header>
+      <div class="heal">
+        <div class="heal-stage" id="healStage"></div>
+        <div class="heal-side">
+          <ol class="heal-steps" id="healSteps">
+            <li><button type="button" data-step="0"><i aria-hidden="true">1</i><b>The source breaks</b><span class="hs-d"><span>A brand changes its locator, and the endpoint the pipeline reads stops answering.<em class="hs-bar" aria-hidden="true"></em></span></span></button></li>
+            <li><button type="button" data-step="1"><i aria-hidden="true">2</i><b>The agent rediscovers it</b><span class="hs-d"><span>An agent goes back to the brand&rsquo;s site and finds where the dealers are published now.<em class="hs-bar" aria-hidden="true"></em></span></span></button></li>
+            <li><button type="button" data-step="2"><i aria-hidden="true">3</i><b>It remaps the fields</b><span class="hs-d"><span>The new source names things differently, so the agent maps its fields onto the directory&rsquo;s.<em class="hs-bar" aria-hidden="true"></em></span></span></button></li>
+            <li><button type="button" data-step="3"><i aria-hidden="true">4</i><b>Checked against the last good data</b><span class="hs-d"><span>The repaired run is compared with the last good snapshot of that brand.<em class="hs-bar" aria-hidden="true"></em></span></span></button></li>
+            <li><button type="button" data-step="4"><i aria-hidden="true">5</i><b>Live again</b><span class="hs-d"><span>Only then does it go live, and the brand&rsquo;s dealers stay on the map.<em class="hs-bar" aria-hidden="true"></em></span></span></button></li>
+          </ol>
+          <button type="button" class="btn btn-ghost" id="healReplay">Replay the repair</button>
+        </div>
+      </div>
+      <p class="frame-note">Drawn for this page. The brand, its site, the field names and the dealers are made up.</p>
+    </div>
+  </section>
+
+  <!-- 5. Run triage -->
+  <section class="sec s-triage" id="triage" aria-labelledby="h-triage">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow"><span>05</span>Run triage</p>
+        <h2 id="h-triage" class="headline">Real change, or broken source?</h2>
+        <p class="lede"><b class="did-v">Added</b> an LLM triage step on the <span class="did-t">Claude API</span>. It reads each pipeline run&rsquo;s diff, separates a real dealer change from a broken source, and sends the owner a plain-language summary.</p>
+      </header>
+      <div class="triage" id="triPanel">
+        <div class="tri-top">
+          <p id="triRunsLabel">Sample run</p>
+          <div class="seg seg-dark" id="triRuns" role="radiogroup" aria-labelledby="triRunsLabel"></div>
+        </div>
+        <div class="tri-body">
+          <div class="tri-diff">
+            <p class="tri-k">The run&rsquo;s diff, brand by brand</p>
+            <ol class="tri-rows" id="triRows"></ol>
+            <p class="tri-legend" aria-hidden="true"><span><i></i>A dealer</span><span><i class="add is"></i>Added</span><span><i class="rem is"></i>Removed</span><span><i class="chg is"></i>Changed</span></p>
+          </div>
+          <div class="tri-link" aria-hidden="true">
+            <svg viewBox="0 0 104 26"><path d="M2 13h92" class="tri-wire"/><path d="M88 6l9 7-9 7" class="tri-head"/></svg>
+            <b>Triage</b>
+            <span>Claude API</span>
+          </div>
+          <div class="tri-note" aria-live="polite">
+            <p class="tri-note-k">Summary to the owner</p>
+            <h3>What changed in this run</h3>
+            <ul class="tri-lines" id="triLines"></ul>
+            <p class="tri-note-by">Written by the triage step, in plain language.</p>
+          </div>
+        </div>
+      </div>
+      <p class="frame-note">Sample runs, with made-up brands and dealers. Pick a run to watch it read.</p>
+    </div>
+  </section>
+
+  <!-- 6. What I did -->
   <section class="sec s-did" id="did" aria-labelledby="h-did">
     <div class="wrap">
       <header class="sec-head">
-        <p class="eyebrow"><span>04</span>What I did</p>
+        <p class="eyebrow"><span>06</span>What I did</p>
         <h2 id="h-did" class="headline">Built it. Shipped it. Kept it running.</h2>
       </header>
       <ul class="did-list">
@@ -199,6 +261,8 @@
         <li><b class="did-v">Set up</b> the backend from scratch on <span class="did-t">Node.js</span>: the database schema in <span class="did-t">PostgreSQL</span>, the <span class="did-t">REST</span> endpoints, <span class="did-t">JWT authentication with role-based access</span>, and the security middleware around it.</li>
         <li><b class="did-v">Shipped</b> WatchDNA&rsquo;s iOS and Android app in <span class="did-t">React Native on Expo</span> and <span class="did-t">Supabase</span>, reusing the same auth, security and data layers, and <span class="did-r">took it through iOS App Store review</span>.</li>
         <li><b class="did-v">Automated</b> and maintained every data pipeline behind the platform and ran routine bug fixes, <span class="did-r">keeping it reliable as it became a core part of the business</span> serving <span class="did-m">100+ customers</span>.</li>
+        <li><b class="did-v">Built</b> a self-healing layer for the dealer pipelines on <span class="did-t">LangGraph</span> and the <span class="did-t">Claude API</span>, where an agent rediscovers a brand&rsquo;s changed locator endpoint, remaps its fields and <span class="did-r">checks the result against the last good snapshot before it goes live</span>.</li>
+        <li><b class="did-v">Added</b> an LLM triage step on the <span class="did-t">Claude API</span> that reads each pipeline run&rsquo;s diff, <span class="did-r">separates a real dealer change from a broken source</span>, and sends the owner a plain-language summary of what changed.</li>
         <li><b class="did-v">Replaced</b> the paid third-party locator app with the in-house build, <span class="did-r">cutting a recurring cost</span>, and <span class="did-r">traffic was up within six months of it going live</span>.</li>
       </ul>
     </div>
@@ -208,7 +272,7 @@
     <div class="wrap">
       <footer class="foot">
         <a class="foot-link" href="/">Back to asmit.space</a>
-        <p>The locator, admin console and app screens on this page are recreations with made-up dealers, brands, cities and records. The WatchDNA name belongs to Northern Watch Services Inc.</p>
+        <p>The locator, admin console and app screens on this page are recreations with made-up dealers, brands, cities and records. The pipeline drawings are illustrations, with made-up sites, fields and runs. The WatchDNA name belongs to Northern Watch Services Inc.</p>
       </footer>
     </div>
   </section>
@@ -221,6 +285,7 @@
 <script src="/watchdna/js/data.js" defer></script>
 <script src="/watchdna/js/map.js" defer></script>
 <script src="/watchdna/js/console.js" defer></script>
+<script src="/watchdna/js/ai.js" defer></script>
 <script src="/watchdna/js/watchdna.js" defer></script>
 </body>
 </html>

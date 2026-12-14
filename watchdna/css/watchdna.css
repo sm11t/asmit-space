@@ -298,6 +298,171 @@ html.embedded .nav { padding-left: 5px; }
 .review-steps span { display: block; font-size: 16px; color: #4A463E; margin-top: 4px; max-width: 30em; }
 .review-link { margin-top: 6px; }
 
+/* ---------- Pipelines: the repair, in five plates ---------- */
+.s-heal { background: radial-gradient(64vmax 46vmax at 88% 12%, rgba(190, 168, 119, .11), transparent 70%), var(--night); }
+.s-triage { background: radial-gradient(60vmax 44vmax at 6% 60%, rgba(123, 103, 59, .16), transparent 70%), var(--night); padding-top: clamp(20px, 4vh, 48px); }
+.heal { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(28px, 4.6vw, 76px); align-items: center; margin-top: clamp(36px, 6vh, 64px); }
+/* The stage is engine-turned, like a dial: fine rings struck from below the plate. */
+.heal-stage, .triage {
+  background: repeating-radial-gradient(circle at 50% 128%, rgba(190, 168, 119, .055) 0 1px, transparent 1px 14px), linear-gradient(160deg, #1E1C17, #121110 72%);
+  box-shadow: inset 0 0 0 1px rgba(190, 168, 119, .3), 0 50px 110px -50px rgba(0, 0, 0, .95);
+}
+.heal-stage { position: relative; aspect-ratio: 480 / 380; border-radius: 22px; overflow: hidden; }
+.plate { position: absolute; inset: 0; margin: 0; opacity: 0; visibility: hidden; transition: opacity .55s var(--ease), visibility 0s .55s; }
+.plate.on { opacity: 1; visibility: visible; transition: opacity .55s var(--ease); }
+.pl { display: block; width: 100%; height: 100%; }
+
+/* Plate ink. Paper cards are the brand's side; dark, gold-edged ones are the pipeline's. */
+.pl text { font-family: var(--sans); fill: var(--text); }
+.pl .k { font-size: 10px; font-weight: 500; letter-spacing: .17em; fill: var(--gold); }
+.pl .k-ink { fill: var(--bronze); }
+.pl .mono { font-family: var(--mono); font-size: 12.5px; }
+.pl .serif { font-family: var(--serif); font-weight: 600; }
+.pl .is-ink { fill: var(--ink); }
+.pl .is-soft { fill: #6B675E; }
+.pl .is-gone { fill: #B4493A; }
+.pl .is-gold { fill: var(--gold-hi); }
+.pl .is-dim, .pl .pl-dim { fill: var(--text-3); }
+.pl text.is-bad { fill: #F08F7F; }
+.pl text.is-ok { fill: #A9D0AE; }
+.pl-paper { fill: #F6F2E9; }
+.pl-bar-top { fill: #E9E4D7; }
+.pl-dot { fill: #CFC8B8; }
+.pl .pl-url { font-size: 10px; fill: #6B675E; }
+.pl-ghost { fill: #B9B2A2; }
+.pl-node { fill: #0D0C0A; stroke: rgba(190, 168, 119, .55); stroke-width: 1; }
+.pl-frame { fill: none; stroke: rgba(190, 168, 119, .55); stroke-width: 1; }
+.pl-gold { fill: var(--gold); }
+.pl-bad { fill: var(--bad); }
+.pl-ok { fill: var(--ok); }
+.pl-wire { stroke: var(--gold); stroke-width: 2; stroke-linecap: round; }
+.pl-wire.is-cut { stroke-dasharray: 3 5; opacity: .4; }
+.pl-x path { stroke: var(--bad); stroke-width: 2.6; stroke-linecap: round; }
+.pl-flow { fill: var(--gold-hi); opacity: 0; }
+.pl-rule { stroke: rgba(190, 168, 119, .3); stroke-width: 1; }
+.pl .pl-name { font-size: 23px; fill: #F6F1E6; }
+.pl .pl-note { font-size: 12px; }
+.pl .pl-num { font-size: 12.5px; font-weight: 600; fill: var(--gold-hi); font-variant-numeric: tabular-nums; }
+.pl .pl-chip-t { font-size: 12.5px; font-weight: 600; fill: #fff; }
+.pl .pl-tag { font-family: var(--mono); font-size: 11px; font-weight: 600; }
+.pl .pl-tag.is-bad { fill: #B4493A; }
+.pl .pl-tag.is-ok { fill: #2E6B3C; }
+.pl-strike { stroke: #B4493A; stroke-width: 1.3; }
+.pl-hit { fill: rgba(190, 168, 119, .42); }
+.pl-pill { fill: none; stroke: rgba(190, 168, 119, .6); stroke-width: 1; }
+.pl .pl-pill-t { font-size: 12.5px; font-weight: 500; fill: var(--gold-hi); }
+.loupe-glass { fill: rgba(255, 255, 255, .55); }
+.loupe-rim { fill: none; stroke: var(--bronze); stroke-width: 3.5; }
+.loupe-arm { stroke: var(--bronze); stroke-width: 5.5; stroke-linecap: round; }
+.loupe { transform: translateY(152px); }
+.pl-hair { stroke: #E2DBCB; stroke-width: 1; }
+.pl-hair.is-dark { stroke: rgba(190, 168, 119, .18); }
+.pl .pl-field { font-size: 9px; font-weight: 500; letter-spacing: .16em; fill: var(--gold); }
+.pl .pl-value { font-size: 13.5px; }
+.pl-thread { fill: none; stroke: var(--gold); stroke-width: 1.6; }
+.pl-thread.is-thin { stroke-width: 1.1; opacity: .6; }
+.pl .pl-row { font-size: 12px; }
+.pl-tick { fill: none; stroke: #0D0C0A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pl-tick.is-ok { stroke: #A9D0AE; stroke-width: 2.2; }
+.pl-pass { fill: rgba(141, 184, 146, .13); stroke: rgba(141, 184, 146, .7); stroke-width: 1; }
+.pl .pl-pass-t { font-size: 13.5px; font-weight: 500; fill: #CFE5D2; }
+.pl-pin { fill: var(--gold); stroke: var(--bronze); stroke-width: 1.6; }
+.pl-pin-eye { fill: var(--ink); }
+.pl-badge { fill: rgba(13, 12, 10, .9); }
+.pl .pl-badge-t { font-size: 12.5px; font-weight: 500; fill: #F6F1E6; }
+.pl .pl-line { font-size: 22px; fill: #F6F1E6; }
+
+/* Each plate draws itself when it comes up. Off stage, everything rests in its finished state. */
+.plate.on .a-in { animation: plIn .6s var(--ease) both; animation-delay: calc(var(--i, 0) * 1ms); }
+.plate.on .a-pop { transform-box: fill-box; transform-origin: 50% 50%; animation: plPop .5s var(--ease) both; animation-delay: calc(var(--i, 0) * 1ms); }
+.plate.on .a-drop { animation: plDrop .55s var(--ease) both; animation-delay: calc(var(--i, 0) * 1ms); }
+.plate.on .a-draw { stroke-dasharray: 1; animation: plDraw .7s var(--ease) both; animation-delay: calc(var(--i, 0) * 1ms); }
+.plate.on .loupe { animation: plScan 2.4s cubic-bezier(.6, 0, .3, 1) both .35s; }
+.plate.on .pl-flow { animation: plFlow 1.5s linear infinite; }
+.plate.on .pl-x { animation: plBlink 1.5s ease-in-out infinite; }
+@keyframes plIn { from { opacity: 0; transform: translateY(7px); } }
+@keyframes plPop { from { opacity: 0; transform: scale(.4); } }
+@keyframes plDrop { from { opacity: 0; transform: translateY(-18px); } }
+@keyframes plDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes plScan { 0% { transform: translateY(0); } 14%, 22% { transform: translateY(38px); } 36%, 44% { transform: translateY(76px); } 58%, 66% { transform: translateY(114px); } 82%, 100% { transform: translateY(152px); } }
+@keyframes plFlow { 0% { transform: translateX(0); opacity: 0; } 18%, 70% { opacity: 1; } 100% { transform: translateX(26px); opacity: 0; } }
+@keyframes plBlink { 50% { opacity: .35; } }
+.heal-stage.still .plate.on * { animation: none; }
+
+/* The five steps beside the stage. The one on stage opens; the rest stay as titles. */
+.heal-steps { list-style: none; padding: 0; }
+.heal-steps li { position: relative; }
+.heal-steps li::before { content: ""; position: absolute; left: 14px; top: 44px; bottom: -10px; width: 1px; background: rgba(190, 168, 119, .25); }
+.heal-steps li:last-child::before { display: none; }
+.heal-steps button { position: relative; display: block; width: 100%; text-align: left; padding: 11px 0 11px 48px; border-radius: 10px; }
+.heal-steps i { position: absolute; left: 0; top: 11px; width: 29px; height: 29px; border-radius: 50%; display: grid; place-items: center; font: italic 600 16px/1 var(--serif); color: var(--gold); background: var(--night); box-shadow: inset 0 0 0 1px rgba(190, 168, 119, .45); transition: background .35s, color .35s, box-shadow .35s; }
+.heal-steps li.done i { background: #2A261D; }
+.heal-steps li.on i { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); color: var(--ink); box-shadow: 0 0 0 5px rgba(190, 168, 119, .14); }
+.heal-steps b { display: block; font: 500 clamp(23px, 2.1vw, 30px)/1.14 var(--serif); color: var(--text-3); transition: color .35s; }
+.heal-steps li.done b { color: var(--text-2); }
+.heal-steps li.on b, .heal-steps button:hover b { color: #F6F1E6; }
+.hs-d { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .55s var(--ease), opacity .4s; }
+.hs-d > span { min-height: 0; overflow: hidden; font-size: 15.5px; line-height: 1.5; color: var(--text-2); max-width: 30em; }
+.heal-steps li.on .hs-d { grid-template-rows: 1fr; opacity: 1; }
+.hs-bar { display: block; height: 2px; margin: 12px 0 4px; border-radius: 1px; background: rgba(190, 168, 119, .16); overflow: hidden; }
+.hs-bar::after { content: ""; display: block; height: 100%; background: var(--gold); transform-origin: 0 50%; transform: scaleX(0); }
+.heal-steps.auto li.on .hs-bar::after { animation: hsFill var(--hold, 5s) linear both; }
+@keyframes hsFill { to { transform: scaleX(1); } }
+.heal-steps:not(.auto) .hs-bar { visibility: hidden; }
+.btn-ghost { margin: 18px 0 0 48px; box-shadow: inset 0 0 0 1px rgba(190, 168, 119, .5); color: var(--gold-hi); }
+.btn-ghost:hover { background: rgba(190, 168, 119, .12); }
+
+/* ---------- Pipelines: one run, triaged ---------- */
+.triage { margin-top: clamp(36px, 6vh, 64px); border-radius: 22px; padding: clamp(16px, 2.2vw, 28px); }
+.tri-top { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; padding-bottom: 18px; border-bottom: 1px solid rgba(190, 168, 119, .18); }
+.tri-top p, .tri-k { font-size: 11px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.seg-dark { background: rgba(190, 168, 119, .1); flex-wrap: wrap; }
+.seg-dark button { color: var(--text-2); }
+.seg-dark button:hover { color: #fff; }
+.seg-dark button.on { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); color: var(--ink); }
+.tri-body { display: grid; grid-template-columns: minmax(0, 1.3fr) auto minmax(0, 1fr); gap: clamp(14px, 2vw, 30px); align-items: center; padding-top: 22px; }
+.tri-rows { list-style: none; padding: 0; margin-top: 10px; }
+.tri-row { position: relative; display: grid; grid-template-columns: 92px minmax(0, 1fr) 78px 116px; align-items: center; gap: 12px; padding: 11px 10px; border-top: 1px solid rgba(190, 168, 119, .14); overflow: hidden; transition: background .3s; }
+.tri-row b { font: 600 20px/1 var(--serif); color: #F6F1E6; }
+.tri-sq { display: flex; flex-wrap: wrap; gap: 4px; }
+.tri-sq i, .tri-legend i { width: 13px; height: 13px; border-radius: 3px; box-shadow: inset 0 0 0 1.2px rgba(190, 168, 119, .55); transition: background .35s, box-shadow .35s, transform .45s var(--ease), opacity .35s; }
+.tri-sq i.add { transform: scale(0); opacity: 0; }
+.tri-sq i.add.is, .tri-legend i.add { transform: none; opacity: 1; background: var(--ok); box-shadow: none; }
+.tri-sq i.rem.is, .tri-legend i.rem { box-shadow: inset 0 0 0 1.2px var(--bad); background: linear-gradient(45deg, transparent 43%, var(--bad) 43% 57%, transparent 57%); }
+.tri-sq i.chg.is, .tri-legend i.chg { background: var(--gold); box-shadow: none; }
+.tri-delta { font: 500 12px/1 var(--mono); font-style: normal; color: var(--text-3); text-align: right; white-space: nowrap; opacity: 0; transition: opacity .35s; }
+.tri-v { justify-self: end; padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 500; letter-spacing: .03em; white-space: nowrap; opacity: 0; transform: translateX(-8px); transition: opacity .35s, transform .5s var(--ease); }
+.tri-row.read .tri-v, .tri-row.read .tri-delta { opacity: 1; transform: none; }
+.v-real { color: var(--gold-hi); background: rgba(190, 168, 119, .18); box-shadow: inset 0 0 0 1px rgba(190, 168, 119, .5); }
+.v-fault { color: #F4A99B; background: rgba(224, 112, 95, .16); box-shadow: inset 0 0 0 1px rgba(224, 112, 95, .6); }
+.v-same { color: var(--text-3); padding-right: 0; }
+.tri-row[data-v="real"].read .tri-delta { color: var(--gold-hi); }
+.tri-row[data-v="fault"].read .tri-delta { color: #F4A99B; }
+.tri-row.reading { background: rgba(190, 168, 119, .09); }
+.tri-row.reading::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: var(--gold-hi); box-shadow: 0 0 14px 2px rgba(217, 201, 160, .55); animation: triSweep .7s linear both; }
+.tri-row[data-v="same"].reading::after { animation-duration: .28s; }
+@keyframes triSweep { to { left: 100%; } }
+.tri-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; padding-top: 14px; border-top: 1px solid rgba(190, 168, 119, .14); font-size: 12px; color: var(--text-3); }
+.tri-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.tri-link { display: flex; flex-direction: column; align-items: center; gap: 7px; width: 104px; text-align: center; }
+.tri-link svg { display: block; width: 100%; height: 26px; }
+.tri-wire { fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-dasharray: 4 6; animation: triFlow 1.1s linear infinite; }
+.tri-head { fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes triFlow { to { stroke-dashoffset: -10; } }
+.triage.done .tri-wire { animation-play-state: paused; }
+.tri-link b { font: 600 21px/1.1 var(--serif); color: #F6F1E6; }
+.tri-link span { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.tri-note { align-self: stretch; display: flex; flex-direction: column; border-radius: 14px; padding: 20px 22px 16px; background: var(--paper); color: var(--ink); box-shadow: 0 26px 54px -26px rgba(0, 0, 0, .85); }
+.tri-note-k { font-size: 11px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--bronze); }
+.tri-note h3 { font: 600 28px/1.1 var(--serif); margin-top: 6px; }
+.tri-lines { list-style: none; padding: 0; margin: 14px 0 16px; display: grid; gap: 11px; align-content: start; min-height: 11.5em; }
+.tri-lines li { position: relative; padding-left: 20px; font-size: 15px; line-height: 1.45; color: #3A372F; text-wrap: pretty; opacity: 0; transform: translateY(7px); transition: opacity .45s, transform .6s var(--ease); }
+.tri-lines li.is { opacity: 1; transform: none; }
+.tri-lines li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 8px; height: 8px; border-radius: 50%; background: var(--gold-deep); }
+.tri-lines li.l-fault::before { background: #C4513F; border-radius: 2px; }
+.tri-lines li.l-same::before { background: #CFC8B8; }
+.tri-note-by { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: #6B675E; }
+
 /* ---------- What I did ---------- */
 /* The marks from /shell/did.css, in WatchDNA's gold. On paper the gold darkens to bronze. */
 :root { --did-accent: var(--gold); --did-strong: var(--text); --did-ink: var(--text-2); --did-mark: rgba(190, 168, 119, .26); --did-line: rgba(190, 168, 119, .22); }
@@ -358,6 +523,21 @@ html.embedded .nav { padding-left: 5px; }
   .review { width: 100%; }
 
   .foot { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .heal { grid-template-columns: 1fr; }
+  .heal-stage { border-radius: 16px; }
+  .tri-body { grid-template-columns: 1fr; }
+  .tri-link { flex-direction: row; justify-content: center; width: auto; gap: 10px; }
+  .tri-link svg { width: 26px; transform: rotate(90deg); flex: none; }
+  .tri-row { grid-template-columns: 66px minmax(0, 1fr) auto; gap: 10px; padding: 11px 2px; }
+  .tri-row b { font-size: 18px; }
+  .tri-sq { gap: 3px; }
+  .tri-sq i { width: 11px; height: 11px; }
+  .tri-v { padding: 4px 9px; font-size: 11px; }
+  .tri-delta { display: none; }
+  .tri-lines { min-height: 0; }
+  .tri-top { flex-direction: column; align-items: stretch; }
+  .seg-dark { flex-wrap: nowrap; }
+  .seg-dark button { flex: 1 1 auto; padding: 7px 4px; font-size: 12px; white-space: nowrap; }
 }
 
 /* ---------- Reduced motion: a plain, fully readable page ---------- */
@@ -365,4 +545,7 @@ html.static .review-steps li::after { transition: none; }
 html.static .scroll-hint i::after { animation: none; }
 html.static .pin svg, html.static .pin-cluster { animation: none; }
 html.static .detail, html.static .nav-ind { transition: none; }
+html.static .plate, html.static .hs-d, html.static .heal-steps i, html.static .tri-row, html.static .tri-sq i, html.static .tri-v, html.static .tri-delta, html.static .tri-lines li { transition: none; }
+html.static .plate.on *, html.static .tri-wire { animation: none; }
+html.static .hs-bar { display: none; }
 @media (prefers-reduced-motion: reduce) { .shake { animation: none; } }

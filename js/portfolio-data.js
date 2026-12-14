@@ -54,12 +54,12 @@ window.PORTFOLIO = {
       role: 'Lead Engineer (Capstone)',
       dates: 'Aug 2025 – Jul 2026',
       location: 'Ontario, Canada (Remote)',
-      summary: 'The store locator on watchdna.com, the backend under it, and the iOS and Android app, for the directory of watch brands and their authorized dealers.',
+      summary: 'The store locator on watchdna.com, the backend under it, and the iOS and Android app, for the directory of watch brands and their authorized dealers. A self-healing layer on LangGraph and the Claude API repairs a dealer pipeline when a brand\u2019s locator breaks.',
       items: [
         {
           id: 'watchdna-showcase', kind: 'showcase', title: 'WatchDNA', href: '/watchdna/', maximize: true,
-          blurb: 'The store locator, the admin console and the app, recreated so you can try them.',
-          tech: ['Node.js', 'PostgreSQL', 'Mapbox', 'Python', 'React Native', 'Expo', 'Supabase']
+          blurb: 'The store locator, the admin console and the app, recreated so you can try them, and the self-healing pipelines, drawn step by step.',
+          tech: ['Node.js', 'PostgreSQL', 'Mapbox', 'Python', 'LangGraph', 'Claude API', 'React Native', 'Expo', 'Supabase']
         }
       ]
     },

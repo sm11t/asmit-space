@@ -21,7 +21,7 @@ the same page in a window:
 
 | Route | What |
 |---|---|
-| `/watchdna/` | WatchDNA: store locator, backend, pipelines, the app |
+| `/watchdna/` | WatchDNA: store locator, admin console, the app, the self-healing pipelines |
 | `/myt/` | MyYogaTeacher: the health feature in Swift and UIKit |
 | `/voice/` | MyYogaTeacher: voice to SQL |
 | `/sunroom/`, `/sunroom-tech/` | Sunroom |

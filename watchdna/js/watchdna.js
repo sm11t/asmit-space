@@ -1,4 +1,5 @@
-/* WatchDNA showcase: the hero dial, the locator, the phone, and the scroll. */
+/* WatchDNA showcase: the hero dial, the locator, the phone, and the scroll.
+   The pipeline drawings are in ai.js. */
 (function () {
   'use strict';
 
@@ -217,7 +218,7 @@
       ind.style.width = a.offsetWidth + 'px';
       ind.style.transform = `translateX(${a.offsetLeft}px)`;
     };
-    const ids = ['top', 'locator', 'console', 'app', 'did'];
+    const ids = ['top', 'locator', 'console', 'app', 'pipelines', 'did'];
     const update = () => {
       const y = innerHeight * .4;
       let cur = null;
@@ -255,7 +256,7 @@
     $$('.sec-head').forEach((h) => {
       gsap.from(h.children, { y: 34, opacity: 0, duration: 1, ease: 'power3.out', stagger: .09, scrollTrigger: { trigger: h, start: 'top 82%', once: true } });
     });
-    $$('.console, .app-grid, .did-list').forEach((p) => {
+    $$('.console, .app-grid, .heal, .triage, .did-list').forEach((p) => {
       gsap.from(p, { y: 50, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: p, start: 'top 88%', once: true } });
     });
     // Intro
@@ -272,6 +273,8 @@
     window.WD.initConsole();
     buildPhone();
     lightReview();
+    window.WD.initHeal();
+    window.WD.initTriage();
     startScroll();
     buildNav();
   }
