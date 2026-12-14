@@ -159,7 +159,7 @@ window.PORTFOLIO = {
     },
     {
       id: 'torii', title: 'Torii', dates: 'Mar 2026',
-      summary: 'Know Your Agent. An MCP proxy between AI agents and the paid tools they call, enforcing identity, policy and budget on every request. Built in a day, on two production dependencies.',
+      summary: 'Know Your Agent. An MCP proxy between AI agents and the paid tools they call, enforcing identity, policy and budget on every request. Built on two production dependencies.',
       tech: ['TypeScript', 'Bun', 'Hono', 'SQLite', 'MCP', 'x402'],
       items: [
         { id: 'torii-page', kind: 'showcase', title: 'Torii', href: '/kya/', maximize: true },
