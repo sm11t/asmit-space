@@ -244,6 +244,7 @@ window.PORTFOLIO = {
   // The Featured list on the desktop, in this order. `id` is an item id from above;
   // `year` is the year the work was made.
   featured: [
+    { id: 'helix-page', title: 'Helix', year: '2026' },
     { id: 'myt-health', title: 'Health Metrics', sub: 'MyYogaTeacher', year: '2025' },
     { id: 'torii-page', title: 'Torii', year: '2026' },
     { id: 'pash-story', title: 'Pash', year: '2026' },
