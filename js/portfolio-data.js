@@ -124,12 +124,12 @@ window.PORTFOLIO = {
       role: 'Software Engineer Intern',
       dates: 'May 2023 – Aug 2023',
       location: 'New Delhi, India',
-      summary: 'My first internship. I revamped their whole website.',
+      summary: 'I revamped their whole website.',
       items: [
         {
           id: 'flickmatch-card', kind: 'card', title: 'Flickmatch',
           points: [
-            'Revamped the website end to end, turning the new Figma designs into responsive React and Material-UI components across every page.',
+            'Turned the new Figma designs into responsive React and Material-UI components across every page of the site.',
             'Wrote the state management as modular pieces rather than per page, so the same logic carried across the site as it grew.'
           ],
           tech: ['React', 'Material-UI', 'Figma'],
