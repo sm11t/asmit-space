@@ -92,15 +92,6 @@
     '</div>';
   }
 
-  function writing(w) {
-    const it = w.items[0];
-    return '<a class="row row-link rv" ' + attrs(it.href) + '>' +
-      '<span class="row-t">' + esc(w.title) + '</span>' +
-      '<span class="row-sum">' + esc(w.summary) + '</span>' +
-      '<span class="arr">' + icon(it.href) + '</span>' + newTab(it.href) +
-    '</a>';
-  }
-
   function render() {
     $$('[data-person]').forEach((el) => {
       const v = P.person[el.dataset.person];
@@ -112,7 +103,6 @@
     $('#workList').innerHTML = P.work.map(role).join('');
     $('#projectList').innerHTML = featured.map(project).join('');
     $('#moreList').innerHTML = more.map(moreRow).join('');
-    $('#writingList').innerHTML = P.writing.map(writing).join('');
     $('#personLinks').innerHTML = P.person.links.map((l, i) =>
       '<li class="rv" style="--d:' + (i * 0.08) + 's"><a ' + attrs(l.href) + '><span>' + esc(l.label) + newTab(l.href) + '</span><span class="arr">' + icon(l.href) + '</span></a></li>'
     ).join('');
@@ -154,7 +144,7 @@
     nav.classList.toggle('on', scrollY > innerHeight * 0.6);
     // The section whose heading has passed the upper part of the screen is the current one.
     let current = null;
-    ['work', 'projects', 'writing', 'elsewhere'].forEach((id) => {
+    ['work', 'projects', 'elsewhere'].forEach((id) => {
       const head = $('#' + id + ' .sec-head');
       if (head && head.getBoundingClientRect().top < innerHeight * 0.4) current = id;
     });

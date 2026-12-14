@@ -196,7 +196,7 @@ svg { flex: none; }
   .fv-content { padding: 22px 20px 28px; }
 }
 
-/* Rows: the lists in Work, Projects and Writing. */
+/* Rows: the lists in Work and Projects. */
 .rows li + li { border-top: 1px solid var(--line); }
 .row {
   display: grid; grid-template-columns: 40px 1fr auto 16px; align-items: center; column-gap: 14px;

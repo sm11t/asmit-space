@@ -226,19 +226,6 @@ window.PORTFOLIO = {
     }
   ],
 
-  writing: [
-    {
-      id: 'brain', title: 'Brain',
-      summary: 'A personal second brain that runs on markdown files, wikilinks and a Claude Code loop.',
-      items: [{ id: 'brain-page', kind: 'showcase', title: 'Brain', href: '/brain/', maximize: true }]
-    },
-    {
-      id: 'airpods', title: 'AirPods that read your brain',
-      summary: 'An engineering read of Apple’s patent for an earbud tip lined with brain sensors.',
-      items: [{ id: 'airpods-page', kind: 'showcase', title: 'AirPods that read your brain', href: '/airpods/', maximize: true }]
-    }
-  ],
-
   resume: { id: 'resume', kind: 'showcase', title: 'Resume', href: '/resume/' },
 
   // The Featured list on the desktop, in this order. `id` is an item id from above;

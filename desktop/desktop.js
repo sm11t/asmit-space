@@ -53,7 +53,7 @@
   // Header of a role or project: who, what, when, and the stack.
   function headerHTML(h, group) {
     if (!h) return '';
-    var eyebrow = { work: 'Work', projects: 'Project', writing: 'Writing' }[group] || '';
+    var eyebrow = { work: 'Work', projects: 'Project' }[group] || '';
     return '<header class="fh">' +
       '<p class="fh-eyebrow">' + esc(eyebrow) + (h.status ? '<span class="pill">' + esc(h.status) + '</span>' : '') + '</p>' +
       '<h3 class="fh-title">' + esc(h.title) + '</h3>' +
@@ -211,7 +211,7 @@
     content.scrollTop = 0;
   }
 
-  // One line per role, project or piece of writing in a top-level folder.
+  // One line per role or project in a top-level folder.
   function rowHTML(n) {
     var nav = n.type === 'folder';
     var attr = nav ? 'href="#open=' + esc(n.id) + '" data-nav="' + esc(n.id) + '"' : linkAttrs(n);
@@ -314,7 +314,7 @@
   }
 
   function renderDesk() {
-    var glyph = { work: 'g-work', projects: 'g-projects', writing: 'g-writing' };
+    var glyph = { work: 'g-work', projects: 'g-projects' };
     var html = D.roots.map(function (id) {
       var n = D.get(id);
       return '<li><a class="dicon" href="#open=' + id + '" data-open="' + id + '">' +

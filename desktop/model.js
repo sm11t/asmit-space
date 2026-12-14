@@ -36,7 +36,6 @@
   // Top-level folders, in the order they sit on the desktop.
   add({ id: 'work', type: 'folder', label: 'Work', group: 'work', parent: null });
   add({ id: 'projects', type: 'folder', label: 'Projects', group: 'projects', parent: null });
-  add({ id: 'writing', type: 'folder', label: 'Writing', group: 'writing', parent: null });
 
   P.work.forEach(function (w) {
     var header = {
@@ -52,17 +51,6 @@
     var header = { title: p.title, role: '', status: '', meta: p.dates || '', dates: p.dates || '', summary: p.summary || '', tech: p.tech || [] };
     add({ id: p.id, type: 'folder', label: p.title, sub: p.summary, date: p.dates, group: 'projects', parent: 'projects', header: header });
     p.items.forEach(function (i) { addItem(i, p.id, 'projects', header); });
-  });
-
-  // A piece of writing with a single page is shown as that page, not as a folder of one.
-  P.writing.forEach(function (w) {
-    var header = { title: w.title, role: '', status: '', meta: '', dates: '', summary: w.summary || '', tech: [] };
-    if (w.items.length === 1) {
-      addItem(w.items[0], 'writing', 'writing', header, w.title, w.summary);
-    } else {
-      add({ id: w.id, type: 'folder', label: w.title, sub: w.summary, group: 'writing', parent: 'writing', header: header });
-      w.items.forEach(function (i) { addItem(i, w.id, 'writing', header); });
-    }
   });
 
   // Loose files on the desktop itself.
@@ -89,7 +77,6 @@
   var GROUPS = [
     { key: 'work', label: 'Work' },
     { key: 'projects', label: 'Projects' },
-    { key: 'writing', label: 'Writing' },
     { key: 'desk', label: 'Also on the desktop' }
   ];
 
@@ -128,5 +115,5 @@
     }).filter(Boolean);
   }
 
-  window.Desk = { P: P, get: get, pathOf: pathOf, index: index, search: search, featured: featured, roots: ['work', 'projects', 'writing'], loose: loose.map(function (i) { return i.id; }) };
+  window.Desk = { P: P, get: get, pathOf: pathOf, index: index, search: search, featured: featured, roots: ['work', 'projects'], loose: loose.map(function (i) { return i.id; }) };
 })();

@@ -124,7 +124,7 @@ html.js:not(.static) .home.ready .scroll-cue { transition-delay: .4s; }
 .tile-b { margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
 .tile .tech { margin-top: auto; padding-top: 18px; }
 .tile .arr { position: absolute; top: 20px; right: 20px; }
-.tile:hover .arr, .go:hover .arr, .links a:hover .arr, .row-link:hover .arr { background: var(--mint); color: var(--night); box-shadow: none; }
+.tile:hover .arr, .go:hover .arr, .links a:hover .arr { background: var(--mint); color: var(--night); box-shadow: none; }
 
 .points { list-style: none; padding: 0; margin-top: 22px; display: grid; gap: 12px; max-width: 66ch; }
 .points li { position: relative; padding-left: 22px; font-size: 16px; color: var(--ink-2); text-wrap: pretty; }
@@ -147,7 +147,7 @@ html.js:not(.static) .home.ready .scroll-cue { transition-delay: .4s; }
 .go:hover { color: var(--mint); }
 .proj-links li:last-child .go { padding-bottom: 0; }
 
-/* ---------- Rows: more projects and writing ---------- */
+/* ---------- Rows: more projects ---------- */
 .rows { border-top: 1px solid var(--line); }
 .row { display: grid; grid-template-columns: minmax(0, 1.1fr) 64px minmax(0, 2.6fr) 240px; align-items: baseline; gap: 6px 32px; padding: 24px 0; border-bottom: 1px solid var(--line); }
 .row-t { font-size: 21px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; }
@@ -157,10 +157,6 @@ html.js:not(.static) .home.ready .scroll-cue { transition-delay: .4s; }
 .chip { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 17px; font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; box-shadow: inset 0 0 0 1px var(--line); transition: background-color .3s, color .3s, box-shadow .3s; }
 .chip svg { width: 12px; height: 12px; }
 .chip:hover { background: var(--mint); color: var(--night); box-shadow: none; }
-.row-link { grid-template-columns: minmax(0, 1.1fr) minmax(0, 2.6fr) auto; align-items: center; text-decoration: none; transition: padding .5s var(--ease); }
-.row-link:hover { padding-left: 12px; padding-right: 4px; }
-.row-link:hover .row-t { color: var(--mint); }
-.row-link .row-t { transition: color .3s; }
 
 /* ---------- Elsewhere ---------- */
 .links { list-style: none; padding: 0; margin-top: clamp(32px, 5vh, 56px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -201,12 +197,9 @@ html.js:not(.static) .rv.in { opacity: 1; transform: none; transition: opacity .
   .row { grid-template-columns: minmax(0, 1fr) auto; }
   .row-sum { grid-column: 1 / -1; }
   .row-acts { grid-column: 1 / -1; justify-content: flex-start; margin-top: 8px; }
-  .row-link { grid-template-columns: minmax(0, 1fr) auto; }
-  .row-link .row-sum { grid-row: 2; }
-  .row-link .arr { grid-row: 1; grid-column: 2; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .scroll-cue svg, .door-ring::after { animation: none; }
-  .tile, .proj, .links a, .door, .door-img img, .row-link, .nav, .nav-ind { transition: none; }
+  .tile, .proj, .links a, .door, .door-img img, .nav, .nav-ind { transition: none; }
 }

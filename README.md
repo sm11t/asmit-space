@@ -8,7 +8,7 @@ My portfolio. Plain HTML, CSS and JavaScript, with no build step.
 /                        landing page: the room, then an index of everything
 /views/theroom.html      the room; click the monitor or the laptop
 /views/monitorview.html  the desktop; folders and windows
-/js/portfolio-data.js    the one list of work, projects and writing
+/js/portfolio-data.js    the one list of work and projects
 ```
 
 `js/portfolio-data.js` is the only place an entry is added, renamed or removed.
@@ -31,7 +31,6 @@ the same page in a window:
 | `/helix/` | Helix: the B2B real estate tool, as hologram pipelines |
 | `/bizzi/` | Bizzi: the app itself in a phone frame, beside its agents |
 | `/lab/*` | Earlier projects |
-| `/brain/`, `/airpods/` | Writing |
 | `/resume/` | The current resume; prints to one page |
 
 A page hides its own "back" link when it is opened inside the desktop window
