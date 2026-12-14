@@ -188,7 +188,7 @@
       if (h.closest('.pinned')) return;
       gsap.from(h.children, { y: 30, opacity: 0, duration: 1, ease: 'power3.out', stagger: .08, scrollTrigger: { trigger: h, start: 'top 84%', once: true } });
     });
-    $$('.io, .readers, .layers, .recon, .funnel-grid, .gate-cols, .boundary, .lab, .did-list, .stack, .credits').forEach((p) => {
+    $$('.io, .readers, .layers, .recon, .funnel-grid, .gate-cols, .boundary, .lab, .did-list, .stack').forEach((p) => {
       gsap.from(p, { y: 44, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: p, start: 'top 90%', once: true } });
     });
     // The memorandum lifts off the desk as it arrives. It stays full white the whole way,
